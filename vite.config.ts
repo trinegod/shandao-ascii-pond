@@ -5,6 +5,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         pond: 'index.html',
+        buddha: 'buddha.html',
         waterfall: 'waterfall.html',
       },
     },
