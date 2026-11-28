@@ -7,7 +7,7 @@ export interface Pad { x:number; y:number; rx:number; ry:number; angle:number; f
 export interface PondLayout { width:number; height:number; cell:number; line:number; pads:Pad[] }
 export function layout(width:number,height:number):PondLayout {
  const compact=width<600, short=height<500;
- const rx=Math.min(compact?118:168,width*.44,short?height*.36:180),ry=Math.min(compact?119:151,height*.31);
+ const rx=Math.min(compact?148:196,width*.46,short?height*.42:204),ry=Math.min(compact?148:184,height*.42);
  const pads:Pad[]=[{x:width/2,y:height/2,rx,ry,angle:-.32,flower:false,center:true}];
  const small=Math.min(width,height)*.09;
  [[.13,.16,1.0,true],[.22,.12,.6,false],[.88,.22,.9,true],[.94,.13,.55,false],[.09,.79,.8,false],[.86,.85,1.15,true],[.72,.92,.56,false],[.02,.63,.52,false]].forEach(([x,y,s,f])=>pads.push({x:Number(x)*width,y:Number(y)*height,rx:small*Number(s),ry:small*Number(s)*.82,angle:Number(x)*7,flower:Boolean(f)}));
@@ -35,7 +35,7 @@ export function stepFish(fish:Fish[],dt:number,time:number,width:number,height:n
   let steer=Math.sin(time*.22+f.phase)*.32+Math.sin(time*.077+f.phase*2)*.2;
   const margin=f.length*.8;
   if(f.x < -margin || f.x > width+margin || f.y < -margin || f.y > height+margin) steer+=angleDelta(f.angle,Math.atan2(height/2-f.y,width/2-f.x))*1.3;
-  if(target&&time-target.born<7){const dx=target.x-f.x,dy=target.y-f.y,d=Math.hypot(dx,dy);if(d<Math.max(width,height)*.75&&d>f.length*.5)steer+=angleDelta(f.angle,Math.atan2(dy,dx))*.65;}
+  if(target&&time-target.born<7){const dx=target.x-f.x,dy=target.y-f.y,d=Math.hypot(dx,dy);const reach=target.strength<1?Math.max(f.length*1.5,Math.min(width,height)*.5):Math.max(width,height)*.75;if(d<reach&&d>f.length*.5)steer+=angleDelta(f.angle,Math.atan2(dy,dx))*.65*target.strength;}
   for(const other of fish){if(other===f)continue;const dx=f.x-other.x,dy=f.y-other.y,d=Math.hypot(dx,dy);if(d>1&&d<f.length*.42)steer+=angleDelta(f.angle,Math.atan2(dy,dx))*(1-d/(f.length*.42))*.65;}
   return clamp(steer,-.68,.68);
  });
