@@ -72,26 +72,41 @@ test('each spray lifetime reaches its ledge before reset, including the highest 
 test('responsive glyph targets stay finite and bounded at narrow, desktop and empty layout sizes',()=>{
  for(const [width,height] of [[0,0],[1,1],[320,400],[390,640],[640,320],[932,430],[1280,500],[1280,800],[1920,1080]]){
   const view=waterfallViewport(width,height);
-  assert(view.worldWidth>0&&view.worldHeight>0&&Number.isFinite(view.worldWidth));
+  assert(view.aspect>0&&Number.isFinite(view.aspect));
+  assert(Number.isFinite(view.fov)&&view.fov>0&&view.fov<180);
   assert(Number.isInteger(view.columns)&&view.columns>0);assert(Number.isInteger(view.rows)&&view.rows>0);
   assert(view.columns<=Math.max(1,width));assert(view.rows<=Math.max(1,height));
   assert(view.pixelRatio>0&&view.pixelRatio<=2);
-  near(view.worldWidth/view.worldHeight,Math.max(1,width)/Math.max(1,height));
+  near(view.aspect,Math.max(1,width)/Math.max(1,height));
  }
 });
 
-test('the authored fixed view keeps all central falls and receiving ledges inside portrait and short landscape frames',()=>{
+test('the perspective view retains lower falls, receiving ledges and the impact pool while allowing a cropped crest',()=>{
  // Use the actual authored camera. Three's projection tests containment; it
  // does not restate waterfallViewport's responsive-frame calculation.
  const world=createWaterfallWorld(),camera=world.camera;
  try{
+  assert(camera instanceof Three.PerspectiveCamera);
   for(const [width,height] of [[320,400],[390,640],[640,320],[932,430],[1280,500],[1280,800],[1920,1080]]){
    const view=waterfallViewport(width,height);
-   camera.left=-view.worldWidth/2;camera.right=view.worldWidth/2;camera.top=view.worldHeight/2;camera.bottom=-view.worldHeight/2;
+   camera.aspect=view.aspect;camera.fov=view.fov;
    camera.updateProjectionMatrix();camera.updateMatrixWorld();
-   for(const c of cascades)for(const t of [0,.25,.5,.75,1])for(const lane of [-.54,0,.54])for(const phase of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
-    const p=new Three.Vector3(...streamPoint(c,t,lane,phase)).project(camera);
-    assert(Math.abs(p.x)<1&&Math.abs(p.y)<1&&Math.abs(p.z)<1,`Central flow clips at ${width}×${height}: ${p.toArray()}`);
+   const contained=(point:readonly number[],label:string)=>{
+    const p=new Three.Vector3(point[0],point[1],point[2]).project(camera);
+    assert(p.toArray().every(Number.isFinite)&&Math.abs(p.x)<1&&Math.abs(p.y)<1&&Math.abs(p.z)<1,`${label} clips at ${width}×${height}: ${p.toArray()}`);
+   };
+   // The upstream curtain intentionally enters above the frame. Its receiving
+   // shelf and the downstream paths remain part of the composition contract.
+   cascades.forEach((c,index)=>{
+    for(const t of index===0?[1]:[0,.25,.5,.75,1])for(const lane of [-.54,0,.54])for(const phase of [0,Math.PI/2,Math.PI,Math.PI*1.5]){
+     contained(streamPoint(c,t,lane,phase),'Lower fall / receiving ledge');
+    }
+   });
+   // Check the receiving patch and nearby water, not the entire large pond
+   // plane: the near banks are intentionally cropped by the close viewpoint.
+   const poolLevel=Math.min(...cascades.map(c=>c.foot[1]));
+   for(const c of cascades.filter(c=>c.foot[1]<=poolLevel+.1))for(const lane of [-.54,0,.54])for(const downstream of [0,.75,1.5]){
+    contained([c.foot[0]+lane*c.width,-.05,c.foot[2]+downstream],'Impact pool');
    }
   }
  }finally{world.disposables.forEach(resource=>resource.dispose());}
@@ -126,4 +141,26 @@ test('actual spray resets are transparent while rocks, foliage and authored shee
   assert(observedResets>100,'Exercise a substantial range of actual randomized spray loops');
   staticMeshes.forEach((mesh,i)=>assert.deepEqual(mesh.geometry.getAttribute('position').array,beforeGeometry[i]));
  }finally{world.disposables.forEach(resource=>resource.dispose());}
+});
+
+test('failed world construction releases already-created materials and temporary geometry',t=>{
+ const computed=new Set<Three.BufferGeometry>(),releasedGeometry=new Map<Three.BufferGeometry,number>(),releasedMaterials=new Set<Three.Material>();
+ const normal=Three.BufferGeometry.prototype.computeVertexNormals;
+ const disposeGeometry=Three.BufferGeometry.prototype.dispose,disposeMaterial=Three.Material.prototype.dispose;
+ const injected=new Error('Injected geometry construction failure');
+ t.mock.method(Three.BufferGeometry.prototype,'computeVertexNormals',function(this:Three.BufferGeometry){
+  computed.add(this);
+  if(computed.size===3)throw injected;
+  normal.call(this);
+ });
+ t.mock.method(Three.BufferGeometry.prototype,'dispose',function(this:Three.BufferGeometry){
+  releasedGeometry.set(this,(releasedGeometry.get(this)??0)+1);disposeGeometry.call(this);
+ });
+ t.mock.method(Three.Material.prototype,'dispose',function(this:Three.Material){
+  releasedMaterials.add(this);disposeMaterial.call(this);
+ });
+ assert.throws(()=>createWaterfallWorld(),error=>error===injected);
+ assert.equal(computed.size,3,'The injected failure should occur after several resources exist');
+ for(const geometry of computed)assert.equal(releasedGeometry.get(geometry),1,'Partially constructed geometry must be disposed exactly once');
+ assert.equal(releasedMaterials.size,2,'Both terrain materials must be released without a returned world');
 });

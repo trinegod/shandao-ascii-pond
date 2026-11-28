@@ -16,45 +16,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #f3e3b3;outline-offset:5p
 .garden-brand{position:absolute;z-index:2;left:max(28px,env(safe-area-inset-left));top:max(24px,env(safe-area-inset-top));width:116px;min-height:60px;display:flex;align-items:center;padding:6px 2px;filter:drop-shadow(0 2px 6px #03070a)}
 .garden-brand img{display:block;width:100%;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.tea-pads{position:absolute;inset:0;z-index:2;pointer-events:none}
-.tea-pad{--tea-x:50%;--tea-bottom:13%;position:absolute;left:var(--tea-x);bottom:max(var(--tea-bottom),calc(env(safe-area-inset-bottom) + 24px));transform:translateX(-50%);width:136px;min-height:64px;padding:12px;display:flex;justify-content:center;align-items:center;border:1px solid #708273;border-radius:49% 52% 45% 50%;background:#1a2c25ed;box-shadow:0 7px 12px #0108077a,0 1px 0 #b7bea347 inset;color:#f0e7cf;font-size:14px;line-height:1.4;text-align:center;pointer-events:auto;transition:background .18s,border-color .18s}
-.tea-pad::after{content:'';position:absolute;left:50%;bottom:0;width:1px;height:10px;background:#84957a75;transform:rotate(24deg);transform-origin:top;pointer-events:none}
-.tea-pad:hover{background:#2d4436;border-color:#b4bc91}
-.tea-pad-green{--tea-x:36%;--tea-bottom:16%}
-.tea-pad-oolong{--tea-x:50%;--tea-bottom:11%}
-.tea-pad-dark{--tea-x:64%;--tea-bottom:17%}
-dialog{width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;margin:auto;overflow:hidden;border:1px solid #6b7e73;background:#0e1c20;color:#e7e3d3;box-shadow:0 24px 90px #0009}
-dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:#02080bcc;backdrop-filter:blur(3px)}
-.tea-preview-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 20px;border-bottom:1px solid #334842;flex-shrink:0}
-.tea-preview-top>span{font-size:12px;letter-spacing:.08em;color:#a9b6a5}
-#close-tea{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 2px;border:0;background:transparent;font-size:14px;text-align:right}
-#close-tea span{font-size:23px}
-#tea-content{padding:30px 32px;overflow:auto;overscroll-behavior:contain;min-height:0}
-.tea-family{font-size:12px;letter-spacing:.08em;color:#b3c4a5;margin:0 0 14px}
-h2{font-size:clamp(24px,5vw,30px);font-weight:400;line-height:1.3;letter-spacing:-.04em;margin:0 0 18px}
-h2:focus{outline:none}
-p{font-size:16px;line-height:1.75;color:#c4cec5;margin:0 0 20px}
-.tea-notes{color:#d9d0b6}
-.tea-brew{display:flex;flex-wrap:wrap;gap:22px 48px;padding:20px 0;margin:22px 0;border-block:1px solid #334842}
-.tea-brew dt{font-size:14px;color:#a2b7aa;margin-bottom:8px}
-.tea-brew dd{font-size:18px;margin:0}
-.preview-note{font-size:12px;color:#a0b0a6;margin:24px 0 0}
 .no-script{position:fixed;bottom:12px;left:16px;right:16px;z-index:3;max-width:560px;margin:0 auto;padding:12px 16px;font-size:14px;color:#dae2d7;background:#0d1c21ed;border:1px solid #526b60}
 @media(max-width:700px){
  .garden-brand{left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:94px;min-height:50px}
- .tea-pad{width:clamp(90px,25vw,118px);min-height:58px;padding:10px 5px;font-size:14px}
- .tea-pad-green{--tea-x:20%;--tea-bottom:15%}.tea-pad-oolong{--tea-x:50%;--tea-bottom:10%}.tea-pad-dark{--tea-x:80%;--tea-bottom:15%}
- .tea-preview-top{gap:10px;padding:6px 14px}.tea-preview-top>span{max-width:80px;font-size:11px;line-height:1.6}
- #tea-content{padding:24px 20px}#close-tea{gap:8px}
 }
-@media(min-width:701px) and (max-width:1040px){.tea-pad-green{--tea-x:24%}.tea-pad-dark{--tea-x:76%}}
 .waterfall-inspector{position:fixed;right:14px;top:16px;z-index:20;width:230px;padding:10px;background:#07121e;color:#fff;font:12px 'Space Mono',monospace}.waterfall-inspector button{min-height:44px;background:#203b43;border:1px solid #809791;font-size:14px}.waterfall-inspector output{display:block;margin-top:8px;overflow-wrap:anywhere}
 @media(max-height:500px){
  .garden-brand{top:max(10px,env(safe-area-inset-top));width:84px;min-height:44px;padding-block:0}
- .tea-pad{min-height:48px;width:108px;padding:8px 5px}
- .tea-pad-green,.tea-pad-dark{--tea-bottom:12%}.tea-pad-oolong{--tea-bottom:7%}
- dialog{max-height:calc(100dvh - 16px)}#tea-content{padding-block:20px}
 }
-@media(max-width:360px){.tea-pad{width:90px}.tea-pad-green{--tea-x:18%}.tea-pad-dark{--tea-x:82%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -1,64 +1,63 @@
-# Independent waterfall source and model review
+# Independent waterfall review
 
-November 27, 2026. Scope: the separate fixed, non-scrolling waterfall page in `shandao-ascii-pond`, its model/rendering/lifecycle, tea-preview navigation and Vite multipage entry. The primary agent owns CUA. This reviewer did not operate a browser or edit production application files; changes are limited to `tests/waterfall.test.ts` and this report.
+November 27, 2026. This report separates the current perspective composition from the earlier orthographic prototype. The primary agent owns CUA and visual/browser verification. This reviewer independently inspected source, exercised real Three scene objects without WebGL, and ran tests/builds. No exact visual match to the reference reel is certified.
 
-The requested koi landing remains its existing scene. Its central link now leads to `/waterfall.html`. The original tea website and earlier river website were not changed by this reviewer. The waterfall is authored procedural scenery based on the supplied reference, not a conversion of the earlier moonlit river illustration.
+## Current scope and outcome
 
-## Confirmed findings and fixes
+The koi landing's central emblem links to `/waterfall.html`. The current waterfall page is a fixed, non-scrolling scene with a Shandao return link. Tea-pad links and preview dialogs were removed from this page in the latest revision; earlier product-dialog journey evidence is historical. The original tea website and earlier river were not edited by this reviewer.
 
-The following findings were reported during the first draft and their corrections were independently confirmed in source:
+The current camera is perspective: eye `(0.65, 4.4, 14.4)`, target `(-0.15, 1.7, 0.3)`, responsive vertical FOV 62°, 54° or 49°. The upstream curtain intentionally enters above the frame. The required composition is the receiving shelf, lower falls and impact pool, not the entire crest. No new unresolved production defect was found after the cleanup fix below. Current browser journeys and performance remain the primary agent's responsibility.
 
-| Finding | Evidence before correction | Correction reviewed |
-|---|---|---|
-| Lost graphics could obscure the fallback | The opaque canvas only received an unused `data-ready="fallback"` attribute. | The shared failure path hides the canvas and stops scheduling. |
-| Slow frames were underreported | The performance buffer recorded simulation delta after an 80ms clamp. | Measurements now record the raw interval; simulation alone remains clamped. |
-| Wide/short framing clipped the crest | The initial 932 × 430 and 1280 × 500 projection reached normalized Y=1.0385, beyond the visible limit of 1. | Wide frames use world height 14.3; portrait uses 15.2. Tests project all central paths through the actual camera. |
-| Sheet streaks moved upstream | Sheet UV increases from crest to foot, but noise added positive time. | Both sheet time terms are now negative, transporting features downstream. |
-| High-lift spray reset before landing | Lift 2.9 at age 0.72 remained 0.12624 world units above its receiving ledge. | `sprayLifetime()` derives the ballistic return time for each lift. |
-| Spray dimming left dark opaque points | RGB approached zero while material opacity remained 0.74. | Four-component vertex colors carry a sinusoidal alpha envelope; RGB retains its water tint. |
-| Resize exceptions bypassed recovery | The later ResizeObserver callback called rendering outside the frame error guard. | Resize now catches failures and uses the same hidden-canvas fallback path. |
-| Tea links overlapped at intermediate widths | At 800 × 600, adjacent 136px links were only 112px apart; their rectangles overlapped by 24px horizontally and 34px vertically. At 701 × 400, overlap was 9.86px horizontally. | Widths 701–1040 now use centers at 24%, 50% and 76%; narrow and wider layouts keep their own spacing. Actual browser bounds remain a primary-agent check. |
+## Current findings and corrections
 
-The referenced `waterfall-still.svg` was absent during the first source pass and is now present. Independent XML inspection found a 1440 × 900 composition, 36,000 text elements, an embedded Space Mono font, one background rectangle and zero image elements (1,376,022 bytes). It was generated from the authored world by the other assigned agent. The primary agent's actual graphics-loss/fallback observation is recorded below.
+- The primary agent corrected the geometry merge by converting the indexed ground plane with `toNonIndexed()` before combining it with non-indexed rocks. Real-world construction and geometry tests now pass. Merge failures also produce explicit errors instead of relying on a non-null assertion.
+- This reviewer found a setup-failure cleanup gap: `WebGLRenderer` was allocated before world/atlas/post-processing setup, while cleanup was available only from a successfully returned mount. The observed merge-failure path could therefore hide the canvas without releasing the renderer. With explicit authorization, this reviewer added partial-world resource tracking and one idempotent mount disposer. A setup rejection now releases temporary and completed resources, installed listeners/observer, any scheduled frame, and the renderer/context before rethrowing to the page fallback. Normal exit uses the same disposer.
+- A failure-injection test now throws during the third temporary geometry's normal calculation, verifies that all three temporary geometries are disposed exactly once, and verifies that both allocated terrain materials are released without a returned world. This exercises the actual construction error path; it is not a source-string assertion. Actual browser initialization-failure GPU cleanup was not independently exercised.
+- The development `raw` view originally conflicted with the stability inspector: screen rendering left the target stale, allowing an invalid unchanged result. The inspector is now disabled when raw mode is active. Production excludes raw mode entirely.
+- The pool ripple/foam origin was moved to Z=2.78, consistent with the revised bottom impacts at Z=2.75/2.8. The previous Z=2.1/2.2 placement was flagged for alignment review.
+- At the primary agent's request, this reviewer changed only the displayed glyph brightness multiplier from 2.35 to 3.3 while implementing cleanup. Other visual formulas were preserved. The fallback generator uses the same multiplier.
 
-## Rendering and confinement
+## Current rendering and lifecycle
 
-`createWaterfallWorld()` builds authored rocks, fern geometry, water sheets, a pool, spray points and localized mist. Rocks and foliage use static geometry and lighting; water and mist use time-dependent materials. Sheets and falling drops share `streamPoint()` trajectories. The depth buffer provides world-space occlusion against the terrain; this is a geometry-based boundary method rather than the earlier river's painted image masks.
+`createWaterfallWorld()` authors rock slabs, ground, ferns and grass, water sheets, a pool, spray and localized mist. Falling drops share the sheet trajectories and accelerate downward; sheet noise travels in the same direction. Spray lifetime is derived from its ballistic landing root, and RGBA vertex colors fade its opacity before resetting. Rocks, vegetation and sheet geometry retain their buffers across time updates.
 
-The generated scene is rendered only into a target with one pixel per glyph cell. The displayed post-process samples cell colors and paints Space Mono atlas alpha over a constant dark background. The source render is never displayed beneath it. Only glyph ink receives scene color, so there is no photographic or video waterfall underlay. The small brand mark remains its intentional original graphic asset. Slot UVs clamp to texel centers within the chosen atlas glyph.
+The production scene is rendered into a target with one pixel per glyph cell. The displayed post-process paints Space Mono atlas alpha over a constant dark background; only glyph ink receives scene color. The source render is not displayed underneath. The small Shandao return mark remains its intentional original graphic asset. Atlas sampling clamps inside each glyph slot. Bright-water glyph selection depends on cell color and fixed coordinates, with no independent time-driven character cycling.
 
-The final bright-water glyph family is chosen by color and fixed cell coordinates, with no independent time term. The earlier concern about time-driven glyph cycling on blue rock highlights is therefore removed in the final source. Actual scene colors still animate with the water. The primary agent additionally checked scene-target differences using real opaque rock/leaf coverage, rather than assuming every pixel in a rectangular bank region was terrain. Results and their sampled scope are recorded below; they do not claim a universal material-ID mask for the whole composition.
+Depth testing provides world-space occlusion against terrain. The scenery diagnostic renders actual opaque rock/leaf coverage and compares sampled outer-bank cells, rather than assuming all cells in a rectangular bank region are terrain. It reads scene-target colors; equal target colors produce equal final glyphs because the post stage is deterministic for a fixed grid. This is sampled evidence, not a universal semantic water mask for every cell.
 
-At review time, mobile cells were 3.6 × 5.4 CSS pixels and desktop cells 4.6 × 6.8. This favors composition detail but makes individual letter ink only a few pixels tall. The primary agent must judge glyph recognition at native scale; enlarged screenshots and model tests cannot settle that tradeoff.
+Current mobile glyph cells are 3.2 × 4.8 CSS pixels; desktop cells are 4.4 × 6.6. This favors composition detail. Individual character recognition at native scale remains a visual judgment for the primary browser check, not a conclusion from the model tests.
 
-## Tests executed
+Reduced motion freezes shared scene time and does not schedule a continuous loop. Hidden-document transitions cancel/restart scheduling and reset the clock, avoiding a large simulation catch-up. Resize updates the perspective aspect/FOV and target/grid dimensions through a guarded path. Runtime drawing errors, resize failures and context loss stop the loop and hide the opaque canvas so the static fallback can show. A failed mount remains terminal until reload. Non-persisted page exit disposes the mount; exit during asynchronous startup disposes it once startup resolves. Real operating-system preference changes and hidden-tab recovery were not independently tested here.
 
-Seven new tests pass in `tests/waterfall.test.ts`:
+## Current tests, build and fallback
 
-1. Procedural scenery randomness is reproducible for the same seed, differs for another seed and stays within its promised range.
-2. Every sampled drop follows its authored sheet, accelerates downward, stays within bounded lane/depth extents and reaches the receiving ledge. Out-of-range normalized ages clamp to endpoints.
-3. Spray has finite radial travel, a continuous apex and descending movement after the apex.
-4. Each derived lifetime lands on its receiving ledge before reset, including the final maximum authored lift of 3.8; samples just before and after bracket that landing. Spray travel tests also include the final maximum speed of 3.5.
-5. Empty, tiny, mobile and desktop layout sizes produce finite, bounded render targets and the correct frame aspect ratio.
-6. The actual `createWaterfallWorld()` camera contains sampled central falls and receiving ledges at 320 × 400, 390 × 640, 640 × 320, 932 × 430, 1280 × 500, 1280 × 800 and 1920 × 1080.
-7. Eighty actual `updateDrops()` steps verify that spray discontinuities occur only near transparent endpoints, alpha remains finite and bounded, and every static mesh geometry buffer stays unchanged.
+The final `npm test` run passed **24 tests**, including eight waterfall tests:
 
-The seventh check exercises actual Three scene objects and particle attributes without creating a WebGL context. It does not execute shaders or prove pixel-level material confinement. These tests use behavior and projection, not source strings or screenshot hashes. The final full `npm test` run passed all 23 tests in approximately 1.6 seconds, after extending spray fixtures to the final authored lift/speed. No production source was edited during this final pass.
+1. Seeded scenery randomness is repeatable and bounded.
+2. Drops stay on their authored sheet trajectories, accelerate down, remain within lane/depth bounds and reach receiving ledges.
+3. Spray has finite radial travel, a continuous apex and descending motion after the apex, including maximum speed 3.5 and lift 3.8.
+4. Derived lifetimes bracket each receiving-ledge landing before reset.
+5. Empty, tiny, mobile and desktop sizes produce finite perspective parameters and bounded glyph targets.
+6. The actual perspective camera contains the first receiving shelf, lower falls and an impact-pool patch at 320 × 400, 390 × 640, 640 × 320, 932 × 430, 1280 × 500, 1280 × 800 and 1920 × 1080. The upstream crest is deliberately excluded. These are frustum tests, not assertions that every sampled point is unobstructed by foreground terrain.
+7. Eighty actual particle-update steps reset spray near transparency and leave every static mesh geometry buffer unchanged.
+8. Injected partial-construction failure releases created geometry and materials.
 
-## Lifecycle, navigation and remaining checks
+`npm run build` passed TypeScript and Vite after cleanup and brightness changes, producing `waterfall-CuiXuz0z.js` and both HTML entry points. Vite retains its warning for the shared Three chunk: 746.77kB minified / 191.66kB gzip. No dependency or configuration changes were made by this reviewer.
 
-The fixed page has no document scrolling; tea content scrolls inside a native modal. All three tea-pad hashes match real catalog IDs. Opening focuses the product heading; Escape and the return control close the dialog and restore the corresponding anchor. The upper-left Shandao link returns to the koi page. Source behavior alone does not establish that those controls are visible, fully reachable or unobstructed at the required viewport sizes.
+The regenerated perspective fallback was independently parsed: 1440 × 900, 35,990 text elements, one background rectangle, embedded Space Mono, zero image elements, 1,381,902 bytes. SHA-256: `49a7ee956f42482bbe8cf6fc0d366a276b27a9ee0d7194ebf14b1c11c5c59231`. It comes from the same authored world and camera, with a CPU approximation of GPU lighting/shaders; it is not claimed pixel-identical to the live renderer. Actual display and return-navigation recovery belong in the current primary browser report.
 
-Reduced motion keeps shared scene time fixed and schedules no continuous frame loop. Visibility changes stop/restart scheduling without a large simulation catch-up. Resize preserves the centered camera and updates target/grid dimensions. Non-persisted page exit disposes the mounted scene; an exit during asynchronous startup disposes it when startup resolves. Context loss is terminal for that mount, revealing static art and retaining ordinary navigation. These paths require actual runtime checks, including WebGL failure and the generated fallback.
+## Current attributed browser evidence
 
-The primary agent owns final production entry → waterfall → each tea preview → internal scroll → Escape/return → koi/Back evidence at desktop, mobile, short landscape and intermediate 800 × 600 sizing. No browser, physical phone, Safari, touch or real operating-system motion-preference test is claimed by this independent source/model review.
+The primary agent supplied these perspective-stage development-browser results; this reviewer did not execute the browser:
 
-## Final attributed browser evidence
+- At times 0 and 5 seconds, 6,068 sampled opaque rock/leaf outer-bank cells had zero changes; 6,589 other cells changed.
+- Desktop pacing was approximately 59.20 fps with 18.5ms p95; mobile-size pacing approximately 59.70 fps with 18.5ms p95. These are in-app host-browser observations, not physical-phone measurements or a universal steady-60-fps guarantee.
+- Those measurements preceded the final constant glyph-brightness increase and setup-cleanup change. Neither change alters geometry or motion scheduling, but they are not represented as a new measurement of the final bundle.
 
-The primary agent supplied the following actual development-browser results. This reviewer inspected the corresponding diagnostic source but did not execute the browser actions:
+The primary agent is executing the final production journey: koi emblem → waterfall → visible Shandao return link → koi, including browser Back, reachable keyboard focus, viewport bounds, no scrolling, graphics fallback and current visual inspection. This reviewer makes no independent browser, Safari, physical-device, native touch or real operating-system reduced-motion claim.
 
-- At scene times 0 and 5 seconds, the diagnostic checked 5,810 outer-bank cells covered by opaque rock/leaf geometry: zero changed. Another 8,768 cells changed. An earlier unmasked rectangular bank comparison had 136 differences from water visible through terrain gaps; those gaps were correctly excluded using rendered static-geometry coverage. The comparison reads the scene render target. Since the final glyph stage is a deterministic function of cell color and coordinates, equal source cells also retain their final glyph output. The sampled result is limited to the checked outer-bank coverage.
-- At 1280 × 800, the ten-second foreground sample recorded 598 raw frame intervals, approximately 59.86 fps and 18.5ms p95. At 390 × 640, it recorded 597 intervals, approximately 59.67 fps and 18.5ms p95. These are host-browser observations with viewport emulation, not a physical-phone or universal steady-60-fps guarantee. A final static foliage emissive-tint increase followed the measurements; motion, geometry and scheduling were unchanged.
-- At 390 × 640, forced graphics loss hid the canvas, the SVG decoded with natural width 1440 and its fallback composition was visibly present. Green tea opened the correct West Lake Longjing preview; Escape restored the Green tea anchor focus.
+## Historical evidence — superseded composition
 
-Final source reinspection found the eight reported fixes retained, the static glyph fallback present, and no new confirmed production defect within this review's scope. Primary production journeys were still being completed when this report was finalized. Native operating-system reduced motion, physical phones and Safari remain untested; reduced-motion lifecycle conclusions here are from source inspection.
+The earlier orthographic prototype had tea-pad links and preview dialogs. It produced a 5,810-cell outer-bank stability result with zero changes, 8,768 other changed cells, desktop approximately 59.86 fps and mobile-size approximately 59.67 fps. Its graphics-loss check showed an earlier SVG and retained the Green tea preview journey. Those results do not validate the current perspective art or the now-removed tea controls.
+
+Earlier source findings were corrected before this revision: an opaque lost canvas hid the fallback; frame metrics used clamped rather than raw intervals; sheet noise ran upstream; high-lift spray reset before landing; RGB-only spray dimming left black points; resize exceptions bypassed recovery; and intermediate-width tea controls overlapped. The old requirement to keep the entire crest visible was explicitly superseded by the closer perspective composition. The previous 1,376,022-byte SVG and 36,000-text count are historical; use the current fallback hash above.
