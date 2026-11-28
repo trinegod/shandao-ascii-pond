@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080f18">
+  <meta name="description" content="A waterfall, a quiet pool, and a place to begin with tea. Enter the Shandao tea garden.">
+  <title>Shandao — Waterfall Tea Garden</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/SpaceMono-Regular.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+  <main id="waterfall-page" aria-label="Shandao waterfall tea garden" aria-describedby="waterfall-description">
+    <img id="waterfall-fallback" src="/waterfall-still.svg" alt="" aria-hidden="true">
+    <canvas id="waterfall-scene" aria-hidden="true"></canvas>
+    <a class="garden-brand" href="/" aria-label="Shandao — return to the koi pond">
+      <img src="/brand/shan-dao-round-block.svg" alt="Shandao · 山道" width="210" height="111">
+    </a>
+    <h1 class="sr-only">Shandao waterfall tea garden</h1>
+    <p class="sr-only" id="waterfall-description">A pale waterfall tumbles over dark rocks into a quiet pond, surrounded by moss and foliage. The scene is made of ASCII characters. Choose a tea from the lily pads, or select Shandao to return to the koi pond.</p>
+    <nav class="tea-pads" aria-label="Explore tea styles">
+      <a class="tea-pad tea-pad-green" href="#tea/green">Green tea</a>
+      <a class="tea-pad tea-pad-oolong" href="#tea/oolong">Oolong</a>
+      <a class="tea-pad tea-pad-dark" href="#tea/dark">Pu-erh</a>
+    </nav>
+  </main>
+  <dialog id="tea-preview" aria-labelledby="tea-title">
+    <header class="tea-preview-top">
+      <span>SHANDAO / TEA</span>
+      <button id="close-tea" type="button">Return to waterfall <span aria-hidden="true">×</span></button>
+    </header>
+    <div id="tea-content"></div>
+  </dialog>
+  <noscript><p class="no-script">The garden is resting. Enable JavaScript to see the falling water and explore the tea styles.</p></noscript>
+  <script type="module" src="/src/waterfall-page.ts"></script>
+</body>
+</html>
