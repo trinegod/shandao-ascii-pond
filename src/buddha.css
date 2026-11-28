@@ -1,5 +1,6 @@
 @font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Shandao Rain';src:url('/fonts/NotoSansSC-Rain.ttf') format('truetype');font-weight:500;font-display:swap}
 :root{font-family:'Space Mono',monospace;font-size:16px;font-synthesis:none;color:#c0ffd4;background:#000;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
@@ -10,7 +11,7 @@ a:focus-visible{outline:2px solid #7aff9c;outline-offset:5px}
 #buddha-scene,#buddha-fallback{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #buddha-fallback{z-index:0;object-fit:contain;object-position:center;filter:hue-rotate(72deg) saturate(1.7)}
 #buddha-scene{z-index:1;display:block}
-#buddha-scene[hidden]{display:none}
+#buddha-scene[hidden],#buddha-fallback[hidden]{display:none}
 .buddha-brand{position:absolute;z-index:2;left:max(28px,env(safe-area-inset-left));top:max(24px,env(safe-area-inset-top));width:116px;min-height:60px;display:flex;align-items:center;padding:6px 2px;filter:drop-shadow(0 2px 6px #000)}
 .buddha-brand img{display:block;width:100%;height:auto}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

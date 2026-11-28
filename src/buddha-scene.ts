@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {buddhaPose,buddhaViewport,decodeBuddha} from './buddha-model.ts';
 import {matrixRainViewport,rainStrength,rainColumn} from './matrix-model.ts';
+import {RAIN_GLYPHS,RAIN_FONT} from './rain-glyphs.ts';
 
 const surfaceVertex=`varying vec3 n;varying vec3 p;varying vec3 world;
 void main(){p=position;n=normalize(mat3(modelMatrix)*normal);world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
@@ -25,7 +26,21 @@ function makeAtlas(){
   return {texture,count:chars.length};
 }
 
-export async function mountBuddha(canvas:HTMLCanvasElement){
+function makeRainAtlas(){
+  const canvas=document.createElement('canvas');canvas.width=RAIN_GLYPHS.length*32;canvas.height=32;
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('Rain glyph atlas unavailable');
+  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.NoColorSpace;texture.generateMipmaps=false;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;
+  // Empty until the self-hosted font arrives; never bake a missing-glyph box into WebGL.
+  const paint=()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=RAIN_FONT;
+    [...RAIN_GLYPHS].forEach((letter,i)=>ctx.fillText(letter,i*32+16,16));
+    texture.needsUpdate=true;
+  };
+  return {texture,count:RAIN_GLYPHS.length,paint};
+}
+
+export async function mountBuddha(canvas:HTMLCanvasElement,rainFontReady:Promise<void>){
   const resources:Array<{dispose():void}>=[],listeners:Array<()=>void>=[];
   let renderer:T.WebGLRenderer|undefined,disposed=false,failed=false,raf=0,last=0,elapsed=0;
   const timers=new Set<ReturnType<typeof setTimeout>>();
@@ -65,14 +80,23 @@ export async function mountBuddha(canvas:HTMLCanvasElement){
     const sparks=new T.Points(sparkGeometry,sparkMaterial);sparks.frustumCulled=false;statue.add(sparks);
 
     const atlas=makeAtlas();retain(atlas.texture);
+    const rainAtlas=makeRainAtlas();retain(rainAtlas.texture);
     const target=retain(new T.WebGLRenderTarget(1,1,{minFilter:T.NearestFilter,magFilter:T.NearestFilter,depthBuffer:true}));
     const rainField=retain(new T.DataTexture(new Float32Array(4),1,1,T.RGBAFormat,T.FloatType));rainField.needsUpdate=true;
     const postScene=new T.Scene(),postCamera=new T.OrthographicCamera(-1,1,1,-1,0,1);
-    const ascii=retain(new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{source:{value:target.texture},atlas:{value:atlas.texture},grid:{value:new T.Vector2(1,1)},glyphCount:{value:atlas.count},rainField:{value:rainField},rainGrid:{value:new T.Vector2(1,1)},rainAmount:{value:0},aspect:{value:1},time},
+    const ascii=retain(new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{source:{value:target.texture},atlas:{value:atlas.texture},grid:{value:new T.Vector2(1,1)},glyphCount:{value:atlas.count},rainAtlas:{value:rainAtlas.texture},rainGlyphCount:{value:rainAtlas.count},rainCellAspect:{value:1.48},rainField:{value:rainField},rainGrid:{value:new T.Vector2(1,1)},rainAmount:{value:0},aspect:{value:1},time},
       vertexShader:`varying vec2 uvCell;void main(){uvCell=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-      fragmentShader:`uniform sampler2D source;uniform sampler2D atlas;uniform sampler2D rainField;uniform vec2 grid;uniform vec2 rainGrid;uniform float glyphCount;uniform float time;uniform float rainAmount;uniform float aspect;varying vec2 uvCell;
+      fragmentShader:`uniform sampler2D source;uniform sampler2D atlas;uniform sampler2D rainField;uniform sampler2D rainAtlas;uniform float rainGlyphCount;uniform float rainCellAspect;uniform vec2 grid;uniform vec2 rainGrid;uniform float glyphCount;uniform float time;uniform float rainAmount;uniform float aspect;varying vec2 uvCell;
       float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float inkAt(float level,vec2 local){vec2 lo=vec2(level/glyphCount,0.),texel=vec2(.5/(glyphCount*24.),.5/32.);vec2 uv=clamp(lo+local/vec2(glyphCount,1.),lo+texel,lo+vec2(1./glyphCount,1.)-texel);return texture2D(atlas,uv).a;}
+      float rainInkAt(float level,vec2 local){
+        // Keep Hanzi square inside the existing tall rain cells, with room between rows.
+        local.y=(local.y-.5)*rainCellAspect+.5;
+        if(local.y<0.||local.y>1.)return 0.;
+        vec2 lo=vec2(level/rainGlyphCount,0.),texel=vec2(.5/(rainGlyphCount*32.),.5/32.);
+        vec2 uv=clamp(lo+local/vec2(rainGlyphCount,1.),lo+texel,lo+vec2(1./rainGlyphCount,1.)-texel);
+        return texture2D(rainAtlas,uv).a;
+      }
       void main(){
       vec2 cell=floor(uvCell*grid);float light=texture2D(source,(cell+.5)/grid).r;
       vec2 rainUV=vec2(uvCell.x,1.-uvCell.y)*rainGrid,rc=floor(rainUV);
@@ -81,8 +105,8 @@ export async function mountBuddha(canvas:HTMLCanvasElement){
       float rt=max(0.,time-6.2),head=mod(rt*speed+seed*period,period)-9.;
       float behind=head-rc.y;float trail=step(0.,behind)*(1.-smoothstep(0.,tail,behind));
       float leader=(1.-smoothstep(0.,1.15,behind))*step(0.,behind);
-      float code=44.+floor(hash(vec2(rc.x,rc.y+floor(rt*2.+seed*10.)))*(glyphCount-44.));
-      float rainInk=inkAt(code,vec2(fract(rainUV.x),1.-fract(rainUV.y)));
+      float code=floor(hash(vec2(rc.x,rc.y+floor(rt*2.+seed*10.)))*rainGlyphCount);
+      float rainInk=rainInkAt(code,vec2(fract(rainUV.x),1.-fract(rainUV.y)));
       // Dim the far field close to the figure; real geometry then fully occludes it.
       float center=exp(-pow((uvCell.x-.5)*aspect*4.,2.));
       vec3 field=mix(vec3(0.,.24,.022),vec3(.28,1.,.48),leader*.78)*trail*rainInk*(.23-.12*center)*rainAmount;
@@ -122,7 +146,7 @@ export async function mountBuddha(canvas:HTMLCanvasElement){
     }
     function resize(){if(disposed||failed)return;try{
       const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-      const view=buddhaViewport(w,h,devicePixelRatio);renderer!.setPixelRatio(view.pixelRatio);renderer!.setSize(w,h,false);target.setSize(view.columns,view.rows);ascii.uniforms.grid.value.set(view.columns,view.rows);const rainView=matrixRainViewport(w,h);ascii.uniforms.rainGrid.value.set(rainView.columns,rainView.rows);ascii.uniforms.aspect.value=w/h;
+      const view=buddhaViewport(w,h,devicePixelRatio);renderer!.setPixelRatio(view.pixelRatio);renderer!.setSize(w,h,false);target.setSize(view.columns,view.rows);ascii.uniforms.grid.value.set(view.columns,view.rows);const rainView=matrixRainViewport(w,h);ascii.uniforms.rainGrid.value.set(rainView.columns,rainView.rows);ascii.uniforms.aspect.value=w/h;ascii.uniforms.rainCellAspect.value=(h/rainView.rows)/(w/rainView.columns);
       const columnData=new Float32Array(rainView.columns*4);for(let x=0;x<rainView.columns;x++){const c=rainColumn(x,rainView.rows,0);columnData.set([c.seed,c.speed,c.tail,c.period],x*4);}rainField.image={data:columnData,width:rainView.columns,height:1};rainField.needsUpdate=true;
       const lift=w<500&&h<500?view.spanY*24/h:0;camera.position.set(0,1.6-lift,8);camera.lookAt(0,1.3-lift,0);
       camera.left=-view.spanX/2;camera.right=view.spanX/2;camera.top=view.spanY/2;camera.bottom=-view.spanY/2;camera.updateProjectionMatrix();draw();
@@ -150,6 +174,13 @@ export async function mountBuddha(canvas:HTMLCanvasElement){
         if(action==='measure'){frames=[];out.textContent='Measuring…';const timer=setTimeout(()=>{timers.delete(timer);if(disposed)return;const sorted=[...frames].sort((a,b)=>a-b);out.textContent=JSON.stringify({frames:frames.length,fps:1000/(frames.reduce((a,b)=>a+b,0)/frames.length),p95:sorted[Math.floor(sorted.length*.95)],viewport:[innerWidth,innerHeight],glyphs:target.width*target.height,phase:canvas.dataset.phase});},10000);timers.add(timer);}
       });
     }
+    canvas.dataset.rainFont='loading';
+    void rainFontReady.then(()=>{
+      if(disposed||failed)return;
+      rainAtlas.paint();canvas.dataset.rainFont='ready';
+      // Also refresh the static/reduced-motion view without restarting its timeline.
+      try{draw();}catch(error){fail();console.error('Buddha rain update failed',error);}
+    },()=>{if(!disposed&&!failed)canvas.dataset.rainFont='unavailable';});
     resize();resume();return {dispose};
   }catch(error){dispose();throw error;}
 }

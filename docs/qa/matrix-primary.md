@@ -36,3 +36,25 @@ Forced WebGL loss hid the canvas, marked fallback, exposed the loaded glyph SVG 
 Final npm test:36/36. TypeScript and Vite production build pass; git diff --check passes. Five added tests cover coherent downward motion including actual Float32 packing, offscreen-only resets, stable resize identity, rain onset, cell sizing and reduced-motion composition. Existing31 tests continue covering statue scan decoding/fit/turn and koi/wheel behavior. The independent review caught and verified fixes for mismatched model/GPU seeds, an inconsistent under-glyph halo color and the short-screen camera-offset sign. No unresolved confirmed source finding remained.
 
 The shared Three bundle still triggers Vite's existing size advisory. Physical iPhone/Safari, native touch, actual OS reduced motion, no-JavaScript startup and prolonged energy/performance testing remain outstanding. Matrix uses Space Mono ASCII letters, digits and punctuation, not the film's exact custom font. Gold can be revisited without a theme switch. See matrix-independent.md for independent findings and clearly attributed browser evidence.
+
+## Hanzi rain and initial flash refinement — November 27, 2026
+
+Scope: Chinese characters in the background rain and removal of the completed-statue flash before formation. The user explicitly reconfirmed that SHOP/ABOUT must stay exactly as approved. Both menu source files are byte-identical to baseline `4cb5b0d`, including the original decorative code. The body ASCII atlas, surface shading, geometry, camera, timing, palette and koi/gold files are unchanged. The baseline is retained by `codex/matrix-latin-v1` for reversal.
+
+The HTML fallback now starts hidden, rather than waiting for JavaScript to hide it after font/model loading. Real initialization failures explicitly reveal it; a head-registered module error listener preserves that fallback even when the entry module cannot download. No-JavaScript uses a noscript style override. A separate 54-Hanzi atlas uses a licensed, self-hosted 14,736-byte Noto Sans SC subset. Glyphs retain square proportions within the existing rain spacing. The atlas stays empty until successful font readiness; a late arrival uploads it without resetting elapsed time. Font failure leaves the Buddha and menu functioning without background rain.
+
+Final production build: `buddha-CPvzKgtT.js`. Checks performed in the Codex in-app browser against http://127.0.0.1:4175/, not a physical iPhone or Steven's external browser:
+
+- 1280×800, actual pond entry → Buddha: first DOM observation had hidden fallback before the renderer reported ready, with a black initial screenshot. Subsequent final-build entry measured elapsed0.080, phaseforming, hiddenfallback; screenshot showed only the rising base. At13.150seconds it was turning with visible Hanzi rain. No complete-image-to-reset transition was observed. SHOP/ABOUT remain18px and124×56 at their original positions; click, Tab/Return, Escape and focus restoration worked. Final console error/warning log was empty.
+- 390×640, actual pond entry(31.20,156.20,327.59,327.59) → Buddha: hidden fallback before readiness, base-only first screenshot, then formed/turning at9.382seconds with rainFontready. SHOP/ABOUT remain16px,112×52 at x53.20/224.80,y568. Both panels opened and returned focus using close/Escape. Close target(202.01,19,153.99,44) was wholly in view.
+- 320×400 final build: no document overflow, zero visible scene buttons, original112×49.40 menus at x33.59/174.40,y338.60. About opened and returned through the in-view44px close control.
+- 640×320 final build: no overflow, original112×49.40 menus at x46.40/481.59,y258.60. Shop opened, Escape returned focus, and home returned to the pond. Final viewport override reset; clean Buddha preview retained.
+
+A temporary localhost4181 HTTP fixture served the same unmodified production output with no-store responses and bounded failure/delay overrides. No test controls or query behavior were added to the shipped app:
+
+- Chinese font delayed10seconds: renderer continued formation at elapsed2.491, rainFontloading, fallbackhidden. At elapsed14.385 it was turning with rainFontready and Chinese rain visible. No animation reset occurred.
+- Geometry503: canvas hidden and fallback visible; SHOP opened the reading panel, Escape restored focus.
+- Font503: canvas ready, forming at elapsed0.193, rainFontunavailable, fallback still hidden. Only the optional background rain was omitted.
+- Entry modules503: head handler exposed the still and hid the empty canvas. Original native SHOP href `/#shop` successfully reached the retained pond tea-house route.
+
+Independent review audited all54 font codepoints/outlines, preserved-source identity and both failure fixes. Existing36 tests and TypeScript pass; final Vite build and whitespace check pass. Temporary failure server stopped. No extra automated tests that merely mirror this small style/startup edit were added. Physical iPhone/Safari, true JavaScript-disabled browsing, native OS reduced motion and sustained performance/thermal tests remain unverified; prior results above are historical baseline evidence, not new measurements.

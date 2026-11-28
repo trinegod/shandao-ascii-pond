@@ -6,12 +6,26 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="A Buddha in living green ASCII. Explore tea and the world of Shandao.">
   <title>Shandao — Buddha</title>
+  <script>
+    // Register before Vite's module tag; reveal the still only on a real script load failure.
+    window.addEventListener('error',function(event){
+      if(!(event.target instanceof HTMLScriptElement) || event.target.type!=='module')return;
+      function showStill(){
+        document.getElementById('buddha-fallback').hidden=false;
+        document.getElementById('buddha-scene').hidden=true;
+        document.body.dataset.buddha='fallback';
+      }
+      if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showStill,{once:true});
+      else showStill();
+    },true);
+  </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/SpaceMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/NotoSansSC-Rain.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body>
   <main id="buddha-page" aria-label="Shandao Buddha" aria-describedby="buddha-description">
-    <img id="buddha-fallback" src="/buddha-still.svg" alt="" aria-hidden="true">
+    <img id="buddha-fallback" src="/buddha-still.svg" alt="" aria-hidden="true" hidden>
     <canvas id="buddha-scene" aria-hidden="true"></canvas>
     <a class="buddha-brand" href="/" aria-label="Shandao — return to the koi pond">
       <img src="/brand/shan-dao-round-block.svg" alt="Shandao · 山道" width="210" height="111">
@@ -34,7 +48,7 @@
     </nav>
     <div id="buddha-house-content" tabindex="-1"></div>
   </dialog>
-  <noscript><p class="sr-only">A still Buddha is shown. Enable JavaScript to see the statue form and move. Shop and About open the existing tea-house preview.</p></noscript>
+  <noscript><style>#buddha-fallback[hidden]{display:block!important}</style><p class="sr-only">A still Buddha is shown. Enable JavaScript to see the statue form and move. Shop and About open the existing tea-house preview.</p></noscript>
   <script type="module" src="/src/buddha-page.ts"></script>
 </body>
 </html>
