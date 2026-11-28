@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="A seated Buddha forms in golden ASCII characters, turns, and rests in a quiet hover. Shandao.">
+  <meta name="description" content="A Buddha in living green ASCII. Explore tea and the world of Shandao.">
   <title>Shandao — Buddha</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/SpaceMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
@@ -17,9 +17,24 @@
       <img src="/brand/shan-dao-round-block.svg" alt="Shandao · 山道" width="210" height="111">
     </a>
     <h1 class="sr-only">Shandao Buddha</h1>
-    <p class="sr-only" id="buddha-description">A seated Buddha statue forms from golden ASCII characters against a black background, rotates, then rests in a gentle hover. Select Shandao to return to the koi pond.</p>
+    <p class="sr-only" id="buddha-description">A seated Buddha statue forms from green ASCII characters against a black background, rotates, then rests in a gentle hover. Explore Shop or About, or select Shandao to return to the koi pond.</p>
+    <nav class="buddha-menu" aria-label="Shandao">
+      <a class="buddha-menu-link" data-menu="shop" href="/#shop" aria-label="Shop"><span class="buddha-menu-name" aria-hidden="true">SHOP</span></a>
+      <a class="buddha-menu-link" data-menu="about" href="/#about" aria-label="About"><span class="buddha-menu-name" aria-hidden="true">ABOUT</span></a>
+    </nav>
   </main>
-  <noscript><p class="sr-only">A still golden Buddha is shown. Enable JavaScript to see the statue form and move.</p></noscript>
+  <dialog id="buddha-house" aria-labelledby="buddha-house-title">
+    <header class="buddha-house-top">
+      <span>SHANDAO / TEA HOUSE</span>
+      <button id="buddha-house-close" type="button">Return to scene <span aria-hidden="true">×</span></button>
+    </header>
+    <nav class="buddha-house-nav" aria-label="Tea house">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+    </nav>
+    <div id="buddha-house-content" tabindex="-1"></div>
+  </dialog>
+  <noscript><p class="sr-only">A still Buddha is shown. Enable JavaScript to see the statue form and move. Shop and About open the existing tea-house preview.</p></noscript>
   <script type="module" src="/src/buddha-page.ts"></script>
 </body>
 </html>

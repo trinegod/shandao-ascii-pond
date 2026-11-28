@@ -1,0 +1,26 @@
+@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Space Mono';src:url('/fonts/SpaceMono-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{font-family:'Space Mono',monospace;font-size:16px;font-synthesis:none;color:#e7d4a2;background:#000;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#000}
+a{color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible{outline:2px solid #f3e3b3;outline-offset:5px}
+#buddha-page{position:fixed;inset:0;isolation:isolate;overflow:hidden;height:100dvh;background:#000}
+#buddha-scene,#buddha-fallback{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#buddha-fallback{z-index:0;object-fit:contain;object-position:center}
+#buddha-scene{z-index:1;display:block}
+#buddha-scene[hidden]{display:none}
+.buddha-brand{position:absolute;z-index:2;left:max(28px,env(safe-area-inset-left));top:max(24px,env(safe-area-inset-top));width:116px;min-height:60px;display:flex;align-items:center;padding:6px 2px;filter:drop-shadow(0 2px 6px #000)}
+.buddha-brand img{display:block;width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.buddha-inspector{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px;background:#171717;color:#fff;font:12px monospace;display:flex;flex-wrap:wrap;gap:6px}
+.buddha-inspector button{font:inherit;padding:8px;min-height:36px;color:#fff;background:#333;border:1px solid #888}
+.buddha-inspector output{padding:8px}
+@media(max-width:700px){
+ .buddha-brand{left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));width:94px;min-height:50px}
+}
+@media(max-height:500px){
+ .buddha-brand{top:max(10px,env(safe-area-inset-top));width:84px;min-height:44px;padding-block:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

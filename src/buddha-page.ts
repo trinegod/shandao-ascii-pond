@@ -1,5 +1,7 @@
 import './buddha.css';
 import {mountBuddha} from './buddha-scene.ts';
+import {mountBuddhaMenu} from './buddha-menu.ts';
+const disposeMenu=mountBuddhaMenu();
 
 const canvas=document.querySelector<HTMLCanvasElement>('#buddha-scene')!;
 let disposeScene:(()=>void)|undefined;
@@ -8,6 +10,7 @@ window.addEventListener('pagehide',event=>{
   if(event.persisted)return;
   exited=true;
   disposeScene?.();
+  disposeMenu();
 });
 
 // The still glyph statue and home link are available while the renderer loads.
@@ -22,5 +25,6 @@ Promise.race([
 }).catch(error=>{
   canvas.hidden=true;
   document.body.dataset.buddha='fallback';
+  window.dispatchEvent(new Event('buddha-fallback'));
   console.error('Buddha rendering unavailable',error);
 });

@@ -6,6 +6,7 @@ export default defineConfig({
       input: {
         pond: 'index.html',
         buddha: 'buddha.html',
+        gold: 'buddha-gold.html',
         waterfall: 'waterfall.html',
       },
     },

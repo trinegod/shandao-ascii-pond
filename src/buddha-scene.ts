@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {buddhaPose,buddhaViewport,decodeBuddha} from './buddha-model.ts';
+import {matrixRainViewport,rainStrength,rainColumn} from './matrix-model.ts';
 
 const surfaceVertex=`varying vec3 n;varying vec3 p;varying vec3 world;
 void main(){p=position;n=normalize(mat3(modelMatrix)*normal);world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
@@ -15,7 +16,7 @@ light+=.16*(1.-smoothstep(0.,.22,time-birth));
 gl_FragColor=vec4(vec3(light),1.);}`;
 
 function makeAtlas(){
-  const chars=' .,:;!i|/rclxvznutJYCLQ0OZmwqpdbkhao*#MW&8%B@$';
+  const chars=' .,:;!i|/rclxvznutJYCLQ0OZmwqpdbkhao*#MW&8%B@$0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>[]{}+-=/:;';
   const canvas=document.createElement('canvas');canvas.width=chars.length*24;canvas.height=32;
   const ctx=canvas.getContext('2d');if(!ctx)throw Error('Glyph atlas unavailable');
   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='700 28px "Space Mono",monospace';
@@ -65,50 +66,75 @@ export async function mountBuddha(canvas:HTMLCanvasElement){
 
     const atlas=makeAtlas();retain(atlas.texture);
     const target=retain(new T.WebGLRenderTarget(1,1,{minFilter:T.NearestFilter,magFilter:T.NearestFilter,depthBuffer:true}));
+    const rainField=retain(new T.DataTexture(new Float32Array(4),1,1,T.RGBAFormat,T.FloatType));rainField.needsUpdate=true;
     const postScene=new T.Scene(),postCamera=new T.OrthographicCamera(-1,1,1,-1,0,1);
-    const ascii=retain(new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{source:{value:target.texture},atlas:{value:atlas.texture},grid:{value:new T.Vector2(1,1)},glyphCount:{value:atlas.count},time},
+    const ascii=retain(new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{source:{value:target.texture},atlas:{value:atlas.texture},grid:{value:new T.Vector2(1,1)},glyphCount:{value:atlas.count},rainField:{value:rainField},rainGrid:{value:new T.Vector2(1,1)},rainAmount:{value:0},aspect:{value:1},time},
       vertexShader:`varying vec2 uvCell;void main(){uvCell=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-      fragmentShader:`uniform sampler2D source;uniform sampler2D atlas;uniform vec2 grid;uniform float glyphCount;uniform float time;varying vec2 uvCell;
+      fragmentShader:`uniform sampler2D source;uniform sampler2D atlas;uniform sampler2D rainField;uniform vec2 grid;uniform vec2 rainGrid;uniform float glyphCount;uniform float time;uniform float rainAmount;uniform float aspect;varying vec2 uvCell;
       float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-      void main(){vec2 cell=floor(uvCell*grid);float light=texture2D(source,(cell+.5)/grid).r;
-      if(light<.012){gl_FragColor=vec4(0.,0.,0.,1.);return;}
-      float h=hash(cell),value=clamp(pow(light,.95),0.,1.);
-      float shimmer=sin(time*1.6+cell.y*.14+cell.x*.065)*.035;
-      float level=floor(clamp(value*.91+.055+(h-.5)*.10+shimmer,0.,.999)*(glyphCount-1.));
-      vec2 local=fract(uvCell*grid),lo=vec2(level/glyphCount,0.),texel=vec2(.5/(glyphCount*24.),.5/32.);
-      vec2 uv=clamp(lo+local/vec2(glyphCount,1.),lo+texel,lo+vec2(1./glyphCount,1.)-texel);
-      float ink=texture2D(atlas,uv).a;
-      vec3 gold=mix(vec3(.012,.004,.0005),vec3(1.,.60,.18),pow(value,.9));
-      gold=mix(gold,vec3(1.,.87,.48),smoothstep(.72,.99,value)*.8);
-      gl_FragColor=vec4(gold*ink,1.);
+      float inkAt(float level,vec2 local){vec2 lo=vec2(level/glyphCount,0.),texel=vec2(.5/(glyphCount*24.),.5/32.);vec2 uv=clamp(lo+local/vec2(glyphCount,1.),lo+texel,lo+vec2(1./glyphCount,1.)-texel);return texture2D(atlas,uv).a;}
+      void main(){
+      vec2 cell=floor(uvCell*grid);float light=texture2D(source,(cell+.5)/grid).r;
+      vec2 rainUV=vec2(uvCell.x,1.-uvCell.y)*rainGrid,rc=floor(rainUV);
+      // One persistent speed/phase per column. Trails descend in a stable field.
+      vec4 column=texture2D(rainField,vec2((rc.x+.5)/rainGrid.x,.5));float seed=column.r,speed=column.g,tail=column.b,period=column.a;
+      float rt=max(0.,time-6.2),head=mod(rt*speed+seed*period,period)-9.;
+      float behind=head-rc.y;float trail=step(0.,behind)*(1.-smoothstep(0.,tail,behind));
+      float leader=(1.-smoothstep(0.,1.15,behind))*step(0.,behind);
+      float code=44.+floor(hash(vec2(rc.x,rc.y+floor(rt*2.+seed*10.)))*(glyphCount-44.));
+      float rainInk=inkAt(code,vec2(fract(rainUV.x),1.-fract(rainUV.y)));
+      // Dim the far field close to the figure; real geometry then fully occludes it.
+      float center=exp(-pow((uvCell.x-.5)*aspect*4.,2.));
+      vec3 field=mix(vec3(0.,.24,.022),vec3(.28,1.,.48),leader*.78)*trail*rainInk*(.23-.12*center)*rainAmount;
+      float halo=exp(-pow((uvCell.x-.5)*aspect*2.8,2.)-pow((uvCell.y-.52)*2.3,2.));
+      vec3 color=vec3(.00015,.006,.0011)*halo+field;
+      if(light>=.012){
+        float value=clamp(pow(light,.95),0.,1.);
+        // A descending light envelope passes across the sculpture without changing its form.
+        float row=grid.y-cell.y,headFine=mod(rt*(7.+seed*4.)+seed*(grid.y+32.),grid.y+32.);
+        float band=exp(-pow((row-headFine)/9.,2.))*rainAmount;
+        float shimmer=sin(time*1.6+cell.y*.14+cell.x*.065)*.025;
+        float level=floor(clamp(value*.91+.055+(hash(cell)-.5)*.10+shimmer,0.,.999)*43.);
+        if(band>.2&&hash(cell)>.58)level=44.+floor(hash(vec2(cell.x,cell.y+floor(rt*3.)))*(glyphCount-44.));
+        float ink=inkAt(level,fract(uvCell*grid));
+        vec3 green=mix(vec3(.00025,.016,.001),vec3(0.,1.,.0529),pow(value,.9));
+        green=mix(green,vec3(.57,1.,.69),smoothstep(.72,.99,value)*.8+band*.13);
+        color=vec3(.00015,.006,.0011)*halo+green*ink;
+      }
+      gl_FragColor=vec4(color,1.);
       #include <colorspace_fragment>
       }`}));
     const plane=retain(new T.PlaneGeometry(2,2));postScene.add(new T.Mesh(plane,ascii));
     const reduced=matchMedia('(prefers-reduced-motion: reduce)');
     const diagnostic=import.meta.env.DEV&&new URLSearchParams(location.search).has('inspect');
     const raw=import.meta.env.DEV&&new URLSearchParams(location.search).has('raw');
-    let frames:number[]=[],testReduced=false;
+    let frames:number[]=[],testReduced=false,panelOpen=Boolean(document.querySelector('#buddha-house[open]'));
     const fallback=document.querySelector<HTMLImageElement>('#buddha-fallback');
-    const fail=()=>{if(failed||disposed)return;failed=true;cancelAnimationFrame(raf);canvas.hidden=true;canvas.dataset.ready='fallback';if(fallback)fallback.hidden=false;document.body.dataset.buddha='fallback';};
+    const fail=()=>{if(failed||disposed)return;failed=true;cancelAnimationFrame(raf);canvas.hidden=true;canvas.dataset.ready='fallback';if(fallback)fallback.hidden=false;document.body.dataset.buddha='fallback';window.dispatchEvent(new Event('buddha-fallback'));};
     function draw(){
       const still=reduced.matches||testReduced,pose=buddhaPose(elapsed,still);
-      time.value=pose.reveal;statue.rotation.y=pose.yaw;statue.position.y=pose.hover;sparks.visible=!still;
+      time.value=pose.reveal;ascii.uniforms.rainAmount.value=rainStrength(elapsed,still);statue.rotation.y=pose.yaw;statue.position.y=pose.hover;sparks.visible=!still;
       renderer!.setRenderTarget(raw?null:target);renderer!.render(scene,camera);
       if(!raw){renderer!.setRenderTarget(null);renderer!.render(postScene,postCamera);}
-      canvas.dataset.ready='true';canvas.dataset.phase=pose.phase;canvas.dataset.elapsed=elapsed.toFixed(3);canvas.dataset.yaw=pose.yaw.toFixed(4);canvas.dataset.glyphs=String(target.width*target.height);
+      canvas.dataset.ready='true';canvas.dataset.phase=pose.phase;canvas.dataset.elapsed=elapsed.toFixed(3);canvas.dataset.yaw=pose.yaw.toFixed(4);canvas.dataset.glyphs=String(target.width*target.height);canvas.dataset.rain=ascii.uniforms.rainAmount.value.toFixed(3);
+      window.dispatchEvent(new CustomEvent('buddha-frame',{detail:{elapsed,reduced:still}}));
       if(fallback)fallback.hidden=true;
     }
     function resize(){if(disposed||failed)return;try{
       const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-      const view=buddhaViewport(w,h,devicePixelRatio);renderer!.setPixelRatio(view.pixelRatio);renderer!.setSize(w,h,false);target.setSize(view.columns,view.rows);ascii.uniforms.grid.value.set(view.columns,view.rows);
+      const view=buddhaViewport(w,h,devicePixelRatio);renderer!.setPixelRatio(view.pixelRatio);renderer!.setSize(w,h,false);target.setSize(view.columns,view.rows);ascii.uniforms.grid.value.set(view.columns,view.rows);const rainView=matrixRainViewport(w,h);ascii.uniforms.rainGrid.value.set(rainView.columns,rainView.rows);ascii.uniforms.aspect.value=w/h;
+      const columnData=new Float32Array(rainView.columns*4);for(let x=0;x<rainView.columns;x++){const c=rainColumn(x,rainView.rows,0);columnData.set([c.seed,c.speed,c.tail,c.period],x*4);}rainField.image={data:columnData,width:rainView.columns,height:1};rainField.needsUpdate=true;
+      const lift=w<500&&h<500?view.spanY*24/h:0;camera.position.set(0,1.6-lift,8);camera.lookAt(0,1.3-lift,0);
       camera.left=-view.spanX/2;camera.right=view.spanX/2;camera.top=view.spanY/2;camera.bottom=-view.spanY/2;camera.updateProjectionMatrix();draw();
     }catch(error){fail();console.error('Buddha resize failed',error);}}
-    function tick(now:number){raf=0;if(disposed||failed||document.hidden)return;const delta=last?now-last:0;last=now;if(!reduced.matches&&!testReduced)elapsed+=Math.min(delta/1000,.08);
+    function tick(now:number){raf=0;if(disposed||failed||document.hidden||panelOpen)return;const delta=last?now-last:0;last=now;if(!reduced.matches&&!testReduced)elapsed+=Math.min(delta/1000,.08);
       try{draw();}catch(error){fail();console.error('Buddha frame failed',error);return;}
       if(diagnostic&&delta>0){frames.push(delta);if(frames.length>900)frames.shift();}
       if(!reduced.matches&&!testReduced)raf=requestAnimationFrame(tick);
     }
-    function resume(){cancelAnimationFrame(raf);raf=0;last=0;if(!disposed&&!failed&&!document.hidden)raf=requestAnimationFrame(tick);}
+    function resume(){cancelAnimationFrame(raf);raf=0;last=0;if(!disposed&&!failed&&!document.hidden&&!panelOpen)raf=requestAnimationFrame(tick);}
+    const panelChanged=(event:Event)=>{panelOpen=(event as CustomEvent<{open:boolean}>).detail.open;resume();};
+    window.addEventListener('buddha-panel',panelChanged);listeners.push(()=>window.removeEventListener('buddha-panel',panelChanged));
     const loss=(event:Event)=>{event.preventDefault();fail();};canvas.addEventListener('webglcontextlost',loss);listeners.push(()=>canvas.removeEventListener('webglcontextlost',loss));
     document.addEventListener('visibilitychange',resume);listeners.push(()=>document.removeEventListener('visibilitychange',resume));
     reduced.addEventListener('change',resume);listeners.push(()=>reduced.removeEventListener('change',resume));
