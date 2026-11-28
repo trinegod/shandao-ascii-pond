@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-27",
+  "environment": "Codex in-app browser; viewport emulation, not physical phone",
+  "canvas2dDesktop": {
+    "viewport": [
+      1280,
+      800
+    ],
+    "frames": 159,
+    "meanMs": 63.836477987421375,
+    "fps": 15.665024630541874,
+    "p95": 118.4,
+    "max": 202.1
+  },
+  "gpuDesktopBeforeAlphaFix": {
+    "viewport": [
+      1280,
+      800
+    ],
+    "frames": 264,
+    "meanMs": 37.93901515151513,
+    "fps": 26.358090635888953,
+    "p95": 52.4,
+    "max": 83.7
+  },
+  "gpuFinalMobileViewport": {
+    "viewport": [
+      390,
+      640
+    ],
+    "frames": 300,
+    "meanMs": 33.38333333333333,
+    "fps": 29.955067398901647,
+    "p95": 34.9,
+    "max": 49.1
+  },
+  "activeContextPauseChanges": {
+    "water": 0,
+    "life": 0,
+    "plants": 0
+  }
+}

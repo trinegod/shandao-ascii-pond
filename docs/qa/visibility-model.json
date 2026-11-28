@@ -1,0 +1,57 @@
+{
+  "method": "Pure model sampled at actual renderer cell centers, excluding97% lily ellipses; counts are not screenshots and ignore subcell antialiasing/eye perception.",
+  "reports": [
+    {
+      "viewport": [
+        320,
+        400
+      ],
+      "seconds": 600,
+      "sampleEverySeconds": 0.25,
+      "minVisibleFishGlyphCells": 0,
+      "maxConsecutiveSecondsNoFishCells": 1.5,
+      "maxConsecutiveSecondsUnder12FishCells": 2.5,
+      "firstEmptySeconds": 331.25,
+      "maxCenterExcursionBodyLengths": 1.0957668693337963
+    },
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "seconds": 600,
+      "sampleEverySeconds": 0.25,
+      "minVisibleFishGlyphCells": 43,
+      "maxConsecutiveSecondsNoFishCells": 0,
+      "maxConsecutiveSecondsUnder12FishCells": 0,
+      "firstEmptySeconds": null,
+      "maxCenterExcursionBodyLengths": 1.1104267278449542
+    },
+    {
+      "viewport": [
+        640,
+        320
+      ],
+      "seconds": 600,
+      "sampleEverySeconds": 0.25,
+      "minVisibleFishGlyphCells": 92,
+      "maxConsecutiveSecondsNoFishCells": 0,
+      "maxConsecutiveSecondsUnder12FishCells": 0,
+      "firstEmptySeconds": null,
+      "maxCenterExcursionBodyLengths": 1.1309312942355947
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "seconds": 600,
+      "sampleEverySeconds": 0.25,
+      "minVisibleFishGlyphCells": 538,
+      "maxConsecutiveSecondsNoFishCells": 0,
+      "maxConsecutiveSecondsUnder12FishCells": 0,
+      "firstEmptySeconds": null,
+      "maxCenterExcursionBodyLengths": 1.1352577754317406
+    }
+  ]
+}
