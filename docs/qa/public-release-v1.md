@@ -1,0 +1,9 @@
+# Approved public release — November 28, 2026
+
+The owner approved freezing the current koi landing and green Chinese-rain Buddha, packaging a complete backup, and making both the repository and website public. The visual baseline is `ba5d7b75a4b0fb58637835bbc0c4330dbcc0b15d`; SHOP/ABOUT have no visible underlines. Release preparation adds only this record, README links and a third-party notice. All 29 pre-existing static production files match the prior successful deployment byte-for-byte. No rendering or interaction code changed.
+
+Independent audit inspected all 8 reachable commits and 127 blob objects at the approved baseline, plus commit/tag metadata. No credential, token or private-key candidates were detected; this is a bounded audit, not a guarantee. Existing documentation includes local user paths and Git history includes author metadata, which remain part of the owner's requested public source. Font OFLs and museum CC0 provenance are included. The audit found a missing Three.js distribution notice; `public/THIRD_PARTY_NOTICES.txt` now includes the exact installed Three.js MIT notice and is copied into the static output.
+
+The versioned ZIP contains the tracked source, matching static website output, release instructions and a per-file SHA-256 manifest. It excludes dependencies, `.git`, runtime hosting metadata, AppleDouble `._*` sidecars and local session files. ZIP integrity and all manifest entries are verified before release upload. Public visibility does not assign an additional license to the custom code or Shandao brand.
+
+Current application browser evidence remains in `matrix-primary.md`: actual entry, SHOP/ABOUT and return navigation at desktop, phone and short sizes, with the final underline-only refinement checked at1280×800 and390×640. The unchanged production code has a passing TypeScript/Vite build. Physical iPhone/Safari and sustained device performance remain unverified.

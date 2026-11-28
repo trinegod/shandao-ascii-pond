@@ -1,5 +1,7 @@
 # Shandao — the koi pond and Matrix Buddha
 
+[Live website](https://shandao-living-koi-pond.thescale.chatgpt.site) · [Approved v1.0.0 release and complete backup](https://github.com/trinegod/shandao-ascii-pond/releases/tag/v1.0.0)
+
 The full-screen koi landing remains the entrance. Water, koi, lilies, flowers and ripples are rendered from Space Mono glyphs. The original spinning copper Dharma wheel encloses the stationary Round Block mark; eight flames orbit while staying upright. Selecting that central emblem opens a separate black page at `/buddha.html` with a seated Buddha rendered in green ASCII. Both pages fill the viewport without document scrolling.
 
 - The koi scene retains six fish on compact screens and ten on desktop, with red/white, gold and black/gold/white markings, articulated fins/tails, pointer ripples and gentle responses from nearby fish and outer lilies.
