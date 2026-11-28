@@ -58,3 +58,9 @@ A temporary localhost4181 HTTP fixture served the same unmodified production out
 - Entry modules503: head handler exposed the still and hid the empty canvas. Original native SHOP href `/#shop` successfully reached the retained pond tea-house route.
 
 Independent review audited all54 font codepoints/outlines, preserved-source identity and both failure fixes. Existing36 tests and TypeScript pass; final Vite build and whitespace check pass. Temporary failure server stopped. No extra automated tests that merely mirror this small style/startup edit were added. Physical iPhone/Safari, true JavaScript-disabled browsing, native OS reduced motion and sustained performance/thermal tests remain unverified; prior results above are historical baseline evidence, not new measurements.
+
+## Menu underline removal — November 28, 2026
+
+User requested only removing the lines beneath the scene's SHOP and ABOUT labels. Two CSS declarations changed: make the existing bottom border transparent (preserves exact box dimensions), and remove its hover/focus color override. The existing keyboard focus outline, all typography, placement, effects, interactions and rendering code remain unchanged. This explicit refinement supersedes the earlier instruction to preserve the visible underline.
+
+Production preview checked in Codex's in-app browser at1280×800 and390×640. Both links computed transparent bottom borders and text-decoration:none, including the activated/focused state. Bounds remained desktop124×56 at x168.40/987.59,y616 and phone112×52 at x53.20/224.80,y568. Desktop SHOP opened and Escape restored focus; phone ABOUT opened and the in-view44px Return to scene control returned correctly. Screenshots confirmed clean labels without lines. Phone document overflow remained0; viewport override was reset. TypeScript/Vite build and git diff --check passed. No new tests or unrelated source changes; physical-device testing was not performed.

@@ -1,8 +1,8 @@
 .buddha-menu{position:absolute;inset:0;z-index:3;pointer-events:none}
-.buddha-menu-link{position:absolute;left:18%;bottom:max(16%,calc(env(safe-area-inset-bottom) + 24px));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;min-width:124px;min-height:56px;padding:10px 16px;pointer-events:auto;color:#c3ffd0;font-size:18px;font-weight:700;letter-spacing:.18em;line-height:1.4;border-bottom:1px solid #438a57;background:#0008;text-shadow:0 0 12px #0d3c1d;isolation:isolate}
+.buddha-menu-link{position:absolute;left:18%;bottom:max(16%,calc(env(safe-area-inset-bottom) + 24px));transform:translateX(-50%);display:flex;align-items:center;justify-content:center;min-width:124px;min-height:56px;padding:10px 16px;pointer-events:auto;color:#c3ffd0;font-size:18px;font-weight:700;letter-spacing:.18em;line-height:1.4;border-bottom:1px solid transparent;background:#0008;text-shadow:0 0 12px #0d3c1d;isolation:isolate}
 .buddha-menu-link[data-menu="about"]{left:82%}
 .buddha-menu-name{position:relative;z-index:1;background:#000a;padding:3px 0;text-shadow:0 1px 5px #000,0 0 10px #052f13}
-.buddha-menu-link:hover,.buddha-menu-link:focus-visible{color:#edfff0;border-color:#b5ffc2;background:#031107}
+.buddha-menu-link:hover,.buddha-menu-link:focus-visible{color:#edfff0;background:#031107}
 .buddha-menu-link:focus-visible{outline:2px solid #b5ffc2;outline-offset:5px}
 .buddha-menu-symbols{position:absolute;inset:-36px 8px -8px;overflow:hidden;color:#61e784;font:12px/14px 'Space Mono',monospace;white-space:pre;pointer-events:none;z-index:0;mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 .buddha-menu-symbols>span{position:absolute;top:0;text-align:center}
