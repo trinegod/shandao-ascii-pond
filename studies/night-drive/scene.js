@@ -59,7 +59,11 @@ void main(){
   float mr=length((vUv*size-moon.xy)/moon.z);
   glow+=vec3(.26,.40,.65)*exp(-pow(max(0.,mr-.7)*1.7,1.3))*.0135;
   float enter=smoothstep(0.,1.,reveal*1.45-hash(cell)*.24);
-  vec3 final=vec3(.001,.0018,.0035)+glow*reveal+pow(max(col,vec3(0.)),vec3(.74))*1.54*ink*enter;
+  vec3 glyphColor=pow(max(col,vec3(0.)),vec3(.74))*1.54;
+  // Lift existing shadow/midtone ink without raising the black floor or peaks.
+  float value=max(glyphColor.r,max(glyphColor.g,glyphColor.b));
+  float lift=1.+.14*smoothstep(.012,.075,value)*(1.-smoothstep(.38,.85,value));
+  vec3 final=vec3(.001,.0018,.0035)+glow*reveal+glyphColor*lift*ink*enter;
   gl_FragColor=vec4(final,1.);
 }`;
 
@@ -266,7 +270,7 @@ async function start(){
     canvas.dataset.exhaustPoints=JSON.stringify(pipePoints);canvas.dataset.exhaustBursts=String(driving.count);canvas.dataset.exhaustTrigger=String(driving.side);canvas.dataset.activeJets=flame>.005?'2':'0';canvas.dataset.flame=flame.toFixed(3);canvas.dataset.boost=driving.boost.toFixed(3);canvas.dataset.speed=driving.speed.toFixed(3);canvas.dataset.travel=driving.distance.toFixed(3);
     canvas.dataset.boltRoot=JSON.stringify({x:storm.root.x,y:storm.root.y});canvas.dataset.rootCloudDensity=storm.rootDensity.toFixed(3);
     canvas.dataset.drawCalls=String(worldCalls+detailCalls+2);canvas.dataset.cloudClock=t.toFixed(2);canvas.dataset.lightning=storm.strength.toFixed(4);canvas.dataset.weather=storm.strength>.12?'lightning':'calm';canvas.dataset.strikeCount=String(storm.event);canvas.dataset.nextStrike=storm.next.toFixed(2);canvas.dataset.manualStrikes=String(storm.manualCount);canvas.dataset.strikeType=storm.interactive?'tap':'ambient';canvas.dataset.impact=JSON.stringify({x:storm.impact.x,y:storm.impact.y});canvas.dataset.rainClock=t.toFixed(3);
-    frames++;canvas.dataset.ready='true';canvas.dataset.phase=still()?'still':time<1.6?'assembling':'driving';canvas.dataset.frames=String(frames);canvas.dataset.elapsed=t.toFixed(3);canvas.dataset.steering=steering.toFixed(3);canvas.dataset.carX=car.group.position.x.toFixed(3);canvas.dataset.steerTravel=steerTravel.toFixed(3);canvas.dataset.meanFrameMs=(frameSamples.reduce((a,b)=>a+b,0)/Math.max(1,frameSamples.length)).toFixed(1);document.body.dataset.state='ready';document.body.dataset.version='twin-cloud-v11';
+    frames++;canvas.dataset.ready='true';canvas.dataset.phase=still()?'still':time<1.6?'assembling':'driving';canvas.dataset.frames=String(frames);canvas.dataset.elapsed=t.toFixed(3);canvas.dataset.steering=steering.toFixed(3);canvas.dataset.carX=car.group.position.x.toFixed(3);canvas.dataset.steerTravel=steerTravel.toFixed(3);canvas.dataset.meanFrameMs=(frameSamples.reduce((a,b)=>a+b,0)/Math.max(1,frameSamples.length)).toFixed(1);document.body.dataset.state='ready';document.body.dataset.version='midtone-lift-v12';
     const rearCenter=new T.Vector3(0,.75,2.18).applyMatrix4(car.group.matrixWorld).project(camera);
     canvas.dataset.carCenter=JSON.stringify({x:+((rearCenter.x+1)*.5).toFixed(3),y:+((1-rearCenter.y)*.5).toFixed(3)});
     canvas.dataset.carBounds=JSON.stringify(carBounds());

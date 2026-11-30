@@ -130,6 +130,12 @@ Foreground taps below sky coordinate y=.72 select a dense source using matching 
 
 No new dependency, texture asset, geometry pass, timer or visible control was added for the clouds. The exhaust owns and disposes its four resources. Recoverable prior exhaust/storm baseline: `75be10db2786ce0e59e6165b2da1ab0fda7b9cb5`. See QA-TWIN-CLOUD.md and QA-TWIN-CLOUD-INDEPENDENT.md for final artifact evidence.
 
+## Gentle shadow and midtone lift
+
+The user approved a small overall readability lift while retaining the midnight atmosphere. The final glyph-ink pass now applies a scalar gain of up to14% after its existing color transfer. Gain ramps in between maximum RGB values.012 and.075, stays at1.14 through.38, then smoothly falls to1 by.85. A shared scalar preserves hue. It does not change the character-selection density, glyph shape, detail grids, reveal timing, background floor or smooth bloom. Bright moon, flame and lightning cores remain on the original transfer; their dimmer surrounding glyphs can gain readability.
+
+This is a few arithmetic operations in the existing final pass, with no extra draws, texture fetches, resource allocation or animation loop. Input, layout, steering, boost and weather are unchanged. The prior twin-cloud grade remains recoverable in the hosted source at `0a8ec5cac0d380e6032154732795c0db1aefcd2e` and the GitHub study checkpoint at `68940358a9c8b20e336f5073ae97869cb4969651`. Current diagnostics identify `midtone-lift-v12`.
+
 ## Implementation and provenance
 
 Original procedural geometry and shaders. Three.js r186 and Space Mono are copied from the already installed, licensed local study; license files are retained and embedded in the standalone build. No package or external effect suite was installed. The build uses the adjacent pond project's installed esbuild; the published HTML has no runtime dependency on that project and makes no external asset requests.

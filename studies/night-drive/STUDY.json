@@ -1,11 +1,17 @@
 {
   "status": "standalone working concept",
   "integrated_into_main_site": false,
-  "source_commit": "0a8ec5cac0d380e6032154732795c0db1aefcd2e",
-  "scene_version": "twin-cloud-v11",
-  "approved_preview_sha256": "8de43b8cd6f0d1e3b4be6a7baf8008837838131c51fb1a9b887a32a310754113",
-  "approved_preview_bytes": 907163,
-  "preview_sha256": "6bea7774973d0213a423d4fb5acb123d936b9f7ec72b5ef7068e2ea825927e42",
-  "preview_bytes": 907184,
+  "source_commit": "5df0f7e606a7a3ec71bccabb9023b954c8e73651",
+  "scene_version": "midtone-lift-v12",
+  "hosted_preview_sha256": "abf6de18d81261797006f6acced9b244b9c153141e9f1a05062796067742494b",
+  "hosted_preview_bytes": 907424,
+  "preview_sha256": "32b9c8606eb764631c2f356082fc029a48283411968ec8ca6e120226c8a62b02",
+  "preview_bytes": 907445,
+  "previous_checkpoint": {
+    "github_commit": "68940358a9c8b20e336f5073ae97869cb4969651",
+    "source_commit": "0a8ec5cac0d380e6032154732795c0db1aefcd2e",
+    "scene_version": "twin-cloud-v11",
+    "preview_sha256": "6bea7774973d0213a423d4fb5acb123d936b9f7ec72b5ef7068e2ea825927e42"
+  },
   "packaging_note": "Renderer, style and assets match the approved source. Standalone ES module packaging changes bundler strict-mode emission and generated identifier names."
 }

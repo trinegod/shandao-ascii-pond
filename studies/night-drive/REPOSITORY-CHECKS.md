@@ -1,5 +1,11 @@
 # Standalone repository checkpoint
 
+## Subsequent lighting revision
+
+The later `midtone-lift-v12` update adds only a bounded final glyph-color lift and version label to the runtime. The standalone preview was rebuilt successfully at907,445bytes (SHA256 `32b9c8606eb764631c2f356082fc029a48283411968ec8ca6e120226c8a62b02`). Runtime source matches the hosted revision; current QA is in QA-LIGHTING.md and QA-LIGHTING-INDEPENDENT.md. Package, lockfile, assets, interaction code and main pond/Buddha application remain unchanged. This update is confined to the study folder. The original packaging evidence below records the prior checkpoint, not the current preview checksum.
+
+## Original import checkpoint
+
 November29,2026. User requested that the approved car scene be saved as a separate working study in the same GitHub repository as the Shandao koi pond and Matrix Buddha, without integrating it into the website.
 
 ## Contents and isolation

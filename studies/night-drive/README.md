@@ -2,7 +2,7 @@
 
 **Standalone working concept.** This is a separate experiment in the Shandao project, preserved alongside the koi pond and Matrix Buddha. It is not connected to their navigation, routes or production build. There is no shop or checkout integration.
 
-The approved `twin-cloud-v11` scene is a rear-view silver-blue coupe on an endless wet road. A distant illuminated city sits between mountain ridges beneath a detailed full moon, layered moving clouds, rain and lightning. Geometry, lighting and weather are converted to Space Mono glyphs; the scene is not a bitmap with an ASCII overlay.
+The current `midtone-lift-v12` scene is a rear-view silver-blue coupe on an endless wet road. A distant illuminated city sits between mountain ridges beneath a detailed full moon, layered moving clouds, rain and lightning. Geometry, lighting and weather are converted to Space Mono glyphs; the scene is not a bitmap with an ASCII overlay. This revision gently lifts darker and midtone glyph ink by up to14%, preserving the black floor and bright peaks. The previous darker grade remains in Git history at `68940358a9c8b20e336f5073ae97869cb4969651`.
 
 ## Run the saved preview
 
@@ -25,7 +25,7 @@ npm test
 npm run build
 ```
 
-The build regenerates `preview/index.html`. Its checked-in version is907,184bytes, SHA256 `6bea7774973d0213a423d4fb5acb123d936b9f7ec72b5ef7068e2ea825927e42`. Renderer source, styles and assets match the approved study; packaging it as an independent ES module project changes the bundler's strict-mode emission and generated identifiers. [STUDY.json](STUDY.json) records both the original approved artifact and this rebuilt preview. Tests use Node's built-in test runner; esbuild is the only build dependency.
+The build regenerates `preview/index.html`. Its checked-in version is907,445bytes, SHA256 `32b9c8606eb764631c2f356082fc029a48283411968ec8ca6e120226c8a62b02`. Renderer source, styles and assets match the hosted study; packaging it as an independent ES module project changes the bundler's strict-mode emission and generated identifiers. [STUDY.json](STUDY.json) records both the hosted artifact and this rebuilt preview, plus the previous checkpoint. Tests use Node's built-in test runner; esbuild is the only build dependency.
 
 ## Interaction
 
@@ -39,7 +39,7 @@ Steering changes tire spray and leaves brief ripple wakes. Pavement splashes, ra
 
 ## Verification and limits
 
-Eight focused tests pass. Native desktop browser input was checked at1280×800,390×844,320×400 and844×390. An independent review checked twin jets, cooldown, cloud origins, moon-safe paths, controls and reduced motion. See [primary QA](QA-TWIN-CLOUD.md), [independent QA](QA-TWIN-CLOUD-INDEPENDENT.md), and [repository packaging checks](REPOSITORY-CHECKS.md).
+Eight focused tests pass. Native desktop browser input was checked at1280×800,390×844,320×400 and844×390. The brightness revision has [current primary QA](QA-LIGHTING.md) and [independent review](QA-LIGHTING-INDEPENDENT.md). Earlier [twin-jet QA](QA-TWIN-CLOUD.md), [independent feature review](QA-TWIN-CLOUD-INDEPENDENT.md), and [repository packaging checks](REPOSITORY-CHECKS.md) retain the full implementation history.
 
 These are browser layout checks, not physical iPhone/Safari tests. Physical touch, GPU performance and thermals remain unverified. Flame-core and smoke detail is limited by the phone glyph grid. This is a visual concept, not a driving game or commerce implementation.
 
