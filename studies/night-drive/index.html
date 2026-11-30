@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03050a">
+  <title>Shandao — Night Drive · Concept Study</title>
+  <meta name="description" content="An endless moonlit road. An original, living ASCII concept for Shandao.">
+  <link rel="preload" href="./assets/SpaceMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main aria-label="Shandao night drive concept study">
+    <canvas id="scene" role="img" tabindex="0" aria-label="A detailed silver-blue coupe seen from behind, driving down an endless wet road toward an illuminated city in a mountain valley, beneath a full moon, drifting clouds, rain and ASCII lightning. Move a pointer, drag, or use left and right arrow keys to steer. Tap scenery for lightning and localized light. Tap either exhaust below the rear bumper to burst both exhausts with brief acceleration; Tab reaches the two exhaust controls. Enter or Space summons lightning when the scene is focused. Press Escape to center."></canvas>
+    <button class="exhaust-hit" id="exhaust-left" type="button" aria-label="Burst both exhausts — left pipe" hidden></button>
+    <button class="exhaust-hit" id="exhaust-right" type="button" aria-label="Burst both exhausts — right pipe" hidden></button>
+    <header class="identity"><h1 class="sr-only">Shandao — Night drive</h1><button id="logo-strike" type="button" aria-label="Strike the Shandao logo"><img id="mark" src="./assets/shandao.svg" alt="" width="116" height="62"></button></header>
+    <p id="fallback" hidden>This night drive needs WebGL 2. Please open it in a browser with graphics enabled.</p>
+    <noscript><p class="notice">This animated ASCII study needs JavaScript enabled.</p></noscript>
+  </main>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

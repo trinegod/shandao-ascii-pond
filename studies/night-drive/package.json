@@ -1,0 +1,14 @@
+{
+  "name": "shandao-night-drive-study",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Shandao ASCII night-drive concept; not wired into the pond/Buddha website.",
+  "scripts": {
+    "build": "node package-preview.mjs",
+    "test": "node --test drive-response.test.mjs twin-cloud.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

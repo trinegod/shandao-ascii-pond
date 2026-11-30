@@ -1,0 +1,11 @@
+{
+  "status": "standalone working concept",
+  "integrated_into_main_site": false,
+  "source_commit": "0a8ec5cac0d380e6032154732795c0db1aefcd2e",
+  "scene_version": "twin-cloud-v11",
+  "approved_preview_sha256": "8de43b8cd6f0d1e3b4be6a7baf8008837838131c51fb1a9b887a32a310754113",
+  "approved_preview_bytes": 907163,
+  "preview_sha256": "6bea7774973d0213a423d4fb5acb123d936b9f7ec72b5ef7068e2ea825927e42",
+  "preview_bytes": 907184,
+  "packaging_note": "Renderer, style and assets match the approved source. Standalone ES module packaging changes bundler strict-mode emission and generated identifier names."
+}

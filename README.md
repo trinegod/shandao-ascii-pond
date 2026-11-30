@@ -19,6 +19,10 @@ The waterfall is a historical direction: its source and research remain in the r
 
 See `DESIGN.md` and `docs/qa/` for the active brief and actual verification evidence. Physical iPhone/Safari testing remains outstanding. This README describes the implementation, not a live deployment status.
 
+## Standalone studies
+
+[Night Drive](studies/night-drive/README.md) is a separate working ASCII concept: a detailed car, wet road, moonlit city and mountains, interactive twin exhausts and cloud-sourced lightning. Its source, tests, licenses and self-contained preview are preserved under `studies/night-drive/`. It has its own build instructions and is not connected to the koi/Buddha website's navigation, routes or production build.
+
 ## Gold backup
 
 The approved gold version is preserved at `/buddha-gold.html`, without a visible theme switch. Its renderer/CSS are byte-identical to commit `1c2bdd033217f39102500852e53f2f88812efd19`; the page imports point to the preserved files. Git tag `codex/gold-buddha-v1` retains the complete original source. A full source ZIP also sits beside this checkout as `shandao-gold-buddha-v1-backup.zip`. The static model and original SVG remain unchanged.
