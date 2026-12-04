@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030308">
+  <meta name="description" content="A small skeleton, a black rose, and a pool of light. An original living ASCII study by Shandao.">
+  <title>Shandao — The Black Rose</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main aria-label="The Black Rose — an independent Shandao study">
+    <canvas id="scene" role="button" tabindex="0" aria-label="A small sad skeleton sits beside a black rose beneath a silver spotlight. Tap or press Enter or Space to stir the rose and send a gentle ripple through the light."></canvas>
+    <header class="identity" aria-label="Shandao"><span class="wordmark">Shandao</span><span class="seal" lang="zh">山道</span></header>
+    <p id="fallback" hidden>This little scene needs WebGL 2. Try opening it in a current browser with graphics enabled.</p>
+    <p class="sr-only" id="response" aria-live="polite"></p>
+    <noscript><p class="notice">Enable JavaScript to see the skeleton and the black rose.</p></noscript>
+  </main>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

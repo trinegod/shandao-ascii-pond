@@ -1,0 +1,11 @@
+{
+  "status": "standalone working concept",
+  "integrated_into_main_site": false,
+  "source_commit": "432ed4776d8e123ebb19f99ac62bdc880628f163",
+  "scene_version": "black-rose-v1",
+  "hosted_preview_sha256": "a1ec51a1ca4d19ec06f1ec62df81fd6677c03d1a34f9fdce1be7bc019355ad8e",
+  "hosted_preview_bytes": 855355,
+  "preview_sha256": "b7dc17ec1df3585f36e83cca91c12bae1da41093522cb533bc1c8f0b6b54cce2",
+  "preview_bytes": 855376,
+  "packaging_note": "Runtime source, styles, fonts and vendored Three match the hosted study. Portable packaging emits a strict-mode prologue and different minified identifiers under the parent repository TypeScript configuration. The independent preview is not part of the main site build."
+}
