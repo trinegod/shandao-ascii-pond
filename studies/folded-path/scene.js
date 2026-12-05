@@ -8,7 +8,7 @@ import {foldedPathMarkup,FOLDED_PATH_BOUNDS} from './brand-direction-assets.js';
 const canvas=document.querySelector('#scene'),brand=document.querySelector('#brand'),status=document.querySelector('#status');
 brand.innerHTML=foldedPathMarkup();
 const brandLight=createBrandLight(brand.querySelector('svg'));
-const tones={white:'#fffdf5',silver:'#c9c6bd',champagne:'#e3c993'},tone=new URLSearchParams(location.search).get('markTone');
+const tones={white:'#fffdf5',silver:'#c9c6bd',champagne:'#c9bea8'},tone=new URLSearchParams(location.search).get('markTone');
 if(Object.hasOwn(tones,tone))brand.style.setProperty('--mark-ink',tones[tone]);
 const left=brand.querySelector('.fold-left'),right=brand.querySelector('.fold-right'),latin=brand.querySelector('.fold-latin');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),forcedStill=new URLSearchParams(location.search).get('motion')==='still';
@@ -29,7 +29,7 @@ function paint(){if(disposed||lost||!renderer)return;const frozen=still();
  const pose=cameraAt(still()?4:time);camera.position.set(pose.x,pose.y,pose.z);camera.rotation.set(pose.pitch,pose.yaw,pose.roll);material.uniforms.phase.value=(time%PERIOD)/PERIOD*Math.PI*2;
  camera.updateMatrixWorld();viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);frustum.setFromProjectionMatrix(viewProjection);let visible=0;for(const root of roots)if(frustum.intersectsBox(root.bounds))chambers.setMatrixAt(visible++,root.matrix);chambers.count=visible;chambers.instanceMatrix.needsUpdate=true;canvas.dataset.visibleChambers=String(visible);canvas.dataset.triangles=String(geometry.index.count/3*visible);
  light=arcs.update(time,still(),camera);canvas.dataset.arcs=String(light.count);canvas.dataset.charge=light.energy.toFixed(3);renderer.setRenderTarget(target);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(postScene,postCamera);mark();frames++;
- Object.assign(canvas.dataset,{version:'folded-path-champagne-v3',frames:String(frames),time:time.toFixed(3),phase:((time%PERIOD)/PERIOD).toFixed(5),mode:still()?'still':'playing'});
+ Object.assign(canvas.dataset,{version:'folded-path-static-v4',frames:String(frames),time:time.toFixed(3),phase:((time%PERIOD)/PERIOD).toFixed(5),mode:still()?'still':'playing'});
 }
 function tick(now){raf=0;if(disposed||lost||document.hidden)return;if(!last)last=now;const delta=Math.min((now-last)/1000,.1);last=now;if(!still())time+=delta;
  if(!still()&&now-lastPaint>=1000/30){lastPaint=now;paint();}if(!still())raf=requestAnimationFrame(tick);
