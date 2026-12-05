@@ -4,6 +4,8 @@ December 4, 2026. Runtime, source images, masks, fonts, tests and review notes a
 
 Seven tests and independent four-viewport native browser review passed. The existing unrelated research note remains untracked and excluded from the study save. Full font notices are retained, including upstream whitespace.
 
-The official source/publish helper was blocked by automatic approval review before execution: uploading these new drafts and their supplied reference images to the new private Site requires explicit approval for the payload and destination. No remote source push or deployment occurred. Publication and a public GitHub push remain pending that approval. The hosted project was registered privately and remains unpublished.
+The initial publishing attempt was stopped before execution. Steven subsequently approved uploading the two JPGs and draft code, then explicitly requested public access for employer/portfolio review. The official helper pushed source commit `c3ffdb4bad31f83709319bf4af35c257936288d4`. Its archive contained only the two reviewed HTML pages and deployment manifest; both archived pages matched the frozen hashes byte-for-byte. Publication succeeded with audience `public`.
+
+The actual hosted fire entry and `/dissolve` entry were opened in the in-app browser at390×844 without a sign-in gate. Both reached ready state with live frames, accepted a native pause tap and resumed with Enter. The woman reported CJK enabled; neither page overflowed. The host canonicalizes `/dissolve.html` to `/dissolve`. These are browser-emulation checks, not physical-phone testing.
 
 Final logo/typography direction remains pending Steven's mood boards. The non-ASCII video direction is saved locally in the surrounding workspace reference folder and deferred.

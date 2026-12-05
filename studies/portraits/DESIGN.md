@@ -29,3 +29,7 @@ Tap or keyboard Enter/Space pauses/resumes for inspection; no separate visible b
 The user supplied the reference images; source ownership/license beyond that is not independently established. Do not claim these references as original Shandao artwork. The renderer, shader fields and masks are authored here. Space Mono and the existing Noto Sans SC subset retain their OFL notices. The latter contains exactly 54 supported Hanzi; no missing-font substitutions are required when it loads. New original logo/mood-board assets will be credited separately when supplied.
 
 Read the shared UX review playbook for responsive containment, interaction and evidence. No third-party effect package or external visual code was installed. The shared design-resource index was consulted; project identity remains specific to these references.
+
+## Portfolio publication preference
+
+On December 4, 2026, Steven explicitly approved publishing these drafts and supplied reference images, then requested public access for employers and resume use. Keep these Shandao study pages and their repository backup public unless he requests a different audience. This preference concerns Shandao portfolio work, not unrelated accounts or private material.
