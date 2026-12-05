@@ -29,13 +29,13 @@ export function splitPhaseMarkup() {
   <defs>
     <linearGradient id="${id}-shine" class="split-shine-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="125" y2="0"><stop offset="0" stop-color="#fff5c8" stop-opacity="0"/><stop offset=".52" stop-color="#fffbea"/><stop offset="1" stop-color="#fff5c8" stop-opacity="0"/></linearGradient>
     <g id="${id}-letters" transform="translate(56 24) skewX(-12.407) scale(1 1.12)">${splitLetters}</g>
-    <mask id="${id}-shine-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="160"><use href="#${id}-letters" fill="none" stroke="white" stroke-width="1.8"/></mask>
+    <mask id="${id}-shine-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="160"><use href="#${id}-letters" fill="none" stroke="white" stroke-width="2.2"/></mask>
     <clipPath id="${id}-top" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="720" height="76"/></clipPath>
     <clipPath id="${id}-bottom" clipPathUnits="userSpaceOnUse"><rect x="0" y="84" width="720" height="76"/></clipPath>
   </defs>
   <g fill="none" stroke-linejoin="round" stroke-linecap="round">
-    <g clip-path="url(#${id}-top)"><g class="split-top"><use href="#${id}-letters" stroke="var(--mark-cream,#eee5ca)" stroke-width="1.05"/><rect class="split-sheen" x="0" y="0" width="720" height="160" fill="url(#${id}-shine)" stroke="none" mask="url(#${id}-shine-mask)" opacity="0"/></g></g>
-    <g clip-path="url(#${id}-bottom)"><g class="split-bottom"><use href="#${id}-letters" transform="translate(3 4)" stroke="var(--mark-red,#e23d25)" stroke-width=".78"/><use href="#${id}-letters" stroke="var(--mark-cream,#eee5ca)" stroke-width="1.05"/><rect class="split-sheen" x="0" y="0" width="720" height="160" fill="url(#${id}-shine)" stroke="none" mask="url(#${id}-shine-mask)" opacity="0"/></g></g>
+    <g clip-path="url(#${id}-top)"><g class="split-top"><use href="#${id}-letters" stroke="var(--mark-cream,#eee5ca)" stroke-width="1.24"/><rect class="split-sheen" x="0" y="0" width="720" height="160" fill="url(#${id}-shine)" stroke="none" mask="url(#${id}-shine-mask)" opacity="0"/></g></g>
+    <g clip-path="url(#${id}-bottom)"><g class="split-bottom"><use href="#${id}-letters" transform="translate(3 4)" stroke="var(--mark-red,#e23d25)" stroke-width=".78"/><use href="#${id}-letters" stroke="var(--mark-cream,#eee5ca)" stroke-width="1.24"/><rect class="split-sheen" x="0" y="0" width="720" height="160" fill="url(#${id}-shine)" stroke="none" mask="url(#${id}-shine-mask)" opacity="0"/></g></g>
     <path class="split-seam" vector-effect="non-scaling-stroke" d="M28 80H698" stroke="var(--mark-red,#e23d25)" stroke-width=".65" opacity=".55"/>
     <g class="split-gleam" opacity="0" stroke="var(--mark-cream,#eee5ca)" stroke-width=".85"><path vector-effect="non-scaling-stroke" d="M663 20V38M654 29H672"/></g>
   </g>

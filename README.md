@@ -27,7 +27,7 @@ See `DESIGN.md` and `docs/qa/` for the active brief and actual verification evid
 
 ## Portrait motion studies
 
-[Fire Aura and Dissolution](studies/portraits/README.md) are separate, reference-led full-screen studies: a figure with a rising ASCII aura and an anchored woman’s portrait with falling Hanzi/ASCII. Their source images, authored masks, renderer and self-contained pages are preserved under `studies/portraits/`. **Selected branding:** Synchronized Split Phase with a traveling shine on the fire figure; a compact jade-green Vanishing Point/Isometric Gate mark on the portrait. Brighter glyph rendering adds facial contours, full-width orange/gold fire and continuous green melt around the woman’s forehead and chin. Fire tap/Enter now strengthens the masked aura; Space pauses. Both studies remain open for visual refinement. These drafts are not connected to the main site's routes, navigation or production build.
+[Fire Aura and Dissolution](studies/portraits/README.md) are separate, reference-led full-screen studies: a figure with a rising ASCII aura and an anchored woman’s portrait with falling Hanzi/ASCII. Their source images, authored masks, renderer and self-contained pages are preserved under `studies/portraits/`. **Selected branding:** Synchronized Split Phase with a traveling shine on the fire figure; a smaller green Forward Lean mark on the portrait. Glyph rendering preserves the original black fire silhouette and eyes, full-width orange/gold fire and continuous green melt around the woman’s forehead and chin. Fire tap/Enter now strengthens the masked aura; Space pauses. Both studies remain open for visual refinement. These drafts are not connected to the main site's routes, navigation or production build.
 
 ## Gold backup
 
@@ -36,3 +36,7 @@ The approved gold version is preserved at `/buddha-gold.html`, without a visible
 The Buddha and menus keep the project's original Space Mono ASCII symbols. The background rain uses 54 Hanzi from a self-hosted 14.7KB Noto Sans SC subset; source and OFL license are in `public/fonts/`. A delayed font uploads the Chinese atlas when ready without restarting the scene. A failed font omits background rain while the Buddha and navigation remain available. Startup hides the completed still from the first HTML paint; only actual loading/rendering failure or no JavaScript exposes it. The earlier Latin-rain Matrix revision is preserved at commit `4cb5b0dbdbac11766e69928c036760544df9201d`, tagged `codex/matrix-latin-v1`.
 
 No new effect package was added. Shared UI guidance informed the stable controls, source backup, reading-panel separation and independent journey review; see `docs/qa/matrix-primary.md` and `matrix-independent.md` for current evidence.
+
+## Folded Path
+
+[Folded Path](studies/folded-path/README.md) is a separate non-ASCII WebGL study: full-screen recursive chambers, warm amber/orange edges and a white unfolding 山道 mark. Its procedural geometry, shaders, responsive camera, motion controls, tests, research and portable preview are preserved under `studies/folded-path/`. It does not alter the main site or other studies. [Open the live study](https://shandao-folded-path.thescale.chatgpt.site/).

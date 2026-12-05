@@ -39,9 +39,6 @@ void main(){
     float flame=(carried*.22+base*.10+(.055+.94*ribs+.15*fine)*envelope)*(1.+heat*.55);
     flame*=.78+.24*curl;
     light=mix(base*1.18,flame,aura);
-    // Authored relief remains stationary; its brightness and eye shape do not
-    // pulse with the boost. This adds legibility without inventing moving pixels.
-    light=max(light,masks.b*sourceWindow*1.4);
     float column=floor(p.x*83.),seed=hash(column);
     float sparkY=fract(seed-phase/TAU*(1.+floor(seed*3.)));
     float spark=exp(-pow((p.y-sparkY)/.009,2.))*step(.91,seed)*aura*envelope;
@@ -61,7 +58,7 @@ void main(){
     float thread=.5+.5*sin(p.y*38.-phase*4.+seed*TAU);
     float removal=masks.r*(.13+.27*thread)*lane;
     light=base*(1.-removal)*1.13;
-    stream=lane*(carried*(.38+.34*thread)+drops*max(carried*.65,.07));
+    stream=lane*(carried*(.40+.38*thread)+drops*max(carried*.72,.08));
     stream*=1.-masks.g*.94;motionWeight=masks.r;
     // The stronger trails must fade inside the reference boundary too; otherwise
     // their residual ink reveals a rectangular panel against the black page.

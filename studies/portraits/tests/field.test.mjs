@@ -8,10 +8,10 @@ test('portrait face and hand anchors survive while exterior lanes remain active'
   for(const [x,y] of [[.39,.245],[.62,.32],[.61,.405],[.38,.81]]){const [motion,anchor]=maskAt('dissolve',x,y);assert.ok(anchor>.99);assert.ok(motion<.061);}
   assert.ok(maskAt('dissolve',.78,.55)[0]>.8);assert.ok(maskAt('dissolve',.72,.65)[2]>.8);
 });
-test('new contour and melt regions stay bounded without displacing facial anchors',()=>{
+test('restored face stays free of invented relief while melt regions remain active',()=>{
   for(const [x,y] of [[.315,.267],[.471,.389],[.39,.557]]){
     const [motion,anchor,relief]=maskAt('fire',x,y);
-    assert.ok(motion<.01);assert.ok(anchor>.99);assert.ok(relief>.12);
+    assert.ok(motion<.01);assert.ok(anchor>.99);assert.equal(relief,0);
   }
   for(const [x,y] of [[.4,.10],[.70,.49],[.75,.58]]){
     const [motion,,lanes]=maskAt('dissolve',x,y);assert.ok(motion>.25);assert.ok(lanes>.4);
