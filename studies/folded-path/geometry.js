@@ -1,5 +1,5 @@
 // A periodic lattice of Menger chambers: solid occluding volumes, not a flat grid.
-export const CELL=9, PERIOD=18;
+export const CELL=9, PERIOD=16.5;
 export function mengerCells(level=2,size=CELL,x=0,y=0,z=0){
   if(!level)return [[x,y,z,size]];
   const a=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
@@ -17,7 +17,9 @@ export function drawingSize(w,h,dpr){
 }
 export function foldAt(time,still=false){
  const t=still?1:Math.max(0,Math.min(1,(time-1.4)/3.3));const ease=1-Math.pow(1-t,3);
- return {scale:.03+.97*ease,opacity:Math.min(1,t*4),lift:(1-ease)*26,latin:Math.max(0,(ease-.65)/.35)};
+ // Panels settle at 4.7s; wait one second before a smooth 2.1s word reveal.
+ const word=still?1:Math.max(0,Math.min(1,(time-5.7)/2.1));
+ return {scale:.03+.97*ease,opacity:Math.min(1,t*4),lift:(1-ease)*26,latin:word*word*(3-2*word)};
 }
 // Cull internal faces AND edges shared by coplanar surfaces. Contiguous voxels
 // therefore read as one architectural volume, rather than a checkerboard.

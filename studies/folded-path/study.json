@@ -1,1 +1,11 @@
-{"title":"Shandao — Folded Path","status":"independent portfolio motion study","renderer":"Three.js / WebGL2, procedural geometry and SVG","entry":"index.html","motion":"18-second periodic camera; one-time Folded Path mark assembly","controls":"Tap, Enter or Space pauses/resumes; reduced motion supported","source_reference":"User-supplied traveling wireframe tunnel MOV; warm album screenshot is palette-only","integration":"Not connected to main Shandao site"}
+{
+  "title": "Shandao — Folded Path",
+  "status": "independent portfolio motion study",
+  "renderer": "Three.js / WebGL2, procedural geometry and SVG",
+  "entry": "index.html",
+  "motion": "16.5-second periodic camera; one-time folded mark; delayed Latin fade",
+  "controls": "Tap anywhere, Enter or Space sparks lightning; continuous motion without a pause control; system reduced motion supported",
+  "source_reference": "User-supplied traveling wireframe tunnel MOV; warm album screenshot is palette-only",
+  "integration": "Not connected to main Shandao site",
+  "palette": "Amber/orange chambers with muted champagne #e3c993 mark"
+}

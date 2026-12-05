@@ -39,6 +39,6 @@ No new effect package was added. Shared UI guidance informed the stable controls
 
 ## Folded Path
 
-[Folded Path](studies/folded-path/README.md) is a separate non-ASCII WebGL study: full-screen recursive chambers, warm amber/orange edges and a white unfolding 山道 mark, branching electrical arcs and more vibrant amber light. Its procedural geometry, shaders, responsive camera, motion controls, tests, research and portable preview are preserved under `studies/folded-path/`. It does not alter the main site or other studies. [Open the live study](https://shandao-folded-path.thescale.chatgpt.site/).
+[Folded Path](studies/folded-path/README.md) is a separate non-ASCII WebGL study: full-screen recursive chambers, warm amber/orange edges and a muted champagne unfolding 山道 mark, branching electrical arcs and vibrant amber light. Its procedural geometry, shaders, responsive camera, location-aware tap lightning, tests, research and portable preview are preserved under `studies/folded-path/`. It does not alter the main site or other studies. [Open the live study](https://shandao-folded-path.thescale.chatgpt.site/).
 
-The Folded Path [logo color study](https://shandao-folded-path.thescale.chatgpt.site/color-study) compares white, warm silver and muted champagne on identical still scenes. The main experience keeps white pending the final color choice.
+The Folded Path [logo color study](https://shandao-folded-path.thescale.chatgpt.site/color-study) compares white, warm silver and muted champagne on identical still scenes. Muted champagne is now selected for the main experience. Motion stays continuous during taps; nearby electrical strikes reflect on the lettering.
