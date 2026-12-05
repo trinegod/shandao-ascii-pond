@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createBurst,BURST_DURATION} from '../burst.js';
+import {brandFrame} from '../brand-motion.js';
+test('fire bursts rise smoothly, remain bounded, do not stack, and fully settle',()=>{
+  const burst=createBurst();assert.equal(burst.trigger(1,true),false);assert.equal(burst.trigger(NaN),false);assert.equal(burst.trigger(1),true);
+  assert.equal(burst.sample(1).heat,0);let max=0,previous=0;
+  for(let n=0;n<400;n++){const t=1+n/100,heat=burst.sample(t).heat;assert.ok(heat>=0&&heat<=1);assert.ok(Math.abs(heat-previous)<.1);max=Math.max(max,heat);previous=heat;}
+  assert.ok(max>.99);assert.equal(burst.sample(1+BURST_DURATION).heat,0);
+  assert.equal(burst.trigger(2),false);assert.equal(burst.sample(2).count,1);assert.equal(burst.trigger(4),true);
+  assert.equal(burst.sample(4.2,true).heat,0);burst.reset();assert.equal(burst.sample(4.3).heat,0);
+});
+test('split halves assemble once, gleam ends, and still mode is fully formed',()=>{
+  assert.equal(brandFrame(0).top,0);assert.equal(brandFrame(0).bottom,0);
+  assert.ok(brandFrame(.7).top>brandFrame(.7).bottom);assert.equal(brandFrame(2).top,1);assert.equal(brandFrame(2).bottom,1);
+  assert.ok(brandFrame(2.5).gleam>.9);for(const t of [3,16,32,100])assert.equal(brandFrame(t).gleam,0);
+  assert.deepEqual(brandFrame(0,true),{top:1,bottom:1,seam:1,gleam:0,portrait:1});
+});

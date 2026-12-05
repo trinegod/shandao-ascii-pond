@@ -27,7 +27,7 @@ See `DESIGN.md` and `docs/qa/` for the active brief and actual verification evid
 
 ## Portrait motion studies
 
-[Fire Aura and Dissolution](studies/portraits/README.md) are separate, reference-led full-screen studies: a figure with a rising ASCII aura and an anchored woman’s portrait with falling Hanzi/ASCII. Their source images, authored masks, renderer and self-contained pages are preserved under `studies/portraits/`. **Final logo and visual identity await the new mood boards.** These drafts are not connected to the main site's routes, navigation or production build.
+[Fire Aura and Dissolution](studies/portraits/README.md) are separate, reference-led full-screen studies: a figure with a rising ASCII aura and an anchored woman’s portrait with falling Hanzi/ASCII. Their source images, authored masks, renderer and self-contained pages are preserved under `studies/portraits/`. **Selected branding:** Split Phase on the fire figure; a jade-green Vanishing Point/Isometric Gate mark on the portrait. Fire tap/Enter now strengthens the masked aura; Space pauses. Both studies remain open for visual refinement. These drafts are not connected to the main site's routes, navigation or production build.
 
 ## Gold backup
 

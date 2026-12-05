@@ -1,22 +1,31 @@
 {
-  "status": "motion drafts; final logo and mood boards pending",
+  "status": "selected mood-board branding and interactive fire; standalone portfolio studies",
   "integrated_into_main_site": false,
-  "scene_version": "portraits-v1",
-  "publication_status": "public motion drafts",
+  "scene_version": "portraits-brand-v2",
+  "publication_status": "public portrait studies",
   "fire": {
     "entry": "index.html",
-    "bytes": 808466,
-    "sha256": "03b9eb0b1f31ab69195b21768d02b1c414bed15b3593c15487e6751b97f22a9c"
+    "bytes": 838135,
+    "sha256": "d3b589e1c7c1bc5ea224544374a20d3dc929a81f963355196a89fe536ee9c9b9"
   },
   "dissolution": {
     "entry": "dissolve.html",
-    "bytes": 808519,
-    "sha256": "79916e4d1c8c66c3da68e60ee39abc88e265d5f3426f9440bc9ef2721cc430cf"
+    "bytes": 838115,
+    "sha256": "70cee84b99b8f0d80310e63720dff3d473f63b2b27aea05895a91d0c0e820296"
   },
   "packaging_note": "Hosted-source and portable repository builds are byte-identical. User-supplied JPGs are sampling inputs, embedded in the HTML, and are not displayed as underlying image layers.",
-  "source_commit": "c3ffdb4bad31f83709319bf4af35c257936288d4",
+  "source_commit": "5770aa8c533c21f31f8e54549759ccb2c58e7e67",
   "public_urls": {
     "fire": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/",
     "dissolution": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve"
-  }
+  },
+  "branding": {
+    "fire": "20 / Split Phase; opposite-half entrance and one O-end gleam",
+    "dissolution": "14 / Vanishing Point + 18 / Isometric Gate; all-green projected SHANDAO/\u5c71\u9053"
+  },
+  "interaction": {
+    "fire": "tap/Enter: bounded aura boost; Space: pause/resume",
+    "dissolution": "tap/Enter/Space: pause/resume"
+  },
+  "saved_version": 2
 }
