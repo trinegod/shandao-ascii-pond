@@ -15,7 +15,8 @@ export function panelPose(time,arm,index,still=false,pulse=0){
 }
 export function corePose(time,still=false){
  const phase=still?0:((time/PERIOD)%1+1)%1;
- return {turn:still?0:Math.PI*.5*smooth((phase-.1)/.76),tilt:still?0:Math.sin(tau*phase)*.12};
+ // One brisk, eased quarter-turn, then a precise rest. No rocking or overshoot.
+ return {turn:still?0:Math.PI*.5*smooth((phase-.18)/.22),tilt:0};
 }
 export function pulseAt(time,trigger,still=false){
  const age=time-trigger;if(still||age<0||age>2.2)return {energy:0,front:0};

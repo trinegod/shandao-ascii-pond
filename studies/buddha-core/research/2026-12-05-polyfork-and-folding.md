@@ -59,3 +59,9 @@ Steven requested a broader set beyond the shrine/temple recommendations. Verifie
 | [Glowing Rune Stone](https://polyfork.dev/asset/glowing-rune-stone-5a5558) | Minimal focal object for symbols and expanding rings. |
 
 Next-study brief is provisional: a shrine planted in space while geometry from the traveling-tunnel reference flows around/beneath it, possibly wave-like. Steven asked to browse alternatives first. No new scene, asset download, installation or purchase was started. Keep the current Buddha panel motion untouched while refining its cutout.
+
+## Accessories for the selected next shrine direction
+
+Steven now favors the Ancestral Shrine, with only the foundation shallowly submerged, moving geometric surroundings and slow doors revealing a small vertical illuminated Shandao mark. Finish the current Buddha revision first.
+
+Verified official pages: [Stone Lantern](https://polyfork.dev/asset/stone-lantern-d56d0a), [Lotus Flower Cluster](https://polyfork.dev/asset/lotus-flower-cluster-bc129a), [Offering Box](https://polyfork.dev/asset/offering-box-c85bd3). Proposed use: one warm lantern near the waterline or a restrained lotus cluster, keeping the shrine dominant. The offering box is an optional interior detail. No accessory is adopted yet; inspect the selected meshes/license before implementation. The catalog's Lustral Water Basin link did not load in the web reader, so it is not a verified recommendation here.

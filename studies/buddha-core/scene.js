@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import {ARM_AXES,PANEL_COUNT,PANELS_PER_ARM,PERIOD,panelPose,corePose,pulseAt,viewportSize} from './motion.js';
-import {panelVertex,panelFragment,faceVertex,faceFragment} from './shaders.js';
+import {panelVertex,panelFragment,faceVertex,faceFragment,coreGlowVertex,coreGlowFragment} from './shaders.js';
 import {createTapGesture} from './tap-gesture.js';
+import {alignedCoreOffset,FACE_SIZE} from './core-layout.js';
+import {createBrandMask,MARKED_PANELS} from './brand-mark.js';
 
 const canvas=document.querySelector('#scene'),status=document.querySelector('#status'),failure=document.querySelector('#failure');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),forceStill=new URLSearchParams(location.search).get('motion')==='still';
@@ -9,13 +11,14 @@ const isStill=()=>reduced.matches||forceStill;
 const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-4,4,4,-4,.1,50);
 camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();
 const world=new THREE.Group();scene.add(world);
-let renderer,panels,panelGeometry,panelMaterial,face,faceGeometry,faceMaterial,texture,cube,cubeGeometry,cubeMaterial,cubeEdges,cubeLineMaterial;
+let renderer,panels,panelGeometry,panelMaterial,face,faceGeometry,faceMaterial,texture,brandTexture,cube,cubeGeometry,cubeMaterial,cubeEdges,cubeLineMaterial,cubeGlowMaterial;
 let raf=0,time=0,last=0,lastPaint=0,frames=0,trigger=-Infinity,pulses=0,dead=false,lost=false,ready=false;
 const dummy=new THREE.Object3D(),normal=new THREE.Vector3(0,0,1),axis=new THREE.Vector3(),turn=new THREE.Quaternion(),euler=new THREE.Euler();
 const energy=new Float32Array(PANEL_COUNT),shade=new Float32Array(PANEL_COUNT);
 const bases=ARM_AXES.map(v=>new THREE.Quaternion().setFromUnitVectors(normal,new THREE.Vector3(...v)));
 const faceAnchor=new THREE.Vector3().copy(camera.position).normalize().multiplyScalar(1.05);
 const faceTilt=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-.07);
+const coreBaseColor=new THREE.Color(0xa2ad9f),coreLitColor=new THREE.Color(0xf2dfa8);
 function paint(){
  if(!ready||dead||lost)return;
  const still=isStill(),t=still?0:time,pulse=pulseAt(t,trigger,still),core=corePose(t,still);
@@ -32,16 +35,20 @@ function paint(){
   energy[n]=Math.min(1,wave+.10*p.opening);openSum+=p.opening;n++;
  }
  panels.instanceMatrix.needsUpdate=true;panelGeometry.attributes.energy.needsUpdate=true;
+ panelMaterial.uniforms.clock.value=t;
  cube.rotation.set(core.tilt,core.turn,0);
- cubeLineMaterial.opacity=.30+pulse.energy*.22;
+ cubeLineMaterial.opacity=.30+pulse.energy*.55;
+ cubeLineMaterial.color.copy(coreBaseColor).lerp(coreLitColor,pulse.energy*.8);
+ cubeGlowMaterial.uniforms.charge.value=pulse.energy;
  face.position.copy(faceAnchor);face.position.y+=.015;
  face.quaternion.copy(camera.quaternion).multiply(faceTilt);
  faceMaterial.uniforms.reveal.value=still?1:Math.min(1,time/1.1);
- faceMaterial.uniforms.charge.value=still?0:pulse.energy*.65+.035*(.5+.5*Math.sin(t/PERIOD*Math.PI*2));
+ faceMaterial.uniforms.charge.value=still?0:pulse.energy;
+ faceMaterial.uniforms.lightPhase.value=Math.max(0,Math.min(1,(t-trigger)/2.2));
  canvas.setAttribute('role',still?'img':'button');canvas.tabIndex=still?-1:0;
  canvas.setAttribute('aria-label',still?'Buddha Core. A complete still view of the illustrated face and six panel stacks.':'Buddha Core. Tap, Enter or Space to send a gentle pulse through the folding panels.');
  renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{version:'buddha-core-v3',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT)});
+ Object.assign(canvas.dataset,{version:'buddha-core-v4',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*.5),markedPanels:MARKED_PANELS.join(',')});
 }
 function resize(){
  if(!renderer||dead)return;
@@ -67,7 +74,7 @@ canvas.addEventListener('click',e=>{if(e.detail===0)awaken();});
 document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);raf=0;last=0;if(!document.hidden)start();});
 reduced.addEventListener('change',()=>{cancelAnimationFrame(raf);raf=0;paint();start();});
 window.addEventListener('resize',resize);
-function dispose(){if(dead)return;dead=true;cancelAnimationFrame(raf);raf=0;panels?.dispose();panelGeometry?.dispose();panelMaterial?.dispose();faceGeometry?.dispose();faceMaterial?.dispose();texture?.dispose();cubeGeometry?.dispose();cubeMaterial?.dispose();cubeEdges?.dispose();cubeLineMaterial?.dispose();renderer?.dispose();}
+function dispose(){if(dead)return;dead=true;cancelAnimationFrame(raf);raf=0;panels?.dispose();panelGeometry?.dispose();panelMaterial?.dispose();faceGeometry?.dispose();faceMaterial?.dispose();texture?.dispose();brandTexture?.dispose();cubeGeometry?.dispose();cubeMaterial?.dispose();cubeEdges?.dispose();cubeLineMaterial?.dispose();cubeGlowMaterial?.dispose();renderer?.dispose();}
 window.addEventListener('pagehide',e=>{cancelAnimationFrame(raf);raf=0;if(!e.persisted)dispose();});
 window.addEventListener('pageshow',()=>{last=0;start();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;failure.hidden=false;document.body.dataset.status='graphics-lost';});
@@ -79,19 +86,26 @@ async function init(){
   for(let i=0;i<PANEL_COUNT;i++)shade[i]=(i%6)/5;
   panelGeometry.setAttribute('energy',new THREE.InstancedBufferAttribute(energy,1));
   panelGeometry.setAttribute('shade',new THREE.InstancedBufferAttribute(shade,1));
-  panelMaterial=new THREE.ShaderMaterial({vertexShader:panelVertex,fragmentShader:panelFragment,side:THREE.DoubleSide});
+  const marks=new Float32Array(PANEL_COUNT);for(const index of MARKED_PANELS)marks[index]=1;
+  panelGeometry.setAttribute('brand',new THREE.InstancedBufferAttribute(marks,1));
+  brandTexture=new THREE.CanvasTexture(createBrandMask());brandTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+  panelMaterial=new THREE.ShaderMaterial({vertexShader:panelVertex,fragmentShader:panelFragment,side:THREE.DoubleSide,uniforms:{brandMask:{value:brandTexture},clock:{value:0}}});
   panels=new THREE.InstancedMesh(panelGeometry,panelMaterial,PANEL_COUNT);panels.frustumCulled=false;world.add(panels);
   cube=new THREE.Group();cubeGeometry=new THREE.BoxGeometry(1.5,1.5,1.5);
   cubeMaterial=new THREE.MeshBasicMaterial({color:0x080c0a,transparent:true,opacity:.3,depthWrite:false});
   cube.add(new THREE.Mesh(cubeGeometry,cubeMaterial));
   cubeEdges=new THREE.EdgesGeometry(cubeGeometry);cubeLineMaterial=new THREE.LineBasicMaterial({color:0xa2ad9f,transparent:true,opacity:.32});
   cube.add(new THREE.LineSegments(cubeEdges,cubeLineMaterial));world.add(cube);
+  cubeGlowMaterial=new THREE.ShaderMaterial({vertexShader:coreGlowVertex,fragmentShader:coreGlowFragment,uniforms:{charge:{value:0}},transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
+  const cubeGlow=new THREE.Mesh(cubeGeometry,cubeGlowMaterial);cubeGlow.renderOrder=2;cube.add(cubeGlow);
   texture=await new THREE.TextureLoader().loadAsync('./assets/buddha-illustration.jpg');
   if(dead){texture.dispose();return;}
   texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
-  faceGeometry=new THREE.PlaneGeometry(2.02,2.02);
-  faceMaterial=new THREE.ShaderMaterial({vertexShader:faceVertex,fragmentShader:faceFragment,uniforms:{artwork:{value:texture},reveal:{value:0},charge:{value:0}},transparent:true,depthWrite:true,side:THREE.DoubleSide});
+  faceGeometry=new THREE.PlaneGeometry(FACE_SIZE,FACE_SIZE);
+  faceMaterial=new THREE.ShaderMaterial({vertexShader:faceVertex,fragmentShader:faceFragment,uniforms:{artwork:{value:texture},reveal:{value:0},charge:{value:0},lightPhase:{value:0}},transparent:true,depthWrite:true,side:THREE.DoubleSide});
   face=new THREE.Mesh(faceGeometry,faceMaterial);face.renderOrder=1;world.add(face);
+  const facePosition=faceAnchor.clone();facePosition.y+=.015;
+  cube.position.copy(alignedCoreOffset(camera,facePosition,camera.quaternion.clone().multiply(faceTilt)));
   ready=true;resize();document.body.dataset.status='ready';start();
  }catch(error){dispose();failure.hidden=false;canvas.setAttribute('role','img');canvas.tabIndex=-1;canvas.setAttribute('aria-label','Buddha Core could not load.');document.body.dataset.status='failed';console.error('Buddha Core initialization failed',error);}
 }

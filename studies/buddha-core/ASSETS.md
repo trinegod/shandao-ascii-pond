@@ -6,3 +6,5 @@
 - The procedural geometry, timing, shaders and interaction code are authored for this study. They are an interpretation of the reference, not a claim that the source artist's code was obtained.
 - Three.js 0.186.1: MIT, notice in `assets/Three-MIT.txt` and embedded in the generated HTML. esbuild 0.28.2 is a development dependency. No new third-party effect library, tracking script or hosted font is used.
 - An alternate generated sculptural head was explored and rejected in favor of the user's illustration. That generated asset is not included in this project or public backup.
+- V4 `brand-mark.js` reuses the exact original geometric Latin SHANDAO contours from this project's Folded Path `brand-direction-assets.js`. It includes no CJK contours or runtime font. A native offscreen canvas rasterizes those editable paths once for the two panel surfaces; no image generation or downloaded asset is used.
+- V4 keeps the exact JPEG and V3 alpha mask. Slight saturation/warm-pigment lift and tap highlights are runtime shading; the apparent refraction is an authored light sweep over a planar illustration, not a new sculptural mesh or physical ray tracing.

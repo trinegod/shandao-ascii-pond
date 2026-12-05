@@ -1,0 +1,42 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
+import {alignedCoreOffset,FACE_SIZE,CORE_HALF,JEWEL_UV} from '../core-layout.js';
+import {corePose,PERIOD,viewportSize,panelPose,ARM_AXES} from '../motion.js';
+import {MARKED_PANELS} from '../brand-mark.js';
+
+test('cube has exact, non-rocking holds around one brisk monotonic turn',()=>{
+ for(const t of [0,.5,.99,2.3,3,4.5,5.599]){const p=corePose(t);assert.equal(p.tilt,0);assert.ok(p.turn===0||p.turn===Math.PI/2);}
+ let previous=0,moving=0;
+ for(let t=0;t<PERIOD;t+=.001){const p=corePose(t);assert.equal(p.tilt,0);assert.ok(p.turn>=previous&&p.turn<=Math.PI/2);if(p.turn>0&&p.turn<Math.PI/2)moving+=.001;previous=p.turn;}
+ assert.ok(moving>1.1&&moving<1.3,'turn takes about 1.23 seconds, leaving more than four seconds of exact rest');
+ assert.deepEqual(corePose(2,true),{turn:0,tilt:0});
+});
+test('held front corner meets the jewel and vertical edge tracks nose center on every viewport',()=>{
+ for(const[w,h]of[[390,844],[320,400],[844,390],[1440,900],[2560,1440]]){
+  const v=viewportSize(w,h,2),camera=new THREE.OrthographicCamera(v.left,v.right,v.top,v.bottom,.1,50);
+  camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();
+  const facePosition=camera.position.clone().normalize().multiplyScalar(1.05);facePosition.y+=.015;
+  const q=camera.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-.07));
+  const offset=alignedCoreOffset(camera,facePosition,q);
+  const jewel=new THREE.Vector3((JEWEL_UV[0]-.5)*FACE_SIZE,(JEWEL_UV[1]-.5)*FACE_SIZE,0).applyQuaternion(q).add(facePosition).project(camera);
+  const nose=new THREE.Vector3(0,-.25,0).applyQuaternion(q).add(facePosition).project(camera);
+  for(const t of[0,.5,3,5.59]){
+   const e=new THREE.Euler(0,corePose(t).turn,0);
+   const corners=[];for(const a of[-CORE_HALF,CORE_HALF])for(const b of[-CORE_HALF,CORE_HALF])corners.push(new THREE.Vector3(a,CORE_HALF,b).applyEuler(e).add(offset));
+   const nearest=corners.sort((a,b)=>b.dot(camera.position)-a.dot(camera.position))[0];
+   const top=nearest.clone().project(camera),bottom=nearest.clone().add(new THREE.Vector3(0,-2*CORE_HALF,0)).project(camera);
+   assert.ok(Math.abs(top.x-jewel.x)*w/2<.001&&Math.abs(top.y-jewel.y)*h/2<.001);
+   assert.ok(Math.abs(bottom.x-nose.x)*w/2<.001);
+  }
+ }
+});
+test('only the two user-marked panel surfaces receive lettering',()=>{
+ const camera=new THREE.OrthographicCamera(-4.1,4.1,4.1,-4.1,.1,50);camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();
+ const centers=[];
+ for(let arm=0;arm<6;arm++)for(let i=0;i<6;i++){
+  const p=new THREE.Vector3(...ARM_AXES[arm]).multiplyScalar(panelPose(0,arm,i).radius).project(camera);
+  if(Math.abs(p.x)<1e-8)centers.push({index:arm*6+i,y:p.y});
+ }
+ const top=centers.filter(p=>p.y>0).sort((a,b)=>b.y-a.y)[0];
+ const lower=centers.filter(p=>p.y<0).sort((a,b)=>b.y-a.y)[0];
+ assert.deepEqual(MARKED_PANELS,[top.index,lower.index],'print on the highest upper sheet and the lower sheet closest to the face');
+});
