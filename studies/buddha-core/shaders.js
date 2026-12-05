@@ -15,10 +15,13 @@ export const faceFragment=`precision highp float;uniform sampler2D artwork;unifo
 void main(){vec4 c=texture2D(artwork,vUv);
 // Composite the unchanged supplied JPEG. Key only its white exterior; protect eyes and face.
 bool protectedFace=abs(vUv.x-.5)<.21&&vUv.y>.16&&vUv.y<.66;
-float whiteness=min(c.r,min(c.g,c.b));float alpha=protectedFace?1.:1.-smoothstep(.89,.98,whiteness);
+// Remove partial white matte coverage too, not only nearly pure white pixels.
+// RGB is linear here because the source texture is tagged sRGB.
+float whiteness=min(c.r,min(c.g,c.b));float alpha=protectedFace?1.:1.-smoothstep(.43,.80,whiteness);
 if(alpha<.01)discard;
+vec3 clean=max(vec3(0.),(c.rgb-vec3(1.-alpha))/max(alpha,.01));
 vec2 jewel=(vUv-vec2(.5,.607))/vec2(.026,.038);
 float glimmer=exp(-dot(jewel,jewel)*1.8)*charge;
-gl_FragColor=vec4(c.rgb+vec3(.55,.42,.20)*glimmer,alpha*reveal);
+gl_FragColor=vec4(clean+vec3(.55,.42,.20)*glimmer,alpha*reveal);
 #include <colorspace_fragment>
 }`;

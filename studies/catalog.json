@@ -111,7 +111,8 @@
       "source": "studies/buddha-core",
       "url": "https://shandao-buddha-core.thescale.chatgpt.site",
       "access": "public",
-      "revision": "buddha-core-v1"
+      "revision": "buddha-core-v2",
+      "previous_url": "https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/"
     }
   ]
 }

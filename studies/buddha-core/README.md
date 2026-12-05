@@ -20,11 +20,13 @@ Open http://127.0.0.1:5197/. Serve `preview/` including `assets/`; the HTML is n
 ## Implementation
 
 - Three.js 0.186.1, one instanced draw for 36 panels, derivative-antialiased edges and depth-tested dark faces.
-- Eight-second shared clock, phase-offset panel folding and slight cube/scene breathing motion.
-- Original JPEG with a shader exterior key and a protected face/eye region; no image redrawing or generative replacement.
+- 5.6-second shared clock, sequential individual panel turns, restrained stack hinge/expansion and a central cube quarter-turn. No whole-scene sway.
+- Original JPEG with a shader exterior key, partial-white matte removal and edge color decontamination. The face/eye region is protected; no image redrawing or generative replacement.
 - A bounded 2.2-second radial pulse and localized jewel glimmer. Drag, long press, cancellation and multi-pointer gestures do not trigger a pulse.
 - Fixed orthographic framing preserves proportions on portrait, landscape and desktop displays. Pixel buffer is capped at approximately 1.4 million pixels.
 - System reduced motion renders a complete still; hidden pages stop the animation loop. Resource disposal and context-loss messaging are explicit.
 - Semantic canvas activation, visible keyboard focus, no document scrolling, no audio, analytics, customer data or commerce.
 
-See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [QA-PRIMARY.md](QA-PRIMARY.md) and [QA-INDEPENDENT.md](QA-INDEPENDENT.md) for intent, provenance, actual checks and limits. Physical iPhone/Safari validation remains outstanding.
+See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [current primary QA](QA-REFINEMENT-PRIMARY.md) and [current independent QA](QA-REFINEMENT-INDEPENDENT.md) for intent, provenance, actual checks and limits. The earlier QA files describe V1. Physical iPhone/Safari validation remains outstanding.
+
+The original illustrated V1 is preserved separately at [the V1 checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/). This refinement's checks are in `QA-REFINEMENT-PRIMARY.md` and `QA-REFINEMENT-INDEPENDENT.md`. [Polyfork research and future scene ideas](research/2026-12-05-polyfork-and-folding.md) are saved without adding those assets to this composition.

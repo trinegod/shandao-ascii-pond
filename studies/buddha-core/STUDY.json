@@ -5,12 +5,21 @@
     "folding panels"
   ],
   "integrated_into_main_site": false,
-  "scene_version": "buddha-core-v1",
+  "scene_version": "buddha-core-v2",
   "artifact": "preview/index.html",
-  "artifact_sha256": "ed851dfe0fbab2b3ac8c028c6349537828267d49923fd5c7295b6547f145c474",
+  "artifact_sha256": "4903e00f50f587753f1aa3345a5c352fe6270a58e9e074cbfd23653e16c01bbd",
   "artwork_sha256": "5359741705cb35a5949b0ffea48240a87db29eec9d0c2c38097b8d4559e086af",
   "publication_status": "public",
   "url": "https://shandao-buddha-core.thescale.chatgpt.site",
-  "source_commit": "29b16be455efb7676986fda697e1ccdaf9d0dc22",
-  "saved_version": 1
+  "source_commit": "8795fd0d67787f2df7ce58e128cc76bef75681b0",
+  "saved_version": 2,
+  "preserved_versions": [
+    {
+      "scene_version": "buddha-core-v1",
+      "url": "https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/",
+      "artifact": "preserved/illustrated-v1/index.html",
+      "artifact_sha256": "ed851dfe0fbab2b3ac8c028c6349537828267d49923fd5c7295b6547f145c474",
+      "source_commit": "29b16be455efb7676986fda697e1ccdaf9d0dc22"
+    }
+  ]
 }

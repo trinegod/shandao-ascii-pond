@@ -1,11 +1,21 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {PERIOD,ARM_AXES,PANELS_PER_ARM,panelPose,pulseAt,viewportSize} from '../motion.js';
+import {PERIOD,ARM_AXES,PANELS_PER_ARM,panelPose,corePose,pulseAt,viewportSize} from '../motion.js';
 
 test('all six stacks fold and return to identical transforms at the loop seam',()=>{
  for(let arm=0;arm<6;arm++)for(let i=0;i<PANELS_PER_ARM;i++){
   for(const t of [0,.2,1.7,3.9,7.99]){const a=panelPose(t,arm,i),b=panelPose(t+PERIOD,arm,i);for(const key in a)assert.ok(Math.abs(a[key]-b[key])<1e-10);}
   const peak=Math.max(...Array.from({length:80},(_,n)=>panelPose(n*.1,arm,i).opening));assert.ok(peak>.98);assert.equal(panelPose(2,arm,i,true).opening,0);
  }
+});
+test('staggered turns reassemble without a geometric jump at the loop boundary',()=>{
+ const epsilon=.0001;
+ const sheet=p=>[[-.68,-.68],[.68,-.68],[.68,.68],[-.68,.68]].map(([x,y])=>new THREE.Vector3(x,y,0).applyEuler(new THREE.Euler(p.tiltX,p.tiltY,p.twist)));
+ const maxNearest=(a,b)=>Math.max(...a.map(p=>Math.min(...b.map(q=>p.distanceTo(q)))));
+ for(let arm=0;arm<6;arm++)for(let i=0;i<PANELS_PER_ARM;i++)assert.ok(maxNearest(sheet(panelPose(PERIOD-epsilon,arm,i)),sheet(panelPose(epsilon,arm,i)))<.0001);
+ let separation=0;for(let t=0;t<PERIOD;t+=.02)separation=Math.max(separation,Math.abs(panelPose(t,0,0).twist-panelPose(t,0,5).twist));
+ assert.ok(separation>1,'inner and outer panels must turn at visibly different phases');
+ const cube=time=>{const p=corePose(time),e=new THREE.Euler(p.tilt,p.turn,0),v=[];for(const x of [-.75,.75])for(const y of [-.75,.75])for(const z of [-.75,.75])v.push(new THREE.Vector3(x,y,z).applyEuler(e));return v;};
+ assert.ok(maxNearest(cube(PERIOD-epsilon),cube(epsilon))<.0001,'quarter-turn cube must return to the same visible corner set');
 });
 test('folding panel corners stay inside phone/desktop framing across the complete loop',()=>{
  const camera=new THREE.OrthographicCamera(-4.1,4.1,4.1,-4.1,.1,50);camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {ARM_AXES,PANEL_COUNT,PANELS_PER_ARM,PERIOD,panelPose,pulseAt,viewportSize} from './motion.js';
+import {ARM_AXES,PANEL_COUNT,PANELS_PER_ARM,PERIOD,panelPose,corePose,pulseAt,viewportSize} from './motion.js';
 import {panelVertex,panelFragment,faceVertex,faceFragment} from './shaders.js';
 import {createTapGesture} from './tap-gesture.js';
 
@@ -11,17 +11,16 @@ camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();
 const world=new THREE.Group();scene.add(world);
 let renderer,panels,panelGeometry,panelMaterial,face,faceGeometry,faceMaterial,texture,cube,cubeGeometry,cubeMaterial,cubeEdges,cubeLineMaterial;
 let raf=0,time=0,last=0,lastPaint=0,frames=0,trigger=-Infinity,pulses=0,dead=false,lost=false,ready=false;
-const dummy=new THREE.Object3D(),normal=new THREE.Vector3(0,0,1),axis=new THREE.Vector3(),q=new THREE.Quaternion(),turn=new THREE.Quaternion(),euler=new THREE.Euler();
+const dummy=new THREE.Object3D(),normal=new THREE.Vector3(0,0,1),axis=new THREE.Vector3(),turn=new THREE.Quaternion(),euler=new THREE.Euler();
 const energy=new Float32Array(PANEL_COUNT),shade=new Float32Array(PANEL_COUNT);
 const bases=ARM_AXES.map(v=>new THREE.Quaternion().setFromUnitVectors(normal,new THREE.Vector3(...v)));
 const faceAnchor=new THREE.Vector3().copy(camera.position).normalize().multiplyScalar(1.05);
 const faceTilt=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-.07);
 function paint(){
  if(!ready||dead||lost)return;
- const still=isStill(),t=still?0:time,pulse=pulseAt(t,trigger,still);
- // The illustrated face keeps its gaze; only a very small shared breathing drift.
- world.rotation.y=still?0:Math.sin(t/PERIOD*Math.PI*2)*.025;
- world.position.y=still?0:Math.sin(t/PERIOD*Math.PI*2)*.025;
+ const still=isStill(),t=still?0:time,pulse=pulseAt(t,trigger,still),core=corePose(t,still);
+ // Depth comes from the individual panel sequence, rather than whole-scene sway.
+ world.rotation.y=0;world.position.y=0;
  let n=0,openSum=0;
  for(let arm=0;arm<ARM_AXES.length;arm++)for(let i=0;i<PANELS_PER_ARM;i++){
   const p=panelPose(t,arm,i,still,pulse.energy*.22);axis.set(...ARM_AXES[arm]);
@@ -33,7 +32,7 @@ function paint(){
   energy[n]=Math.min(1,wave+.10*p.opening);openSum+=p.opening;n++;
  }
  panels.instanceMatrix.needsUpdate=true;panelGeometry.attributes.energy.needsUpdate=true;
- cube.rotation.y=still?0:Math.sin(t/PERIOD*Math.PI*2)*.05;
+ cube.rotation.set(core.tilt,core.turn,0);
  cubeLineMaterial.opacity=.30+pulse.energy*.22;
  face.position.copy(faceAnchor);face.position.y+=.015;
  face.quaternion.copy(camera.quaternion).multiply(faceTilt);
@@ -42,7 +41,7 @@ function paint(){
  canvas.setAttribute('role',still?'img':'button');canvas.tabIndex=still?-1:0;
  canvas.setAttribute('aria-label',still?'Buddha Core. A complete still view of the illustrated face and six panel stacks.':'Buddha Core. Tap, Enter or Space to send a gentle pulse through the folding panels.');
  renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{version:'buddha-core-v1',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT)});
+ Object.assign(canvas.dataset,{version:'buddha-core-v2',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT)});
 }
 function resize(){
  if(!renderer||dead)return;
