@@ -25,6 +25,10 @@ See `DESIGN.md` and `docs/qa/` for the active brief and actual verification evid
 
 [The Black Rose](studies/black-rose/README.md) is another independent study: a small seated skeleton, one dark rose and a silver spotlight, all rendered from living glyphs. It includes a soft tap response, a small alternate Shandao wordmark, source, tests, review notes and a self-contained preview. It is not linked into the main website.
 
+## Portrait motion studies
+
+[Fire Aura and Dissolution](studies/portraits/README.md) are separate, reference-led full-screen studies: a figure with a rising ASCII aura and an anchored woman’s portrait with falling Hanzi/ASCII. Their source images, authored masks, renderer and self-contained pages are preserved under `studies/portraits/`. **Final logo and visual identity await the new mood boards.** These drafts are not connected to the main site's routes, navigation or production build.
+
 ## Gold backup
 
 The approved gold version is preserved at `/buddha-gold.html`, without a visible theme switch. Its renderer/CSS are byte-identical to commit `1c2bdd033217f39102500852e53f2f88812efd19`; the page imports point to the preserved files. Git tag `codex/gold-buddha-v1` retains the complete original source. A full source ZIP also sits beside this checkout as `shandao-gold-buddha-v1-backup.zip`. The static model and original SVG remain unchanged.

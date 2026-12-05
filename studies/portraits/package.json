@@ -1,0 +1,1 @@
+{"name":"shandao-portrait-studies","private":true,"version":"0.1.0","type":"module","scripts":{"build":"node package-preview.mjs","test":"node --test tests/*.test.mjs"},"devDependencies":{"esbuild":"0.28.2"}}

@@ -1,0 +1,9 @@
+{
+  "status": "motion drafts; final logo and mood boards pending",
+  "integrated_into_main_site": false,
+  "scene_version": "portraits-v1",
+  "publication_status": "not published; awaiting explicit upload approval",
+  "fire": {"entry": "index.html", "bytes": 808466, "sha256": "03b9eb0b1f31ab69195b21768d02b1c414bed15b3593c15487e6751b97f22a9c"},
+  "dissolution": {"entry": "dissolve.html", "bytes": 808519, "sha256": "79916e4d1c8c66c3da68e60ee39abc88e265d5f3426f9440bc9ef2721cc430cf"},
+  "packaging_note": "Hosted-source and portable repository builds are byte-identical. User-supplied JPGs are sampling inputs, embedded in the HTML, and are not displayed as underlying image layers."
+}
