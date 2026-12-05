@@ -1,8 +1,8 @@
 import {cameraAt,PERIOD} from './geometry.js';
 
-const schedule=[.45,1.55,2.75,3.9,5.1,6.3,7.45,8.65,9.8,10.95,12.1,13.25,14.4,15.5];
+const schedule=[.65,2.1,3.6,5.15,6.6,8.15,9.5,11.05,12.4,14,15.05];
 export const ARC_SPECS=[
- ...schedule.map((at,i)=>({at,duration:.95,side:i%4,depth:[2.2,4.5,7,3.1,9][i%5],seed:17+i*13,intro:false})),
+ ...schedule.map((at,i)=>({at,duration:1.3,side:i%4,depth:[2.2,5,8,3.1,11][i%5],seed:17+i*13,intro:false})),
  ...[1.5,1.68,1.86,2.04].map((at,i)=>({at,duration:1.4,side:i,depth:4,seed:99+i*11,intro:true}))
 ];
 

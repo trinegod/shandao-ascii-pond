@@ -3,8 +3,8 @@ import {ARC_SPECS,arcPath,arcState,branchingPath,strikeDistance} from './arcs.js
 import {CELL,PERIOD} from './geometry.js';
 
 const vertex=`attribute vec3 startPoint;attribute vec3 endPoint;attribute vec2 ribbon;attribute float travel;attribute float strength;uniform vec2 resolution;uniform float progress;uniform float offsetZ;varying float vSide;varying float vStrength;varying float vDepth;
-void main(){vec3 offset=vec3(0.,0.,offsetZ);vec4 a=projectionMatrix*viewMatrix*vec4(startPoint+offset,1.),b=projectionMatrix*viewMatrix*vec4(endPoint+offset,1.);vec2 delta=(b.xy/b.w-a.xy/a.w)*resolution;vec2 normal=vec2(-delta.y,delta.x)/max(length(delta),.00001);vec4 p=mix(a,b,ribbon.x);p.xy+=normal*ribbon.y*6.4/resolution*p.w;gl_Position=p;if(min(a.w,b.w)<.08||travel>progress)gl_Position=vec4(2.,2.,2.,1.);vSide=ribbon.y;vStrength=strength;vDepth=p.w;}`;
-const fragment=`precision highp float;uniform float energy;varying float vSide;varying float vStrength;varying float vDepth;void main(){float d=abs(vSide),core=1.-smoothstep(.10,.34,d),halo=exp(-d*4.)*.29;float fog=(1.-smoothstep(25.,40.,vDepth));vec3 color=mix(vec3(1.,.30,.025),vec3(1.,.90,.48),core);gl_FragColor=vec4(color*2.0,(core+halo)*energy*vStrength*fog);}`;
+void main(){vec3 offset=vec3(0.,0.,offsetZ);vec4 a=projectionMatrix*viewMatrix*vec4(startPoint+offset,1.),b=projectionMatrix*viewMatrix*vec4(endPoint+offset,1.);vec2 delta=(b.xy/b.w-a.xy/a.w)*resolution;vec2 normal=vec2(-delta.y,delta.x)/max(length(delta),.00001);vec4 p=mix(a,b,ribbon.x);p.xy+=normal*ribbon.y*6./resolution*p.w;gl_Position=p;if(min(a.w,b.w)<.08||travel>progress)gl_Position=vec4(2.,2.,2.,1.);vSide=ribbon.y;vStrength=strength;vDepth=p.w;}`;
+const fragment=`precision highp float;uniform float energy;varying float vSide;varying float vStrength;varying float vDepth;void main(){float d=abs(vSide),core=1.-smoothstep(.10,.29,d),halo=exp(-d*4.)*.29;float fog=(1.-smoothstep(25.,40.,vDepth));vec3 color=mix(vec3(1.,.30,.025),vec3(1.,.90,.48),core);gl_FragColor=vec4(color*1.8,(core+halo)*energy*vStrength*fog);}`;
 
 export function createArcs(scene){
  const lights=Array.from({length:4},()=>new THREE.Vector4(0,0,0,0));
