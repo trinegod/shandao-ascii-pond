@@ -30,3 +30,5 @@ Open http://127.0.0.1:5197/. Serve `preview/` including `assets/`; the HTML is n
 See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [current primary QA](QA-REFINEMENT-PRIMARY.md) and [current independent QA](QA-REFINEMENT-INDEPENDENT.md) for intent, provenance, actual checks and limits. The earlier QA files describe V1. Physical iPhone/Safari validation remains outstanding.
 
 The original illustrated V1 is preserved separately at [the V1 checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/). This refinement's checks are in `QA-REFINEMENT-PRIMARY.md` and `QA-REFINEMENT-INDEPENDENT.md`. [Polyfork research and future scene ideas](research/2026-12-05-polyfork-and-folding.md) are saved without adding those assets to this composition.
+
+V3 changes only the face-protection mask to remove remaining white pockets beside the ears; the V2 motion, layout, camera, colors and input behavior remain intact. See [cutout primary QA](QA-CUTOUT-PRIMARY.md) and [cutout independent QA](QA-CUTOUT-INDEPENDENT.md) for the focused regression pass.

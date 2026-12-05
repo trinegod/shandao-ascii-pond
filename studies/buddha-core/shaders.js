@@ -13,8 +13,10 @@ gl_FragColor=vec4(c,1.);
 export const faceVertex=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 export const faceFragment=`precision highp float;uniform sampler2D artwork;uniform float reveal;uniform float charge;varying vec2 vUv;
 void main(){vec4 c=texture2D(artwork,vUv);
-// Composite the unchanged supplied JPEG. Key only its white exterior; protect eyes and face.
-bool protectedFace=abs(vUv.x-.5)<.21&&vUv.y>.16&&vUv.y<.66;
+// Protect the face interior, not the white pockets between the ears and jaw.
+// The rounded lower region stays inside the jaw while retaining the eye whites above.
+vec2 lowerFace=(vUv-vec2(.5,.30))/vec2(.19,.23);
+bool protectedFace=(abs(vUv.x-.5)<.21&&vUv.y>.27&&vUv.y<.66)||dot(lowerFace,lowerFace)<1.;
 // Remove partial white matte coverage too, not only nearly pure white pixels.
 // RGB is linear here because the source texture is tagged sRGB.
 float whiteness=min(c.r,min(c.g,c.b));float alpha=protectedFace?1.:1.-smoothstep(.43,.80,whiteness);

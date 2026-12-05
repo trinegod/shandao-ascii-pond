@@ -13,3 +13,5 @@ Completion criteria: original face recognizable, no white source rectangle, six 
 December5 refinement: retain the same face at Steven's explicit request, remove white-matte fringe without redrawing its features, and follow the supplied panel sequence more closely. Preserve the original V1 separately at `/illustrated-v1/`. No Polyfork assets are added to this composition; the catalog is research for a later independent scene.
 
 Shared review sequence: goal → entry/action/return → composition and focus → response → failure boundaries → recorded evidence. Applied from Steven's NODEINE UX review playbook; no NODEINE visual tokens are reused.
+
+Cutout-only follow-up: V3 restricts the protected lower face to a rounded interior so the white ear/jaw pockets are keyed out. Preserve the V2 panel sequence, camera, color, interactions and all source artwork. No new motion or UI is part of this change.

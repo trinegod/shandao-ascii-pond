@@ -40,3 +40,22 @@ Steven reconfirmed the original illustrated face. The sculptural generated image
 The original illustrated V1 is preserved at `preserved/illustrated-v1/` and packaged at `/illustrated-v1/`. Earlier Shandao scenes are not changed.
 
 Agent Reach read-only update check reported v1.6.1 available versus installed v1.5.0. No update was installed; unrelated tool maintenance is deferred.
+
+## Expanded esoteric shortlist
+
+Steven requested a broader set beyond the shrine/temple recommendations. Verified the following official asset pages on 2026-12-05. The proposed scene behaviors are authored ideas, not claims about included animation clips.
+
+| Asset | Possible direction |
+| --- | --- |
+| [Faceless Glass-Winged Angel](https://polyfork.dev/asset/cathedral-angel-c97346) | Gothic centerpiece with orbiting shards and a restrained halo glow. |
+| [Stone Portal](https://polyfork.dev/asset/portal-60d5e6) | Stable ritual doorway with traveling geometry inside and waves underneath. |
+| [Crystal-Antlered Spectral Stag](https://polyfork.dev/asset/spectral-stag-d19dc1) | Solitary figure over reflective water, with drifting light. |
+| [Starkeeper](https://polyfork.dev/asset/starkeeper-6c3760) | Astrological glyphs orbiting a central figure. |
+| [Rotating Hourglass](https://polyfork.dev/asset/an-hourglass-with-sand-ec9f11) | Sand dissolving into stars and gathering again in an authored loop. |
+| [Mushroom-Capped Oracle](https://polyfork.dev/asset/mushroom-druid-def610) | Psychedelic spores and breathing geometry. |
+| [Tentacle-Faced Occultist](https://polyfork.dev/asset/sea-occultist-36c1b7) | Cosmic-horror direction. |
+| [Ancient Dragon Skull](https://polyfork.dev/asset/ancient-dragon-skull-7be378) | Light traveling through horned bone and eye sockets. |
+| [Weeping Stone Angel](https://polyfork.dev/asset/weeping-stone-angel-644ce3) | Melancholy gothic mood. |
+| [Glowing Rune Stone](https://polyfork.dev/asset/glowing-rune-stone-5a5558) | Minimal focal object for symbols and expanding rings. |
+
+Next-study brief is provisional: a shrine planted in space while geometry from the traveling-tunnel reference flows around/beneath it, possibly wave-like. Steven asked to browse alternatives first. No new scene, asset download, installation or purchase was started. Keep the current Buddha panel motion untouched while refining its cutout.
