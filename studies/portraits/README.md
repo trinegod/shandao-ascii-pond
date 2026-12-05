@@ -23,3 +23,7 @@ Use Node 20 or later. From this directory, run `npm ci`, `npm test` and `npm run
 The build embeds scripts, sampling images, fonts and OFL notices in each HTML page. No runtime network dependency is required. esbuild is a development dependency only; the renderer is original WebGL 2 code with two draw calls per frame. Motion fields run at glyph resolution, display DPR is capped at 2 and painting is capped at 30 fps. These budgets are not physical-phone performance measurements.
 
 The JPGs are user-supplied reference artwork, not claimed as original Shandao art or independently licensed stock. See [DESIGN.md](DESIGN.md), the font source/license files and QA notes for provenance, verification and remaining limits. The two later non-ASCII videos have now been inspected from decoded frames: a perspective wireframe tunnel and an isometric panel-stack assembly. Both can be rebuilt as browser loops; the selected traveling tunnel is now a separate Folded Path study. The recordings and analysis remain in the surrounding workspace and are not used by this runtime.
+
+## Current refinement
+
+Dissolution's same-size Forward Lean mark now sits slightly inward and higher, in a softened desaturated jade. Fire's sampled white shirt texture has been removed, its chest stays black, and its smaller centered logo receives a recurring outline sweep and O-end gleam. Flames are modestly brighter. The shine pauses with the scene and is absent in still mode. See the latest [primary](QA-LUSTRE-PRIMARY.md) and [independent](QA-LUSTRE-INDEPENDENT.md) review notes.

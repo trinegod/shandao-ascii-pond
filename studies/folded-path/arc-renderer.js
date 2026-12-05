@@ -1,0 +1,15 @@
+import * as THREE from 'three';
+import {ARC_SPECS,arcPath,arcState} from './arcs.js';
+const vertex=`attribute vec3 startPoint;attribute vec3 endPoint;attribute vec2 ribbon;attribute float travel;attribute float strength;uniform vec2 resolution;uniform float progress;varying float vSide;varying float vStrength;varying float vDepth;
+void main(){vec4 a=projectionMatrix*viewMatrix*vec4(startPoint,1.),b=projectionMatrix*viewMatrix*vec4(endPoint,1.);vec2 delta=(b.xy/b.w-a.xy/a.w)*resolution;vec2 normal=normalize(vec2(-delta.y,delta.x));vec4 p=mix(a,b,ribbon.x);p.xy+=normal*ribbon.y*5.5/resolution*p.w;gl_Position=p;if(min(a.w,b.w)<.08||travel>progress)gl_Position=vec4(2.,2.,2.,1.);vSide=ribbon.y;vStrength=strength;vDepth=p.w;}`;
+const fragment=`precision highp float;uniform float energy;varying float vSide;varying float vStrength;varying float vDepth;void main(){float d=abs(vSide),core=1.-smoothstep(.10,.29,d),halo=exp(-d*4.)*.26;float fog=(1.-smoothstep(25.,40.,vDepth));vec3 color=mix(vec3(1.,.28,.025),vec3(1.,.88,.40),core);gl_FragColor=vec4(color*1.7,(core+halo)*energy*vStrength*fog);}`;
+export function createArcs(scene){
+ const lights=Array.from({length:4},()=>new THREE.Vector4(0,0,0,0));
+ const items=ARC_SPECS.map(spec=>{const path=arcPath(spec),a=[],b=[],ribbon=[],travel=[],strength=[];
+  for(const seg of path.segments)for(const[x,y]of [[0,-1],[1,-1],[1,1],[0,-1],[1,1],[0,1]]){a.push(...seg.a);b.push(...seg.b);ribbon.push(x,y);travel.push(seg.travel);strength.push(seg.strength);}
+  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(a,3));geometry.setAttribute('startPoint',new THREE.Float32BufferAttribute(a,3));geometry.setAttribute('endPoint',new THREE.Float32BufferAttribute(b,3));geometry.setAttribute('ribbon',new THREE.Float32BufferAttribute(ribbon,2));geometry.setAttribute('travel',new THREE.Float32BufferAttribute(travel,1));geometry.setAttribute('strength',new THREE.Float32BufferAttribute(strength,1));
+  const material=new THREE.ShaderMaterial({vertexShader:vertex,fragmentShader:fragment,transparent:true,depthWrite:false,depthTest:true,blending:THREE.AdditiveBlending,uniforms:{resolution:{value:new THREE.Vector2(1,1)},progress:{value:0},energy:{value:0}}});
+  const mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;mesh.visible=false;mesh.renderOrder=2;scene.add(mesh);return {spec,path,mesh,material,geometry};
+ });
+ return {lights,resize(w,h){for(const item of items)item.material.uniforms.resolution.value.set(w,h);},update(time,still){let count=0;for(const light of lights)light.w=0;for(const item of items){const state=arcState(item.spec,time,still);item.mesh.visible=state.energy>0;item.material.uniforms.energy.value=state.energy;item.material.uniforms.progress.value=state.progress;if(state.energy>0){if(count<4)lights[count].set(...item.path.start,state.energy);count++;}}return count;},dispose(){for(const item of items){scene.remove(item.mesh);item.geometry.dispose();item.material.dispose();}}};
+}

@@ -27,7 +27,7 @@ See `DESIGN.md` and `docs/qa/` for the active brief and actual verification evid
 
 ## Portrait motion studies
 
-[Fire Aura and Dissolution](studies/portraits/README.md) are separate, reference-led full-screen studies: a figure with a rising ASCII aura and an anchored woman’s portrait with falling Hanzi/ASCII. Their source images, authored masks, renderer and self-contained pages are preserved under `studies/portraits/`. **Selected branding:** Synchronized Split Phase with a traveling shine on the fire figure; a smaller green Forward Lean mark on the portrait. Glyph rendering preserves the original black fire silhouette and eyes, full-width orange/gold fire and continuous green melt around the woman’s forehead and chin. Fire tap/Enter now strengthens the masked aura; Space pauses. Both studies remain open for visual refinement. These drafts are not connected to the main site's routes, navigation or production build.
+[Fire Aura and Dissolution](studies/portraits/README.md) are separate, reference-led full-screen studies: a figure with a rising ASCII aura and an anchored woman’s portrait with falling Hanzi/ASCII. Their source images, authored masks, renderer and self-contained pages are preserved under `studies/portraits/`. **Selected branding:** Synchronized Split Phase with a traveling shine on the fire figure; a smaller softened-jade Forward Lean mark positioned nearer the portrait. Glyph rendering preserves the original black fire silhouette and eyes, full-width orange/gold fire and continuous green melt around the woman’s forehead and chin. Fire now has a clean black chest beneath a smaller mark with recurring shine; tap/Enter strengthens the masked aura and Space pauses. Both studies remain open for visual refinement. These drafts are not connected to the main site's routes, navigation or production build.
 
 ## Gold backup
 
@@ -39,4 +39,6 @@ No new effect package was added. Shared UI guidance informed the stable controls
 
 ## Folded Path
 
-[Folded Path](studies/folded-path/README.md) is a separate non-ASCII WebGL study: full-screen recursive chambers, warm amber/orange edges and a white unfolding 山道 mark. Its procedural geometry, shaders, responsive camera, motion controls, tests, research and portable preview are preserved under `studies/folded-path/`. It does not alter the main site or other studies. [Open the live study](https://shandao-folded-path.thescale.chatgpt.site/).
+[Folded Path](studies/folded-path/README.md) is a separate non-ASCII WebGL study: full-screen recursive chambers, warm amber/orange edges and a white unfolding 山道 mark, branching electrical arcs and more vibrant amber light. Its procedural geometry, shaders, responsive camera, motion controls, tests, research and portable preview are preserved under `studies/folded-path/`. It does not alter the main site or other studies. [Open the live study](https://shandao-folded-path.thescale.chatgpt.site/).
+
+The Folded Path [logo color study](https://shandao-folded-path.thescale.chatgpt.site/color-study) compares white, warm silver and muted champagne on identical still scenes. The main experience keeps white pending the final color choice.

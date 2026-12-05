@@ -47,3 +47,11 @@ The render budget remains two GPU passes, display DPR≤2 and30fps painting. The
 The v4 fire revision removes all authored facial-relief geometry and its shader contribution. Existing warm full-width aura, protected eye/chest sampling and tap boost remain. Split Phase outline weight increases1.05→1.24, shine mask1.8→2.2, and the mark receives a modest brightness/halo lift. No further redesign of the fire study is intended.
 
 Dissolution uses the new13 Forward Lean SVG in `brand-direction-assets.js`, with original Latin lettering and retained OFL Chinese contours. Width is148px desktop,100px phone and82px short-screen; safe insets remain. Green #a3e9b3 integrates it with the existing brighter green portrait. Stream carrying and drip gain rise slightly; face/hand masks remain unchanged. Earlier QA sections are historical; see QA-FORWARD-PRIMARY.md and QA-FORWARD-INDEPENDENT.md for current evidence.
+
+## Lustre refinement — current v5
+
+The user requested the woman mark22px left and28px higher on regular screens (16px on short screens). It is now pale desaturated jade #acc9b8 at92% final opacity, with a softer local shadow. Its size and Forward Lean contours remain unchanged. The portrait renderer itself is unchanged in this pass.
+
+Fire removes sampled shirt/chest texture with a smooth source-luminance fade across normalized y.57–.68, leaving black under the smaller centered chest mark. The original eye/head samples stay intact. Mark width is56% of the contained portrait, capped264px, versus70%/320px previously. Flame-field light is14% stronger and glyph-ink gain2.15→2.30. The mark's synchronized entrance stays; after4seconds a1.7-second outline sweep and brief Ogleam repeat every6.4seconds with quiet intervals. Pausing freezes that clock; still mode has no shine. The field repeats every16seconds; the recurring shine has its separate6.4-second period, so claims about16seconds refer to the field only.
+
+Current evidence: QA-LUSTRE-PRIMARY.md and QA-LUSTRE-INDEPENDENT.md. Earlier review sections and older QA documents describe prior versions.

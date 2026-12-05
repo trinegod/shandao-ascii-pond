@@ -16,7 +16,7 @@ export function drawingSize(w,h,dpr){
  return {width:Math.max(1,Math.round(w*scale)),height:Math.max(1,Math.round(h*scale))};
 }
 export function foldAt(time,still=false){
- const t=still?1:Math.max(0,Math.min(1,(time-1.4)/2));const ease=1-Math.pow(1-t,3);
+ const t=still?1:Math.max(0,Math.min(1,(time-1.4)/3.3));const ease=1-Math.pow(1-t,3);
  return {scale:.03+.97*ease,opacity:Math.min(1,t*4),lift:(1-ease)*26,latin:Math.max(0,(ease-.65)/.35)};
 }
 // Cull internal faces AND edges shared by coplanar surfaces. Contiguous voxels

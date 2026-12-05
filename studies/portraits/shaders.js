@@ -18,6 +18,8 @@ void main(){
   if(mode==0){
     // The procedural field continues beyond the portrait; its anatomical core
     // keeps the source's aspect ratio and never inherits flame displacement.
+    // Fade the sampled shirt away; preserve only the original eyes/head above.
+    base*=1.-smoothstep(.57,.68,p.y);
     float outside=max(max(-p.x,p.x-1.),0.);
     float aura=mix(masks.r,1.,smoothstep(0.,.18,outside));
     float screenEdge=pow(max(0.,sin(screen.x/viewport.x*3.14159265)),.25);
@@ -38,7 +40,7 @@ void main(){
     float carried=gray(p+drift*aura)*sourceWindow;
     float flame=(carried*.22+base*.10+(.055+.94*ribs+.15*fine)*envelope)*(1.+heat*.55);
     flame*=.78+.24*curl;
-    light=mix(base*1.18,flame,aura);
+    light=mix(base*1.18,flame*1.14,aura);
     float column=floor(p.x*83.),seed=hash(column);
     float sparkY=fract(seed-phase/TAU*(1.+floor(seed*3.)));
     float spark=exp(-pow((p.y-sparkY)/.009,2.))*step(.91,seed)*aura*envelope;
@@ -85,7 +87,7 @@ void main(){
   float index=floor(selection*asciiCount);
   if(mode==1&&cjk==1&&hash(g)>.965&&level>.18)index=asciiCount+floor(hash(g+9.)*(totalCount-asciiCount));
   float ink=letter(index,local)*smoothstep(.008,.032,level);
-  float intensity=pow(level,.46)*(mode==0?2.15:2.28);
+  float intensity=pow(level,.46)*(mode==0?2.30:2.28);
   vec3 color;
   if(mode==0){
     vec3 flame=mix(vec3(1.,.24,.035),vec3(1.,.70,.15),smoothstep(.10,.53,level));

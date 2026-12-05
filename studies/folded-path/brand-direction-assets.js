@@ -42,10 +42,10 @@ export function forwardLeanMarkup() {
  */
 export function foldedPathMarkup() {
   return `<svg class="brand-direction brand-direction--folded-path" xmlns="http://www.w3.org/2000/svg" viewBox="${FOLDED_PATH_BOUNDS.viewBox}" width="740" height="430" aria-hidden="true" focusable="false">
-    <g fill="var(--mark-ink,#f2ecda)" stroke="var(--mark-ink,#f2ecda)" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="3" fill-rule="nonzero">
+    <g class="fold-hanzi" transform="translate(347 180) scale(.86) translate(-347 -180)" fill="var(--mark-ink,#f2ecda)" stroke="var(--mark-ink,#f2ecda)" stroke-width="4" stroke-linejoin="miter" stroke-miterlimit="3" fill-rule="nonzero">
       <g class="fold-left" data-glyph="山"><g class="fold-left-geometry" transform="matrix(1.12 -.2016 0 1.04 45 80)"><path d="${shanPath}"/></g></g>
       <g class="fold-right" data-glyph="道"><g class="fold-right-geometry" transform="matrix(1.12 .2016 0 1.04 359 23.5)"><path d="${daoPath}"/></g></g>
     </g>
-    <g class="fold-latin" data-word="SHANDAO" transform="translate(236.44 374) scale(.42)" fill="var(--mark-ink,#f2ecda)" fill-rule="nonzero" opacity=".85">${latinPaths}</g>
+    <g class="fold-latin" data-word="SHANDAO" transform="translate(236.44 326) scale(.42)" fill="var(--mark-ink,#f2ecda)" fill-rule="nonzero" opacity=".85">${latinPaths}</g>
   </svg>`;
 }

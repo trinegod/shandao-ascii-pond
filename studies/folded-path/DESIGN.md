@@ -9,3 +9,11 @@ The whole canvas matches100dvh/100% width. Perspective adapts to aspect ratio in
 For topology, use the mathematical Menger removal rule and authored shaders. Cull shared faces and suppress internal coplanar edges. This creates consistent large volumes with smaller recursive openings, rather than a noisy wire lattice. The warm reference image is palette evidence only. Keep the white logo free from orange tint.
 
 Shared UX review guidance informed actual entry/action/exit checks, target containment, focus, short-screen fit and honest verification. No NODEINE colors/components were imported. The shared design-resource index and pinned motion/mobile audit were consulted. No external skill, effect repository, audio library or scroll framework was installed.
+
+## Voltage refinement — current v2
+
+Keep the approved sway/forward travel. Increase edge light2.2→3.1, enrich yellow/amber/orange saturation, and retain black occlusion. Four bounded world-space arc lights lift only nearby surfaces. No screen-wide brightness flash is used. Arcs are deterministic branching ribbons with depth testing: they originate on inner corridor edges and grow upward/sideways before fading. Four introductory arcs overlap during logo assembly; six later windows recur over18seconds, with no accumulating particle pool. Up to4 active arc lights. Hidden or still scenes do not animate; pause freezes both geometry and arc clock.
+
+The Chinese panels scale to86% around their shared hinge. The Latin word keeps its original size and moves up48SVG units. The fold entrance now takes3.3seconds after its1.4second onset, finishing at4.7seconds. Main logo stays its approved white. User requested color comparison before committing: color-study.html shows the same still composition in current white #fffdf5, warm silver #c9c6bd and muted champagne #e3c993. It is a separate review page with44px links, natural mobile scrolling and inert decorative previews. markTone is an allowlisted preview query, not a new visible site control.
+
+Current QA: QA-VOLTAGE-PRIMARY.md and QA-VOLTAGE-INDEPENDENT.md. Existing initial QA remains historical. Arcs add only small ribbon meshes but the recursive chamber remains GPU-intensive; physical-device heat and Safari must still be evaluated before production claims.
