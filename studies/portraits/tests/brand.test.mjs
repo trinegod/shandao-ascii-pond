@@ -11,7 +11,7 @@ test('fire bursts rise smoothly, remain bounded, do not stack, and fully settle'
 });
 test('split halves assemble once, gleam ends, and still mode is fully formed',()=>{
   assert.equal(brandFrame(0).top,0);assert.equal(brandFrame(0).bottom,0);
-  assert.ok(brandFrame(.7).top>brandFrame(.7).bottom);assert.equal(brandFrame(2).top,1);assert.equal(brandFrame(2).bottom,1);
-  assert.ok(brandFrame(2.5).gleam>.9);for(const t of [3,16,32,100])assert.equal(brandFrame(t).gleam,0);
-  assert.deepEqual(brandFrame(0,true),{top:1,bottom:1,seam:1,gleam:0,portrait:1});
+  for(const t of [.31,.5,.7,1,1.49,1.7])assert.equal(brandFrame(t).top,brandFrame(t).bottom);assert.equal(brandFrame(2).top,1);assert.equal(brandFrame(2).bottom,1);
+  assert.ok(brandFrame(2.5).gleam>.9);assert.ok(brandFrame(1.7).shine>.9);assert.equal(brandFrame(16).shine,0);for(const t of [3,16,32,100])assert.equal(brandFrame(t).gleam,0);
+  assert.deepEqual(brandFrame(0,true),{top:1,bottom:1,seam:1,gleam:0,portrait:1,shine:0,sweep:1});
 });

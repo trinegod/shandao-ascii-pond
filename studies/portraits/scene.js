@@ -28,10 +28,10 @@ function texture(unit,source,w,h){
   return tex;
 }
 function luminance(image){
-  const c=document.createElement('canvas');c.width=mode==='fire'?270:358;c.height=mode==='fire'?540:640;
-  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height);ctx.filter=mode==='fire'?'blur(1.05px)':'blur(0.8px)';ctx.drawImage(image,0,0,c.width,c.height);ctx.filter='none';
+  const c=document.createElement('canvas');c.width=mode==='fire'?405:537;c.height=mode==='fire'?810:960;
+  const ctx=c.getContext('2d',{willReadFrequently:true});ctx.fillStyle='#000';ctx.fillRect(0,0,c.width,c.height);ctx.filter=mode==='fire'?'blur(1.25px)':'blur(1.05px)';ctx.drawImage(image,0,0,c.width,c.height);ctx.filter='none';
   const data=ctx.getImageData(0,0,c.width,c.height);
-  for(let i=0;i<data.data.length;i+=4){const l=(data.data[i]*.2126+data.data[i+1]*.7152+data.data[i+2]*.0722)/255;const value=Math.min(1,Math.max(0,(l-(mode==='fire'?.009:.029))*(mode==='fire'?2.18:2.18)));data.data[i]=data.data[i+1]=data.data[i+2]=Math.round(value*255);}
+  for(let i=0;i<data.data.length;i+=4){const l=(data.data[i]*.2126+data.data[i+1]*.7152+data.data[i+2]*.0722)/255;const value=Math.min(1,Math.max(0,(l-(mode==='fire'?.004:.012))*(mode==='fire'?2.55:2.65)));data.data[i]=data.data[i+1]=data.data[i+2]=Math.round(value*255);}
   if(mode==='dissolve'){
     // Suppress isolated baked-in vertical strokes before adding moving glyph trails.
     const original=new Uint8ClampedArray(data.data);
@@ -69,7 +69,7 @@ async function start(){
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,canvas.width,canvas.height);gl.useProgram(post.p);
     uniform(post,'field','uniform1i',3);uniform(post,'atlas','uniform1i',2);uniform(post,'grid','uniform2f',cols,rows);uniform(post,'viewport','uniform2f',width,height);uniform(post,'cell','uniform2f',cellW,cellH);uniform(post,'phase','uniform1f',phase);uniform(post,'reveal','uniform1f',still()?1:Math.min(1,seconds/1.3));uniform(post,'asciiCount','uniform1f',ASCII.length);uniform(post,'totalCount','uniform1f',atlas.count);uniform(post,'mode','uniform1i',mode==='fire'?0:1);uniform(post,'cjk','uniform1i',cjk?1:0);uniform(post,'heat','uniform1f',response.heat);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     brand.update(t,frozen,response.heat);
-    frames++;Object.assign(canvas.dataset,{version:'portraits-brand-v2',frames:String(frames),time:t.toFixed(3),phase:frozen?'still':paused?'paused':'living',cjk:String(cjk),grid:`${cols}x${rows}`,rect:JSON.stringify(rect),heat:response.heat.toFixed(3),bursts:String(response.count)});
+    frames++;Object.assign(canvas.dataset,{version:'portraits-depth-v3',frames:String(frames),time:t.toFixed(3),phase:frozen?'still':paused?'paused':'living',cjk:String(cjk),grid:`${cols}x${rows}`,rect:JSON.stringify(rect),heat:response.heat.toFixed(3),bursts:String(response.count)});
     document.body.dataset.status='ready';document.body.dataset.motion=frozen||paused||document.hidden?'still':'living';
     const description=mode==='fire'?'A figure surrounded by a rising glyph fire aura.':'A woman’s portrait dissolving into falling Chinese and ASCII characters.';
     const action=mode==='fire'?(paused?'Animation paused. Tap or Enter resumes and strengthens the aura. Space resumes without a flare.':'Tap or Enter strengthens the fire aura. Space pauses the animation.'):(paused?'Animation paused. Tap, Enter or Space resumes.':'Tap, Enter or Space pauses the animation.');
@@ -78,11 +78,11 @@ async function start(){
   }
   function resize(){
     width=Math.max(1,innerWidth);height=Math.max(1,innerHeight);rect=composition(mode,width,height);
-    cellW=width<600?(mode==='fire'?4.1:3.4):(mode==='fire'?5:4.1);cellH=cellW*1.5;
+    cellW=width<600?(mode==='fire'?3.1:2.6):(mode==='fire'?3.8:3.1);cellH=cellW*1.5;
     cols=Math.max(1,Math.floor(width/cellW));rows=Math.max(1,Math.floor(height/cellH));cellW=width/cols;cellH=height/rows;
     const dpr=Math.min(devicePixelRatio,2);canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);
     gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,fieldTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,cols,rows,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
-    if(mode==='fire'){identity.style.left=`${rect.x+rect.width*.5}px`;identity.style.top=`${rect.y+rect.height*.765}px`;identity.style.width=`${Math.min(330,rect.width*.72)}px`;}
+    if(mode==='fire'){identity.style.left=`${rect.x+rect.width*.5}px`;identity.style.top=`${rect.y+rect.height*.735}px`;identity.style.width=`${Math.min(320,rect.width*.70)}px`;}
     draw();
   }
   function frame(stamp){if(disposed||failed||document.hidden||still()||paused)return;if(last)seconds+=Math.min(.06,(stamp-last)/1000);last=stamp;if(stamp-paint>=1000/30-1){paint=stamp;draw();}raf=requestAnimationFrame(frame);}

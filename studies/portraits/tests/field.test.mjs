@@ -8,6 +8,15 @@ test('portrait face and hand anchors survive while exterior lanes remain active'
   for(const [x,y] of [[.39,.245],[.62,.32],[.61,.405],[.38,.81]]){const [motion,anchor]=maskAt('dissolve',x,y);assert.ok(anchor>.99);assert.ok(motion<.061);}
   assert.ok(maskAt('dissolve',.78,.55)[0]>.8);assert.ok(maskAt('dissolve',.72,.65)[2]>.8);
 });
+test('new contour and melt regions stay bounded without displacing facial anchors',()=>{
+  for(const [x,y] of [[.315,.267],[.471,.389],[.39,.557]]){
+    const [motion,anchor,relief]=maskAt('fire',x,y);
+    assert.ok(motion<.01);assert.ok(anchor>.99);assert.ok(relief>.12);
+  }
+  for(const [x,y] of [[.4,.10],[.70,.49],[.75,.58]]){
+    const [motion,,lanes]=maskAt('dissolve',x,y);assert.ok(motion>.25);assert.ok(lanes>.4);
+  }
+});
 test('all mask channels are bounded and the raster has the intended fixed size',()=>{
   for(const mode of ['fire','dissolve']){const m=maskPixels(mode,64,128);assert.equal(m.pixels.length,64*128*4);for(let y=0;y<128;y++)for(let x=0;x<64;x++)assert.ok(maskAt(mode,x/64,y/128).every(n=>Number.isFinite(n)&&n>=0&&n<=1));}
 });

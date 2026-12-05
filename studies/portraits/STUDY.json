@@ -1,31 +1,37 @@
 {
-  "status": "selected mood-board branding and interactive fire; standalone portfolio studies",
+  "status": "brighter detailed glyph portraits with continuous melt; standalone portfolio studies",
   "integrated_into_main_site": false,
-  "scene_version": "portraits-brand-v2",
+  "scene_version": "portraits-depth-v3",
   "publication_status": "public portrait studies",
   "fire": {
     "entry": "index.html",
-    "bytes": 838135,
-    "sha256": "d3b589e1c7c1bc5ea224544374a20d3dc929a81f963355196a89fe536ee9c9b9"
+    "bytes": 842435,
+    "sha256": "2287c88a3ecdea7999135032041b5ff17ea6773d8471701f2d61551b2280ed7b"
   },
   "dissolution": {
     "entry": "dissolve.html",
-    "bytes": 838115,
-    "sha256": "70cee84b99b8f0d80310e63720dff3d473f63b2b27aea05895a91d0c0e820296"
+    "bytes": 842415,
+    "sha256": "fb44515d1e95b4e5d28d51dccb97207186810cf86da4aeaa30eb301860a2cd79"
   },
   "packaging_note": "Hosted-source and portable repository builds are byte-identical. User-supplied JPGs are sampling inputs, embedded in the HTML, and are not displayed as underlying image layers.",
-  "source_commit": "5770aa8c533c21f31f8e54549759ccb2c58e7e67",
+  "source_commit": "6803b470e99a09ca4ff413f670ee41e50ed567f3",
   "public_urls": {
     "fire": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/",
     "dissolution": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve"
   },
   "branding": {
-    "fire": "20 / Split Phase; opposite-half entrance and one O-end gleam",
+    "fire": "20 / Split Phase; synchronized opposite halves, traveling outline shine and O-end spark",
     "dissolution": "14 / Vanishing Point + 18 / Isometric Gate; all-green projected SHANDAO/\u5c71\u9053"
   },
   "interaction": {
     "fire": "tap/Enter: bounded aura boost; Space: pause/resume",
     "dissolution": "tap/Enter/Space: pause/resume"
   },
-  "saved_version": 2
+  "saved_version": 3,
+  "refinements": [
+    "Full-width orange/gold glyph aura around an undistorted figure",
+    "Stable illustrative facial contours and higher glyph density",
+    "Brighter green portrait with continuous crown/jaw/chin streams",
+    "Smaller tighter green perspective mark and feathered source boundary"
+  ]
 }
