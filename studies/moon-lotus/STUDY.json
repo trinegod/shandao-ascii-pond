@@ -1,0 +1,14 @@
+{
+  "name": "Moon & Lotus",
+  "aliases": [
+    "moon lotus",
+    "lotus",
+    "moon"
+  ],
+  "status": "preserved independent concept",
+  "integrated_into_main_site": false,
+  "hosted_url": "https://shandao-moon-lotus-study.thescale.chatgpt.site",
+  "hosted_access": "custom",
+  "artifact": "Shandao-Moon-Lotus-Study.html",
+  "artifact_sha256": "f02150f2de32cf67b5e0aee205e759a026656340e7a4ca931bd4a58032c64579"
+}

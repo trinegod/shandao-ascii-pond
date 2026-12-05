@@ -1,0 +1,32 @@
+# Shandao study library
+
+Each direction is preserved independently. Names and aliases below are the retrieval index: “pull up Dissolution,” “Fire Aura,” “the car,” “the hallway,” or “Buddha Core” identify different studies. Opening or revising one does not replace another. The main koi/Matrix Buddha website remains separate from all `studies/` folders.
+
+| Study / names to use | Open the motion study | Preserved source | Status |
+| --- | --- | --- | --- |
+| Koi Pond / landing page / Dharma wheel | [Koi Pond](https://shandao-living-koi-pond.thescale.chatgpt.site/) | Repository root | Public; original website entrance |
+| Matrix Buddha / green Buddha | [Matrix Buddha](https://shandao-living-koi-pond.thescale.chatgpt.site/buddha.html) | Repository root | Public; main second page |
+| Gold Buddha | [Gold Buddha](https://shandao-living-koi-pond.thescale.chatgpt.site/buddha-gold.html) | Repository root; tag `codex/gold-buddha-v1` | Preserved public alternative |
+| Moon & Lotus / lotus / moon | [Moon & Lotus](https://shandao-moon-lotus-study.thescale.chatgpt.site) | [studies/moon-lotus](studies/moon-lotus/README.md) | Public source; hosted preview has custom access |
+| Night Drive / car / rainy road | [Night Drive](https://shandao-night-drive-study.thescale.chatgpt.site) | [studies/night-drive](studies/night-drive/README.md) | Public source; hosted preview has custom access; `midtone-lift-v12` |
+| Black Rose / skeleton and rose | [Black Rose](https://shandao-black-rose-study.thescale.chatgpt.site) | [studies/black-rose](studies/black-rose/README.md) | Archived direction; public source, custom hosted access |
+| Fire Aura / burning figure | [Fire Aura](https://shandao-fire-and-dissolution.thescale.chatgpt.site/) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; black silhouette and Split Phase mark |
+| Dissolution / Disillusion / woman | [Dissolution](https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; green melt and Forward Lean mark |
+| Folded Path / hallway / tunnel | [Folded Path](https://shandao-folded-path.thescale.chatgpt.site/) | [studies/folded-path](studies/folded-path/README.md) | Public; restored champagne v3 with shadow, continuous motion and lightning |
+| Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; independent non-ASCII direction; original illustrated face |
+
+Access metadata for the existing studies was checked on 2026-12-05. “Custom access” can require the owner's sign-in; a public GitHub backup does not itself change hosted access. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
+
+## Preserved checkpoints
+
+- Folded Path was restored before this new study: public repository commit `eb2e6f3ec470fa4b6fe7549b58038ea49bc30719`; hosted source `65d190c8b7da1ac119ea5d871994db29380189f7`. Keep the shadow and muted champagne. Later no-shadow experiments are not the active version.
+- Night Drive's source, tests, licenses and standalone preview remain in its own directory. No car effects or controls were changed for Buddha Core.
+- Moon & Lotus was added to this repository as a byte-preserved standalone artifact plus source/assets and original QA. The packaging import was adjusted for its nested location; rebuilding reproduces the original HTML SHA-256 recorded in its `STUDY.json`.
+- Both portrait routes share one preserved renderer. Their underlying source images and masks remain separate from the new Buddha artwork.
+- The earlier river direction has its own [Shandao ASCII River repository](https://github.com/trinegod/shandao-ascii-river) and [hosted preview](https://shandao-moonlit-ascii.thescale.chatgpt.site). Its access was not rechecked for this index. It is not replaced by the pond project.
+
+## Resume a study
+
+Use the matching row, read that folder's README/DESIGN and QA, and inspect the current source before editing. Serve the included preview according to its README. Preserve other folders and Site identities. Raw reference recordings remain in the private workspace reference library, not in this public repository.
+
+This is a portfolio of artwork and interaction studies, not a live tea store or checkout. It demonstrates glyph rendering, procedural geometry, motion composition, responsive framing, input handling and verification. Asset provenance and limitations are documented per study.

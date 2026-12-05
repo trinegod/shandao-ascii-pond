@@ -1,0 +1,117 @@
+{
+  "updated": "2026-12-05",
+  "description": "Named independent studies; preserve each source and Site identity. Custom hosted access is not public.",
+  "studies": [
+    {
+      "id": "koi-pond",
+      "aliases": [
+        "pond",
+        "landing",
+        "dharma wheel"
+      ],
+      "source": ".",
+      "url": "https://shandao-living-koi-pond.thescale.chatgpt.site/",
+      "access": "public",
+      "revision": "main"
+    },
+    {
+      "id": "matrix-buddha",
+      "aliases": [
+        "green buddha",
+        "matrix"
+      ],
+      "source": ".",
+      "url": "https://shandao-living-koi-pond.thescale.chatgpt.site/buddha.html",
+      "access": "public",
+      "revision": "main"
+    },
+    {
+      "id": "gold-buddha",
+      "aliases": [
+        "gold"
+      ],
+      "source": ".",
+      "url": "https://shandao-living-koi-pond.thescale.chatgpt.site/buddha-gold.html",
+      "access": "public",
+      "revision": "preserved"
+    },
+    {
+      "id": "moon-lotus",
+      "aliases": [
+        "moon",
+        "lotus"
+      ],
+      "source": "studies/moon-lotus",
+      "url": "https://shandao-moon-lotus-study.thescale.chatgpt.site",
+      "access": "custom",
+      "revision": "preserved"
+    },
+    {
+      "id": "night-drive",
+      "aliases": [
+        "car",
+        "rainy road"
+      ],
+      "source": "studies/night-drive",
+      "url": "https://shandao-night-drive-study.thescale.chatgpt.site",
+      "access": "custom",
+      "revision": "midtone-lift-v12"
+    },
+    {
+      "id": "black-rose",
+      "aliases": [
+        "skeleton",
+        "rose"
+      ],
+      "source": "studies/black-rose",
+      "url": "https://shandao-black-rose-study.thescale.chatgpt.site",
+      "access": "custom",
+      "revision": "archived direction"
+    },
+    {
+      "id": "fire-aura",
+      "aliases": [
+        "fire",
+        "burning figure"
+      ],
+      "source": "studies/portraits",
+      "url": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/",
+      "access": "public",
+      "revision": "portraits-lustre-v5"
+    },
+    {
+      "id": "dissolution",
+      "aliases": [
+        "disillusion",
+        "woman"
+      ],
+      "source": "studies/portraits",
+      "url": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve",
+      "access": "public",
+      "revision": "portraits-lustre-v5"
+    },
+    {
+      "id": "folded-path",
+      "aliases": [
+        "hallway",
+        "tunnel"
+      ],
+      "source": "studies/folded-path",
+      "url": "https://shandao-folded-path.thescale.chatgpt.site/",
+      "access": "public",
+      "revision": "restored champagne v3"
+    },
+    {
+      "id": "buddha-core",
+      "aliases": [
+        "all seeing",
+        "folding panels",
+        "illustrated buddha"
+      ],
+      "source": "studies/buddha-core",
+      "url": "https://shandao-buddha-core.thescale.chatgpt.site",
+      "access": "public",
+      "revision": "buddha-core-v1"
+    }
+  ]
+}

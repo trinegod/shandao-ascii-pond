@@ -1,0 +1,30 @@
+# Shandao — Buddha Core
+
+[Open the live motion study](https://shandao-buddha-core.thescale.chatgpt.site) · [All preserved studies](../../STUDIES.md)
+
+A standalone non-ASCII WebGL study: Steven's illustrated jade Buddha holds its gaze inside a faint cube while six stacks of square panels unfold and close around it. The scene fills a single viewport. Tap, Enter or Space sends a gentle pulse from the center through the surrounding panels.
+
+This is a new direction, separate from every existing Shandao study. No Shandao logo has been added yet. The face remains the original supplied illustration, displayed as a plane in a 3D composition, with its white exterior keyed out in the shader. It is not a sculptural 3D reconstruction. The reference recording inspired the arrangement and folding rhythm; the procedural motion is an original approximation, not recovered source code or an exact reproduction.
+
+## Run
+
+```sh
+npm ci
+npm test
+npm run build
+python3 -m http.server 5197 --bind 127.0.0.1 --directory preview
+```
+
+Open http://127.0.0.1:5197/. Serve `preview/` including `assets/`; the HTML is not a single-file download. `?motion=still` shows the same completed static composition used for system reduced motion. No installation, external network request or account is needed by the running artwork.
+
+## Implementation
+
+- Three.js 0.186.1, one instanced draw for 36 panels, derivative-antialiased edges and depth-tested dark faces.
+- Eight-second shared clock, phase-offset panel folding and slight cube/scene breathing motion.
+- Original JPEG with a shader exterior key and a protected face/eye region; no image redrawing or generative replacement.
+- A bounded 2.2-second radial pulse and localized jewel glimmer. Drag, long press, cancellation and multi-pointer gestures do not trigger a pulse.
+- Fixed orthographic framing preserves proportions on portrait, landscape and desktop displays. Pixel buffer is capped at approximately 1.4 million pixels.
+- System reduced motion renders a complete still; hidden pages stop the animation loop. Resource disposal and context-loss messaging are explicit.
+- Semantic canvas activation, visible keyboard focus, no document scrolling, no audio, analytics, customer data or commerce.
+
+See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [QA-PRIMARY.md](QA-PRIMARY.md) and [QA-INDEPENDENT.md](QA-INDEPENDENT.md) for intent, provenance, actual checks and limits. Physical iPhone/Safari validation remains outstanding.
