@@ -1,39 +1,36 @@
 import * as THREE from 'three';
 import {DecalGeometry} from 'three/addons/geometries/DecalGeometry.js';
 
-// Original hand-lettered paths. No font, stock logo or reference image is used.
+// Original Western numerals, inspired by the supplied calligraphy's broad
+// angular heads, cut counters and tapering terminals. This is not Tibetan text.
+// Transparent black pigment only: the plaster itself supplies the background.
 export function createPaintedTag(){
  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=768;
- const c=canvas.getContext('2d');c.lineCap='round';c.lineJoin='round';
- const letters={
-  S:'M130 18 C99 -2 50 0 31 29 C8 62 54 78 88 83 C130 90 121 132 85 146 C57 159 22 153 7 136',
-  H:'M38 5 L7 153 M137 0 L108 153 M17 82 Q72 67 120 71',
-  A:'M-3 154 Q41 52 91 4 L117 155 M27 99 L111 88',
-  N:'M1 151 L34 7 L108 143 L142 0',
-  D:'M31 9 L1 155 M21 10 C172 -18 177 143 12 153',
-  O:'M115 10 C42 -14 -10 57 8 117 C26 179 121 160 140 88 C152 42 151 14 115 10'
- };
- const row=(word,x,y,scale,advance)=>{
-  for(let i=0;i<word.length;i++){
-   c.save();c.translate(x+i*advance,y-(i%2)*12);c.transform(scale,-.13*scale,-.06*scale,scale,0,0);
-   const path=new Path2D(letters[word[i]]);
-   c.strokeStyle='rgba(13,30,26,.75)';c.lineWidth=33;c.stroke(path);
-   c.strokeStyle='#d2d7b9';c.lineWidth=23;c.stroke(path);
-   c.strokeStyle='rgba(240,236,202,.44)';c.lineWidth=5;c.translate(-3,-3);c.stroke(path);c.restore();
-  }
- };
- row('SHAN',94,118,1.46,210);row('DAO',183,416,1.70,245);
- c.strokeStyle='#c2caaa';c.lineWidth=16;c.beginPath();c.moveTo(156,688);c.bezierCurveTo(374,622,674,678,885,611);c.stroke();
- // A few tapered drips make this paint attached to plaster, not a luminous sign.
- for(const [x,y,len,w] of [[117,327,47,5],[352,332,29,4],[595,316,58,4],[837,318,33,5],[210,655,38,4],[685,651,30,3]]){
-  c.fillStyle='#c5cfad';c.beginPath();c.moveTo(x-w,y);c.quadraticCurveTo(x+w,y+len*.6,x,y+len);c.quadraticCurveTo(x-w,y+len*.6,x+w,y);c.fill();
+ const c=canvas.getContext('2d');c.fillStyle='#030405';
+ const numerals=[
+  // 1: rising flag, substantial downstroke and a long cut-brush terminal.
+  'M12 157 L124 52 L202 72 L169 116 L160 586 L216 726 L112 644 L88 174 L28 216 Z',
+  // 9: an open diamond counter over a descending hooked stem.
+  'M17 110 L62 53 L180 52 L218 99 L200 565 L151 641 L65 716 L132 557 L143 316 L73 352 L12 290 L10 153 Z M76 139 L142 119 L144 243 L91 275 L70 239 Z',
+  // 8: two distinct angular bowls; counters remain open at phone scale.
+  'M47 54 L173 53 L220 115 L201 261 L158 334 L210 420 L211 583 L156 656 L57 649 L8 575 L15 413 L61 334 L15 255 L12 132 Z M82 134 L141 121 L151 218 L110 272 L73 222 Z M93 398 L151 440 L149 551 L103 587 L70 533 L71 447 Z',
+  // 3: two right-hand bowls with an open left edge and a blade-like foot.
+  'M9 67 L182 51 L218 109 L204 253 L146 325 L211 385 L215 576 L164 638 L217 721 L130 654 L32 651 L5 602 L113 584 L150 534 L141 427 L99 388 L41 407 L49 329 L131 273 L152 219 L148 138 L15 148 L49 112 Z'
+ ];
+ for(let i=0;i<numerals.length;i++){
+  c.save();
+  // The right timber occupies texture x749–851. Put 3's open edge beyond
+  // that post, so the structural upright cannot turn its silhouette into B.
+  c.translate(i===3?858:28+i*242,9);if(i===3)c.scale(.66,1);
+  c.fill(new Path2D(numerals[i]),'evenodd');
+  // Fine parallel cuts echo a split nib without weakening the black mass.
+  c.globalCompositeOperation='destination-out';c.globalAlpha=.34;c.strokeStyle='#000';c.lineWidth=3;
+  const cuts=['M143 153 L137 562 L177 660','M179 140 L167 543 L129 613','M182 446 L181 566 L156 601','M179 438 L182 554 L162 591'];
+  c.stroke(new Path2D(cuts[i]));c.restore();
  }
- let seed=917;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- c.globalCompositeOperation='destination-out';
- for(let i=0;i<1900;i++){c.globalAlpha=.10+random()*.30;c.fillRect(random()*1024,random()*768,1+random()*3,.5+random()*2);}
- c.globalCompositeOperation='source-over';c.globalAlpha=.22;c.fillStyle='#cdd3b4';
- for(let i=0;i<115;i++){const x=80+random()*850,y=95+random()*610;c.beginPath();c.arc(x,y,.4+random()*1.9,0,Math.PI*2);c.fill();}
- c.globalAlpha=1;return canvas;
+ // Two restrained pen-lift diamonds refer to the reference's upper accents.
+ c.fill(new Path2D('M121 12 L148 27 L130 48 L103 32 Z M601 9 L630 25 L613 46 L585 30 Z'));
+ return canvas;
 }
 
 export function removeRearPanel(shrine){
@@ -55,9 +52,9 @@ export function addRearTag(shrine){
  const texture=new THREE.CanvasTexture(createPaintedTag());texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
  const material=new THREE.MeshStandardMaterial({map:texture,transparent:true,roughness:.98,metalness:0,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
  shrine.updateMatrixWorld(true);
- const group=new THREE.Group();group.name='painted-shandao-tag';
- const center=shrine.localToWorld(new THREE.Vector3(0,1.85,-1.57));
- const orientation=new THREE.Euler(0,Math.PI,0),size=new THREE.Vector3(2.68,2.02,.18),inverse=shrine.matrixWorld.clone().invert();
+ const group=new THREE.Group();group.name='painted-1983-tag';
+ const center=shrine.localToWorld(new THREE.Vector3(0,1.79,-1.57));
+ const orientation=new THREE.Euler(0,Math.PI,0),size=new THREE.Vector3(3.02,2.34,.18),inverse=shrine.matrixWorld.clone().invert();
  // Project onto the actual plaster and raised wooden posts so the paint follows
  // their surfaces through oblique views instead of floating in front of them.
  for(const name of ['shrine-body','rear-plaster-repair']){
