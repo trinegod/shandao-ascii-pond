@@ -1,6 +1,6 @@
 # Asset provenance — Cosmic Ancestral Shrine
 
-Verified and downloaded 2026-12-05 (Arizona). Only the two selected free low-poly mesh files were downloaded. No procedural `.mjs` sources, HD editions, paid modules, catalog clone, account or new service is used.
+Verified and downloaded 2026-12-05 (Arizona). Three selected free low-poly mesh files are included. No procedural `.mjs` sources, HD editions, paid modules, catalog clone, account or new service is used.
 
 ## Redistributed mesh credits
 
@@ -9,7 +9,7 @@ Verified and downloaded 2026-12-05 (Arizona). Only the two selected free low-pol
 
 The official [licensing page](https://polyfork.dev/licensing), updated November 2026, offers free low-poly mesh files under CC BY 4.0 with attribution and change disclosure. This study uses that route so the original meshes can accompany its public source. The Polyfork brand does not endorse the study. The Polyfork site identifies Lucas Martinic as its builder; the asset pages prescribe credit to **Polyfork**.
 
-Source GLB bytes are preserved. Scene-level changes may include scaling, placement, material tint/lighting and door transforms; those modifications belong to the Shandao composition. The animation, water, geometric surroundings and interaction are authored for this study; neither downloaded model includes a baked animation clip. Final scene modifications are detailed in the implementation README/DESIGN.
+Source GLB bytes are preserved. Scene-level changes may include scaling, placement, material tint/lighting and door transforms; those modifications belong to the Shandao composition. The shrine door animation, water, geometric surroundings and interaction are authored for this study. Shrine and lantern contain no baked clips; the new orb includes a 24-second rotation/bob clip. Final scene modifications are detailed in the implementation README/DESIGN.
 
 ## Inspection of the actual shrine GLB
 
@@ -49,3 +49,9 @@ The selected shrine is a low-poly Han ancestral hall; the accessory is a carved 
 ## V2 composition update
 
 The same Stone Lantern GLB is instantiated twice, one on each side; no additional asset was downloaded. The original GLB hashes remain unchanged. Both lanterns receive emissive window inserts and matching warm lights. Visible attribution overlays were removed at the owner’s request; attribution and change disclosure remain at `credits.html`, linked from HTML author metadata and the public README.
+
+## V3 Divination Orb
+
+**Divination Orb by Polyfork**, [source](https://polyfork.dev/asset/divination-orb-115d77), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original `assets/divination-orb.glb`: 103,280 bytes; SHA-256 `9665868ed9da34bf67f2ce99ca96dcf858a070bf2c04c7f1d9643b4fb9ddabdc`. Downloaded from https://polyfork.dev/cdn/divination-orb-115d77.glb.
+
+Runtime uses only `orb` and `fragments`, preserving the original file but omitting cradle, fittings and base gems. It applies an eightfold uniform scale, dark jade sphere/champagne diamond materials, a rim shader, authored light charging and the baked `tick` clip at 0.7 speed. The sphere and diamonds total 216 triangles; the added rim is separate authored geometry. Asset inspection, exact hierarchy and clip evidence: [ORB-ASSET.md](docs/ORB-ASSET.md).

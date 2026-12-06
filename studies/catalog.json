@@ -120,12 +120,14 @@
         "ancestral shrine",
         "cosmic shrine",
         "dot field",
-        "point field"
+        "point field",
+        "celestial orb",
+        "orb ritual"
       ],
       "source": "studies/infinite-shrine",
       "url": "https://shandao-infinite-shrine.thescale.chatgpt.site",
       "access": "public",
-      "revision": "infinite-shrine-v2"
+      "revision": "infinite-shrine-ritual-v3"
     }
   ]
 }

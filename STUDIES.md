@@ -14,7 +14,7 @@ Each direction is preserved independently. Names and aliases below are the retri
 | Dissolution / Disillusion / woman | [Dissolution](https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; green melt and Forward Lean mark |
 | Folded Path / hallway / tunnel | [Folded Path](https://shandao-folded-path.thescale.chatgpt.site/) | [studies/folded-path](studies/folded-path/README.md) | Public; restored champagne v3 with shadow, continuous motion and lightning |
 | Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v7`; preserved 山 / 道 above and below, Dharma wheel, yin-yang and mirrored mudra hands on the sides; synchronized cube and tap light preserved |
-| Infinite Shrine / ancestral shrine / cosmic shrine / dot field | [Infinite Shrine](https://shandao-infinite-shrine.thescale.chatgpt.site) | [studies/infinite-shrine](studies/infinite-shrine/README.md) | Public; `infinite-shrine-v2`; coordinated waves and water-bound dots, twin lanterns, compact doorway mark and clean tap/keyboard interaction |
+| Infinite Shrine / ancestral shrine / cosmic shrine / dot field | [Infinite Shrine](https://shandao-infinite-shrine.thescale.chatgpt.site) | [studies/infinite-shrine](studies/infinite-shrine/README.md) | Public; `infinite-shrine-ritual-v3`; floating orb/diamonds, water-to-sky light journey, independent lantern switches and horizontal camera orbit |
 
 Access metadata for the existing studies was checked on 2026-12-05. “Custom access” can require the owner's sign-in; a public GitHub backup does not itself change hosted access. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
 
@@ -37,3 +37,5 @@ This is a portfolio of artwork and interaction studies, not a live tea store or 
 Infinite Shrine uses the latest MOV’s undulating dot-grid terrain, not the rectangular tunnel thumbnail below that recording. It is a separate 3D study with CC BY 4.0 Polyfork meshes; source credits and modifications are recorded in its folder. Buddha Core V7 remains unchanged.
 
 Infinite Shrine V1 is preserved in Git history at `401d611b5661756088a132fabefa4bae777377d2`. V2 retains the same models and direction, with a unified water/point surface and matching lanterns.
+
+Infinite Shrine V3 adds a floating Divination Orb and diamonds without its base. Tap water/orb for the light journey, tap lanterns to switch them, drag horizontally to orbit, and tap the shrine to approach/return. V2 quiet entry is preserved at public commit `6311cff` and hosted saved version3.

@@ -1,6 +1,6 @@
 # Optional electrical field and celestial focal point
 
-Discussed December 5, 2026. These are proposals, not implemented features. Preserve the current calm darkness and the existing Shrine V2 composition. The only immediate change is removal of visible loading text; an assistive status remains visually clipped.
+Discussed December 5, 2026. The sections below preserve the original proposal. The orb, light journey, independent lantern switches and horizontal camera orbit were subsequently approved and implemented in V3. See README.md, DESIGN.md and QA-RITUAL-PRIMARY.md for current behavior and verification.
 
 ## Recommended interaction direction
 
