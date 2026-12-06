@@ -15,6 +15,7 @@ Each direction is preserved independently. Names and aliases below are the retri
 | Folded Path / hallway / tunnel | [Folded Path](https://shandao-folded-path.thescale.chatgpt.site/) | [studies/folded-path](studies/folded-path/README.md) | Public; restored champagne v3 with shadow, continuous motion and lightning |
 | Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v8`; preserved 山 / 道 above and below, Dharma wheel, yin-yang and mirrored mudra hands on the sides; synchronized cube preserved; repeated taps add independent ripples without restarting |
 | Infinite Shrine / ancestral shrine / cosmic shrine / dot field | [Infinite Shrine](https://shandao-infinite-shrine.thescale.chatgpt.site) | [studies/infinite-shrine](studies/infinite-shrine/README.md) | Public; `infinite-shrine-plain-v6`; additive ripples, uninterrupted light journey, brighter dark orb rim, plain repaired rear wall, lantern switches and camera orbit |
+| Spiral Sanctum / orange spiral / muted spiral tunnel | [Spiral Sanctum](https://shandao-spiral-sanctum.thescale.chatgpt.site) | [studies/spiral-sanctum](studies/spiral-sanctum/README.md) | Public; `spiral-sanctum-v1`; full-screen procedural copper/violet tunnel and additive tap waves |
 
 Access metadata for the existing studies was checked on 2026-12-05. “Custom access” can require the owner's sign-in; a public GitHub backup does not itself change hosted access. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
 
@@ -45,3 +46,5 @@ Infinite Shrine V5 changes only the rear typography to original bold black 1983,
 Infinite Shrine V6 is the final approved state: rear painting removed, plaster wall retained, all other visuals and controls unchanged. V5 remains at public commit `12c75a9` and hosted saved version 6.
 
 Buddha Core V8 preserves the approved composition and adds overlapping tap ripples without restarting active light fronts. Thirteen tests and independent desktop/phone/short browser checks pass. Polyfork research for future independent scenes: [29-model shortlist](docs/research/2026-12-06-polyfork-scene-shortlist.md).
+
+Spiral Sanctum V1 is a separate WebGL2 study based on the orange-spiral recording with a requested darker palette. It has continuous depth motion and independent light waves, no ASCII or visible branding. Five model tests, independent desktop/phone/short/landscape checks and the public entry verification passed; physical iPhone testing remains outstanding. Its public access was confirmed December 6, 2026.

@@ -1,0 +1,26 @@
+{
+  "name": "Spiral Sanctum",
+  "aliases": [
+    "spiral",
+    "orange spiral",
+    "spiral tunnel",
+    "muted spiral"
+  ],
+  "integrated_into_main_site": false,
+  "scene_version": "spiral-sanctum-v1",
+  "artifact": "preview/index.html",
+  "artifact_sha256": "596571a1ccc9176c1fa81458efc71d9c96c0828e7d269a3f061cf147c3c1d4b9",
+  "static_file_sha256": {
+    "index.html": "596571a1ccc9176c1fa81458efc71d9c96c0828e7d269a3f061cf147c3c1d4b9",
+    "model.js": "3550113aede0082e71639b7673e0c018d5d9292d0267c85633a79ed0460fae47",
+    "scene.js": "ca9233c3a6d0b9a260e111b7f0eb4407bb0268ab87426f1cdcbfb98ef6b42512",
+    "shaders.js": "59450a9d894dd4e2b8afa779a08e8f32e528f0a9d5c38fdbfa7af8b012de7fa2",
+    "style.css": "531dfcec61d3991098735fab5f4e105225f7c8c26dbda8de49e9ddffe8ca44a1",
+    "tap-gesture.js": "d580253a98f1e0104da4bcfd36491934e6f51804badb7efdc681eb9193da4bb0"
+  },
+  "publication_status": "public",
+  "url": "https://shandao-spiral-sanctum.thescale.chatgpt.site",
+  "source_commit": "6a09302d4b6aab9810327ee4238b9ec7d5b7d7f0",
+  "saved_version": 1,
+  "saved_version_id": "appgprj_6b1521d88f6481918b4538578f2042ef~appgver_6291844fad7c81918f03fe555c487d28"
+}
