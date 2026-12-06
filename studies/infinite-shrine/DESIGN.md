@@ -45,3 +45,7 @@ Completion criteria: repeated taps preserve all prior active ripple origins/star
 ## V5 — black 1983 calligraphy only
 
 Replace only the rear pale SHAN / DAO paint with bold black 1983, almost filling the rear wall square. Use the supplied calligraphy reference's broad angled heads, sharp counters and tapering terminals while retaining readable Western digits. Keep pigment black, with no pale outline, glow or added slogan. Fit the last numeral clear of the structural post. All V4 interaction, lighting, water, orb, camera, front doors and framing remain unchanged. Verify front→rear orbit, straight/oblique readable numerals, phone/desktop fit and continued non-resetting taps.
+
+## V6 — final plain rear wall
+
+Remove the 1983 painting entirely. Preserve the matching-plaster rear repair and all other visuals and controls. Previous typographic directions remain historical checkpoints, not current artwork.

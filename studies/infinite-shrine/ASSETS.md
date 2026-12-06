@@ -65,3 +65,7 @@ The original shrine GLB remains unchanged. Runtime body geometry removes zero-ba
 ## V5 rear numerals
 
 The previous pale lettering is replaced by original black 1983 numeral contours in `rear-art.js`. The supplied screenshot informs broad angular heads, split-nib cuts and tapered terminals; it is not embedded, traced as a logo, or redistributed. These are Western numerals with a calligraphic treatment, not authentic Tibetan text or a translation. No font or external asset was added. The transparent canvas pigment is #030405. The projection expands to 3.02×2.34m at y1.79, staying within the rear wall bounds. The 3 is narrowed and shifted beyond the right post to prevent its open left edge merging with that timber into a B-like silhouette. Original GLB, repair, front doors, other art and interactions are unchanged.
+
+## V6 plain wall
+
+The rear numeral canvas and decal code have been removed. Only the existing rear geometry repair remains; original GLBs and all other scene elements are unchanged.

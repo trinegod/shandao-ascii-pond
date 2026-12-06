@@ -6,7 +6,7 @@ import {createPortalMark} from './portal-mark.js';
 import {createSceneGesture} from './scene-gesture.js';
 import {createRitual,clampGround,seedFor,ORB_POSITION,RIPPLE_CAPACITY} from './ritual.js';
 import {createOrb} from './orb.js';
-import {removeRearPanel,addRearTag} from './rear-art.js';
+import {removeRearPanel} from './rear-art.js';
 import {fieldVertex,fieldFragment,trailVertex,trailFragment,waterShader,haloVertex,haloFragment} from './shaders.js';
 
 const canvas=document.querySelector('#scene'),status=document.querySelector('#status');
@@ -53,7 +53,7 @@ function harmonize(root){
 }
 async function loadModels(){
  const loader=new GLTFLoader();const [s,l,o]=await Promise.all([loader.loadAsync('assets/ancestral-shrine.glb'),loader.loadAsync('assets/stone-lantern.glb'),loader.loadAsync('assets/divination-orb.glb')]);
- shrine=s.scene;shrine.position.y=-.035;removeRearPanel(shrine);harmonize(shrine);addRearTag(shrine);scene.add(shrine);
+ shrine=s.scene;shrine.position.y=-.035;removeRearPanel(shrine);harmonize(shrine);scene.add(shrine);
  leftDoor=shrine.getObjectByName('door-left-leaf');rightDoor=shrine.getObjectByName('door-right-leaf');if(!leftDoor||!rightDoor)throw new Error('Required shrine hinges are missing.');leftDoor.rotation.y=rightDoor.rotation.y=0;
  const template=l.scene;harmonize(template);const paneGeometry=new THREE.PlaneGeometry(.106,.135);
  for(const side of [-1,1]){
@@ -94,7 +94,7 @@ function render(){
  orb.update(t,orbCharge);orbLight.intensity=5+orbCharge*95;orbHalo.material.uniforms.power.value=.17+orbCharge*.6;returnLight.intensity=shrineCharge*78;
  renderer.render(scene,camera);frames++;
  lanternLights.forEach((light,i)=>placeHotspot(lampButtons[i],light.position));placeHotspot(orbButton,orb.root.position);
- Object.assign(canvas.dataset,{version:'infinite-shrine-1983-v5',mode:frozen?'still':'playing',time:time.toFixed(3),frames:String(frames),door:door.toFixed(3),approach:approach.toFixed(3),activations:String(activations),models:'ancestral-shrine,stone-lantern,divination-orb',environment:'orb-and-water-bound-point-field',lanterns:lampOn.map(v=>v?'on':'off').join(','),lampPower:lampValues.map(v=>v.toFixed(3)).join(','),journey:String(state.count),journeyStart:state.start.toFixed(3),ripples:String(state.activeRipples),rippleCount:String(state.rippleCount),rippleStarts:state.ripples.map(r=>r.start.toFixed(3)).join(','),journeyAge:state.age.toFixed(2),journeyActive:String(state.active&&!frozen),orbCharge:orbCharge.toFixed(3),shrineCharge:shrineCharge.toFixed(3),yaw:yaw.toFixed(3),points:String(field.geometry.attributes.position.count),trailPoints:String(trails.geometry.attributes.position.count),shrineBounds:project(shrine),orbBounds:project(orb.root),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles)});
+ Object.assign(canvas.dataset,{version:'infinite-shrine-plain-v6',mode:frozen?'still':'playing',time:time.toFixed(3),frames:String(frames),door:door.toFixed(3),approach:approach.toFixed(3),activations:String(activations),models:'ancestral-shrine,stone-lantern,divination-orb',environment:'orb-and-water-bound-point-field',lanterns:lampOn.map(v=>v?'on':'off').join(','),lampPower:lampValues.map(v=>v.toFixed(3)).join(','),journey:String(state.count),journeyStart:state.start.toFixed(3),ripples:String(state.activeRipples),rippleCount:String(state.rippleCount),rippleStarts:state.ripples.map(r=>r.start.toFixed(3)).join(','),journeyAge:state.age.toFixed(2),journeyActive:String(state.active&&!frozen),orbCharge:orbCharge.toFixed(3),shrineCharge:shrineCharge.toFixed(3),yaw:yaw.toFixed(3),points:String(field.geometry.attributes.position.count),trailPoints:String(trails.geometry.attributes.position.count),shrineBounds:project(shrine),orbBounds:project(orb.root),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles)});
 }
 function resize(){if(!renderer||disposed)return;const w=canvas.clientWidth,h=canvas.clientHeight,s=drawingSize(w,h,devicePixelRatio||1);renderer.setSize(s.width,s.height,false);camera.aspect=w/h;camera.updateProjectionMatrix();uniforms.resolution.value=s.height;render();}
 function tick(now){raf=0;if(disposed||lost||document.hidden||!ready)return;if(!last)last=now;const dt=Math.min((now-last)/1000,.08);time+=dt;yaw+=(yawTarget-yaw)*(1-Math.exp(-dt*10));last=now;if(now-lastPaint>=1000/30){lastPaint=now;render();}if(!still())raf=requestAnimationFrame(tick);}

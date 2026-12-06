@@ -40,7 +40,7 @@ See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [reference analysis](docs/RE
 
 Tab also reaches the two lantern switches and orb as native controls with visible focus. Pinch, vertical movement, holds and orbit drags do not count as taps. Orbit is horizontal at a fixed height, not free flight. The surrounding finite field fades out before its edge to suggest infinite space.
 
-The rear door-like inset has been removed at runtime and repaired with matching plaster. An original bold black 1983 mark nearly fills the rear wall, using angular broad-nib heads, open counters and long tapered terminals inspired by the supplied calligraphy reference. These are Western numerals, not a Tibetan translation. It is projected onto the actual rear wall and posts, with the 3 inset beyond the right timber so its open edge remains readable. It follows their surfaces and appears in the water reflection. The original GLB bytes are still preserved.
+The rear door-like inset has been removed at runtime and repaired with matching plaster. The rear wall is plain, with no painting or lettering. The original GLB bytes are still preserved.
 
 The orb uses the original Polyfork sphere and diamonds without its cradle, fittings or base gems. Its original 24-second clip plays at 0.7 speed; authored dark jade materials, a view-dependent rim, light charging, reflected energy and particle choreography integrate it with the shrine. See [orb inspection](docs/ORB-ASSET.md).
 
