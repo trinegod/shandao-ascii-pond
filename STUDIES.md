@@ -1,6 +1,6 @@
 # Shandao study library
 
-Each direction is preserved independently. Names and aliases below are the retrieval index: “pull up Dissolution,” “Fire Aura,” “the car,” “the hallway,” or “Buddha Core” identify different studies. Opening or revising one does not replace another. The main koi/Matrix Buddha website remains separate from all `studies/` folders.
+Each direction is preserved independently. Names and aliases below are the retrieval index: “pull up Dissolution,” “Fire Aura,” “the car,” “the hallway,” “Buddha Core,” or “Infinite Shrine” identify different studies. Opening or revising one does not replace another. The main koi/Matrix Buddha website remains separate from all `studies/` folders.
 
 | Study / names to use | Open the motion study | Preserved source | Status |
 | --- | --- | --- | --- |
@@ -14,6 +14,7 @@ Each direction is preserved independently. Names and aliases below are the retri
 | Dissolution / Disillusion / woman | [Dissolution](https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; green melt and Forward Lean mark |
 | Folded Path / hallway / tunnel | [Folded Path](https://shandao-folded-path.thescale.chatgpt.site/) | [studies/folded-path](studies/folded-path/README.md) | Public; restored champagne v3 with shadow, continuous motion and lightning |
 | Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v7`; preserved 山 / 道 above and below, Dharma wheel, yin-yang and mirrored mudra hands on the sides; synchronized cube and tap light preserved |
+| Infinite Shrine / ancestral shrine / cosmic shrine / dot field | [Infinite Shrine](https://shandao-infinite-shrine.thescale.chatgpt.site) | [studies/infinite-shrine](studies/infinite-shrine/README.md) | Public; `infinite-shrine-v1`; Polyfork shrine and lantern in a flowing point field, reflective water, door reveal and reversible approach |
 
 Access metadata for the existing studies was checked on 2026-12-05. “Custom access” can require the owner's sign-in; a public GitHub backup does not itself change hosted access. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
 
@@ -32,3 +33,5 @@ Access metadata for the existing studies was checked on 2026-12-05. “Custom ac
 Use the matching row, read that folder's README/DESIGN and QA, and inspect the current source before editing. Serve the included preview according to its README. Preserve other folders and Site identities. Raw reference recordings remain in the private workspace reference library, not in this public repository.
 
 This is a portfolio of artwork and interaction studies, not a live tea store or checkout. It demonstrates glyph rendering, procedural geometry, motion composition, responsive framing, input handling and verification. Asset provenance and limitations are documented per study.
+
+Infinite Shrine uses the latest MOV’s undulating dot-grid terrain, not the rectangular tunnel thumbnail below that recording. It is a separate 3D study with CC BY 4.0 Polyfork meshes; source credits and modifications are recorded in its folder. Buddha Core V7 remains unchanged.

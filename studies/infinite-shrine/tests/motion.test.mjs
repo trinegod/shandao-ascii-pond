@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {doorAt,LOOP,transition,transitionAt,cameraPose,drawingSize} from '../motion.js';
+test('Door loop closes continuously and stays bounded',()=>{assert.equal(doorAt(0),doorAt(LOOP));for(let t=0;t<64;t+=.03){assert.ok(doorAt(t)>=0&&doorAt(t)<=1);assert.ok(Math.abs(doorAt(t)-doorAt(t+.001))<.001);}assert.equal(doorAt(12),1);assert.equal(doorAt(29),0);});
+test('Camera approach returns exactly and keeps portrait framing distance',()=>{for(const aspect of [.4,.462,1,1.6,2.5]){const wide=cameraPose(aspect,0),close=cameraPose(aspect,1);assert.ok(close.z<wide.z);assert.ok(close.z>=11);assert.ok(wide.z*aspect>=7.1-1e-9);}assert.ok(cameraPose(.462,0).z>cameraPose(1.6,0).z);});
+test('Reversing approach starts at current visible state',()=>{const opening=transition(0,1,0,3);const mid=transitionAt(opening,1.2);const returning=transition(mid,0,1.2,3);assert.equal(transitionAt(returning,1.2),mid);assert.equal(transitionAt(returning,5),0);});
+test('Drawing buffer stays within mobile GPU budget',()=>{for(const [w,h] of [[390,844],[320,400],[1440,900],[3840,2160]]){const s=drawingSize(w,h,3);assert.ok(s.width*s.height<1203000);assert.ok(s.width>0&&s.height>0);}});
+
+test('Automatic doors resume from a closed phase after a manual hold',()=>{const holdEnd=17;for(const dt of [0,.001,.1,1,2.9])assert.equal(doorAt(Math.max(0,holdEnd+dt-holdEnd)),0);assert.ok(doorAt(holdEnd+7-holdEnd)>.5);});

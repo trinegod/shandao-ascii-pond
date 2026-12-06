@@ -113,6 +113,19 @@
       "access": "public",
       "revision": "buddha-core-v7",
       "previous_url": "https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/"
+    },
+    {
+      "id": "infinite-shrine",
+      "aliases": [
+        "ancestral shrine",
+        "cosmic shrine",
+        "dot field",
+        "point field"
+      ],
+      "source": "studies/infinite-shrine",
+      "url": "https://shandao-infinite-shrine.thescale.chatgpt.site",
+      "access": "public",
+      "revision": "infinite-shrine-v1"
     }
   ]
 }

@@ -1,0 +1,47 @@
+# Asset provenance — Cosmic Ancestral Shrine
+
+Verified and downloaded 2026-12-05 (Arizona). Only the two selected free low-poly mesh files were downloaded. No procedural `.mjs` sources, HD editions, paid modules, catalog clone, account or new service is used.
+
+## Redistributed mesh credits
+
+- **Ancestral Shrine by Polyfork**, [source page](https://polyfork.dev/asset/ancestral-shrine-de7ed2), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original mesh at [`assets/ancestral-shrine.glb`](assets/ancestral-shrine.glb). Official download: https://polyfork.dev/cdn/ancestral-shrine-de7ed2.glb. Downloaded file: 311,988 bytes; SHA-256 `b26b80d7cf1cf8d0e6564d446636a3fb07f1917a4b8a4d3b647992dc8994171e`.
+- **Stone Lantern by Polyfork**, [source page](https://polyfork.dev/asset/stone-lantern-d56d0a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original mesh at [`assets/stone-lantern.glb`](assets/stone-lantern.glb). Official download: https://polyfork.dev/cdn/stone-lantern-d56d0a.glb. Downloaded file: 61,864 bytes; SHA-256 `59fed48e8e24f817814f5f94457e8cde61b372e8b75170dc6e10467a29c0b7d6`.
+
+The official [licensing page](https://polyfork.dev/licensing), updated November 2026, offers free low-poly mesh files under CC BY 4.0 with attribution and change disclosure. This study uses that route so the original meshes can accompany its public source. The Polyfork brand does not endorse the study. The Polyfork site identifies Lucas Martinic as its builder; the asset pages prescribe credit to **Polyfork**.
+
+Source GLB bytes are preserved. Scene-level changes may include scaling, placement, material tint/lighting and door transforms; those modifications belong to the Shandao composition. The animation, water, geometric surroundings and interaction are authored for this study; neither downloaded model includes a baked animation clip. Final scene modifications are detailed in the implementation README/DESIGN.
+
+## Inspection of the actual shrine GLB
+
+Inspection read the binary glTF data without executing Polyfork source code. The GLB uses glTF 2.0, exported by `THREE.GLTFExporter r185`; there are no external textures or files. All four mesh primitives use one vertex-colored PBR material (metalness 0, roughness 0.85). Total geometry: 2,706 triangles. Bounds in meters: x −2…2, y 0…5.486, z −2…2. Front steps and door opening face **+Z**.
+
+Named hierarchy:
+
+```text
+ancestral-shrine
+  shrine-body                 mesh0, 2534 triangles
+  door-left                   hinge position (-0.55, 0.6, 0.5)
+    door-left-leaf             exported Y rotation +76.5 degrees
+      door-left-mesh           mesh1, 54 triangles
+  door-right                  hinge position (+0.55, 0.6, 0.5)
+    door-right-leaf            exported Y rotation -76.5 degrees
+      door-right-mesh          mesh2, 54 triangles
+  offering-table
+    offering-table-mesh        mesh3, 64 triangles
+```
+
+**Door animation caution:** the child leaf nodes are already open in the downloaded default pose. Set `door-left-leaf.rotation.y` and `door-right-leaf.rotation.y` to absolute authored angles, starting at zero for closed. Alternatively remove the child rotation once and drive its parent hinge. Do not simply add an opening angle to the exported leaf orientation. Left-positive/right-negative opens inward; the opposite sign opens outward. The hinge position is already correct.
+
+Closed leaf bounds relative to its hinge: left x .005… .545, right x −.545…−.005; both y .005…2.39 and z 0….05. Doorway spans roughly x ±.55, world y .605…2.99, z .5. Body-only ray/triangle tests at x −.4/0/.4 and y 1…2.4 found no blocking front wall: only the rear wall at z −1.37, with another rear plaque plane at −1.49. A revealed mark can be placed inside the doorway around z −.6, y 1.9–2.2, in front of the back wall. Keep it above or forward of the offering table (bounds x ±.5, y .6…1.55, z −1.17…−.73).
+
+Foundation top is y .6, with some sill geometry reaching .66. The three front treads are .15/.30/.45 high. For shallow submersion, keep water below the first or second tread rather than covering the door threshold. The roof peak at y5.486 must remain within phone framing.
+
+## Inspection of the actual lantern GLB
+
+Two named nodes: `stone-lantern` → `stone-lantern-mesh`. One vertex-colored material, metalness 0, roughness .85. 528 triangles; bounds x/z ±.28, y 0…1.4 meters. No rig or baked clips. The asset embeds its Polyfork source and CC BY credit metadata.
+
+The lamp chamber lies around y .9896. Window aperture y .9181…1.0591, central width roughly .113m. Dark inset faces are present at z ±.115 and x ±.115; a glowing sphere fully inside the cavity would be hidden by those faces. Use a small warm emissive insert plane just in front of each inset (e.g. ±.116), or explicitly recolor those window triangles, plus a restrained PointLight. Do not light the entire stone body as if it were a paper lantern. Its square roof/base fit the shrine's architectural language even though the two assets originate in different kits.
+
+## Scope and limits
+
+The selected shrine is a low-poly Han ancestral hall; the accessory is a carved stone garden lantern. Shared scene lighting/material treatment can visually connect them without claiming identical architectural provenance. Their free GLBs do not expose the website's procedural smoothing/shape sliders at runtime. Mesh normals/materials can be adjusted locally; the supplied geometry remains low-poly. No need to purchase the HD edition for this first study.

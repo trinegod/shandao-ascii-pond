@@ -1,0 +1,18 @@
+{
+  "name": "Infinite Shrine",
+  "aliases": [
+    "ancestral shrine",
+    "cosmic shrine",
+    "dot field",
+    "point field"
+  ],
+  "integrated_into_main_site": false,
+  "scene_version": "infinite-shrine-v1",
+  "artifact": "preview/index.html",
+  "artifact_sha256": "db6e88c668fbd410ddfd8dea05bcc36d6ca2622bed59f344b051aa35b8cb17ce",
+  "publication_status": "public",
+  "url": "https://shandao-infinite-shrine.thescale.chatgpt.site",
+  "source_commit": "17c2e6f77c3075b44ad86050fa878a87dfaf0f93",
+  "saved_version": 1,
+  "reference": "latest point-grid terrain clip, SHA c8cd435398da716d4dbdc534b708a0563d1e74a8f69ce1e3ec3ce1c77852757a; no recording redistributed"
+}
