@@ -45,3 +45,7 @@ The lamp chamber lies around y .9896. Window aperture y .9181…1.0591, central 
 ## Scope and limits
 
 The selected shrine is a low-poly Han ancestral hall; the accessory is a carved stone garden lantern. Shared scene lighting/material treatment can visually connect them without claiming identical architectural provenance. Their free GLBs do not expose the website's procedural smoothing/shape sliders at runtime. Mesh normals/materials can be adjusted locally; the supplied geometry remains low-poly. No need to purchase the HD edition for this first study.
+
+## V2 composition update
+
+The same Stone Lantern GLB is instantiated twice, one on each side; no additional asset was downloaded. The original GLB hashes remain unchanged. Both lanterns receive emissive window inserts and matching warm lights. Visible attribution overlays were removed at the owner’s request; attribution and change disclosure remain at `credits.html`, linked from HTML author metadata and the public README.
