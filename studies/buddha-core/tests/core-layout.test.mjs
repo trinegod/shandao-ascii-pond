@@ -40,7 +40,7 @@ test('held front corner meets the jewel and vertical edge tracks nose center on 
   }
  }
 });
-test('one camera-facing end sheet per arm carries the correctly assigned Chinese character',()=>{
+test('one camera-facing end sheet per arm carries its intended character or symbol',()=>{
  const camera=new THREE.OrthographicCamera(-4.1,4.1,4.1,-4.1,.1,50);camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();
  const expected=[];
  for(let arm=0;arm<6;arm++){
@@ -51,7 +51,8 @@ test('one camera-facing end sheet per arm carries the correctly assigned Chinese
   }
   const front=candidates.sort((a,b)=>b.depth-a.depth)[0];expected.push(front.index);
   const mark=PANEL_MARKS.find(m=>m.panel===front.index);assert.ok(mark,'mark is on the visible end sheet, not buried in the stack');
-  assert.equal(mark.slot,front.y>0?1:2,'山 above the face, 道 below');
+  const expectedSlot=arm===2?1:arm===3?2:arm===1?3:arm===5?4:arm===4?5:6;
+  assert.equal(mark.slot,expectedSlot,'preserve top/bottom; wheel upper-left, yin-yang upper-right, mirrored hands below');
   assert.equal(mark.horizontal,arm===2||arm===3?1:0,'only top/bottom receive the quarter-turn');
  }
  assert.equal(new Set(MARKED_PANELS).size,6);

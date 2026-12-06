@@ -48,7 +48,7 @@ function paint(){
  canvas.setAttribute('role',still?'img':'button');canvas.tabIndex=still?-1:0;
  canvas.setAttribute('aria-label',still?'Buddha Core. A complete still view of the illustrated face and six panel stacks.':'Buddha Core. Tap, Enter or Space to send a gentle pulse through the folding panels.');
  renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{version:'buddha-core-v6',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*2),markedPanels:MARKED_PANELS.join(','),panelGlyphs:'山,道',markedFaces:'6',horizontalGlyphTurn:'90deg-ccw'});
+ Object.assign(canvas.dataset,{version:'buddha-core-v7',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*2),markedPanels:MARKED_PANELS.join(','),panelGlyphs:'山,道',sideSymbols:'wheel,yin-yang,mudra,mirrored-mudra',markedFaces:'6',horizontalGlyphTurn:'90deg-ccw'});
 }
 function resize(){
  if(!renderer||dead)return;

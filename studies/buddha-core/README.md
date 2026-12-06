@@ -4,7 +4,7 @@
 
 A standalone non-ASCII WebGL study: Steven's illustrated jade Buddha holds its gaze inside a faint cube while six stacks of square panels unfold and close around it. The scene fills a single viewport. Tap, Enter or Space sends a gentle pulse from the center through the surrounding panels.
 
-This is a new direction, separate from every existing Shandao study. Six visible stack-end panels carry the original Folded Path Chinese contours: 山 above, 道 below. The top/bottom pair is turned90°counterclockwise fromV5; the four side marks stand upright at rest. Each character fills a centered square with balanced margins. The face remains the original supplied illustration, displayed as a plane in a 3D composition, with its white exterior keyed out in the shader. It is not a sculptural 3D reconstruction. The reference recording inspired the arrangement and folding rhythm; the procedural motion is an original approximation, not recovered source code or an exact reproduction.
+This is a new direction, separate from every existing Shandao study. The top and bottom retain the Folded Path 山 / 道 characters. The upper side panels carry a Dharma wheel and yin-yang; the lower pair carries mirrored vector mudra hands facing inward. All marks fit within their panels, share the silver-white gleam and rotate with the surfaces. The face remains the original supplied illustration, displayed as a plane in a 3D composition, with its white exterior keyed out in the shader. It is not a sculptural 3D reconstruction. The reference recording inspired the arrangement and folding rhythm; the procedural motion is an original approximation, not recovered source code or an exact reproduction.
 
 ## Run
 
@@ -27,9 +27,9 @@ Open http://127.0.0.1:5197/. Serve `preview/` including `assets/`; the HTML is n
 - System reduced motion renders a complete still; hidden pages stop the animation loop. Resource disposal and context-loss messaging are explicit.
 - Semantic canvas activation, visible keyboard focus, no document scrolling, no audio, analytics, customer data or commerce.
 
-See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [QA-PRIMARY.md](QA-PRIMARY.md) and [QA-INDEPENDENT.md](QA-INDEPENDENT.md) for the original study. Current V6 checks are in [QA-SIX-FACES-PRIMARY.md](QA-SIX-FACES-PRIMARY.md) and [QA-SIX-FACES-INDEPENDENT.md](QA-SIX-FACES-INDEPENDENT.md). Physical iPhone/Safari validation remains outstanding.
+See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [QA-PRIMARY.md](QA-PRIMARY.md) and [QA-INDEPENDENT.md](QA-INDEPENDENT.md) for the original study. Current V7 checks are in [QA-SYMBOLS-PRIMARY.md](QA-SYMBOLS-PRIMARY.md) and [QA-SYMBOLS-INDEPENDENT.md](QA-SYMBOLS-INDEPENDENT.md). Physical iPhone/Safari validation remains outstanding.
 
-The original illustrated V1 is preserved separately at [the V1 checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/). This refinement's checks are in `QA-REFINEMENT-PRIMARY.md` and `QA-REFINEMENT-INDEPENDENT.md`. [Polyfork research and future scene ideas](research/2026-12-05-polyfork-and-folding.md) are saved without adding those assets to this composition.
+The original illustrated V1 is preserved separately at `/illustrated-v1/`. This refinement's checks are in `QA-REFINEMENT-PRIMARY.md` and `QA-REFINEMENT-INDEPENDENT.md`. [Polyfork research and future scene ideas](research/2026-12-05-polyfork-and-folding.md) are saved without adding those assets to this composition.
 
 V3 changes only the face-protection mask to remove remaining white pockets beside the ears; the V2 motion, layout, camera, colors and input behavior remain intact. See `QA-CUTOUT-PRIMARY.md` and `QA-CUTOUT-INDEPENDENT.md` for the focused regression pass.
 
@@ -38,3 +38,5 @@ V4 adds exact cube-to-jewel alignment, brisk turn-and-hold timing, silver letter
 V5 replaces the two Latin marks with large silver 山 / 道 characters and extends the inner cube motion to a full revolution spanning the combined panel-turn window. It settles at the same jewel/nose alignment. The surrounding motion, head, cutout and lighting remain unchanged. V4 remains in Git history.
 
 V6 rotates the horizontal character pair one corner counterclockwise and adds matching upright marks to the four visible side faces. Glyph size, full-turn motion, artwork and light response are unchanged. V5 remains in Git history.
+
+V7 introduces the four side-symbol artworks while retaining the exact top/bottom character designs, full-revolution timing and face treatment. `symbol-marks.js` is editable vector source; no reference photograph is bundled. V6 remains in Git history.

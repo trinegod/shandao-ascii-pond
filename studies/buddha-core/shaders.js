@@ -15,7 +15,9 @@ if(vBrand>.5){
  // Inverse UV rotation displays the horizontal glyph 90 degrees CCW.
  if(vHorizontal>.5)markUv=vec2(markUv.y,1.-markUv.x);
  if(all(greaterThanEqual(markUv,vec2(0.)))&&all(lessThanEqual(markUv,vec2(1.)))){
-  float ink=texture2D(brandMask,vec2((markUv.x+vBrand-1.)*.5,markUv.y)).a;
+  float slot=vBrand-1.;
+  vec2 tile=vec2(mod(slot,4.),1.-floor(slot/4.));
+  float ink=texture2D(brandMask,(markUv+tile)/vec2(4.,2.)).a;
   float gleam=exp(-pow((markUv.x-(fract(clock/5.6)*1.5-.25))/.13,2.));
   c=mix(c,vec3(.43,.46,.42)+vec3(.20,.19,.16)*gleam+vec3(.18,.16,.10)*vEnergy,ink);
  }
