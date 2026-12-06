@@ -9,11 +9,11 @@
   "integrated_into_main_site": false,
   "scene_version": "infinite-shrine-v2",
   "artifact": "preview/index.html",
-  "artifact_sha256": "9ec6cc98a5decc101ffcc4c6d9df2ea579f39dfb961ea7977d0599dcb7932ece",
+  "artifact_sha256": "b24b39a845bce5d549ea969d326f36b91ba1ad03ed79aec691b97677c18d7d6a",
   "publication_status": "public",
   "url": "https://shandao-infinite-shrine.thescale.chatgpt.site",
-  "source_commit": "a9678302b93c4f423cf985d7dcb938e5337020b6",
-  "saved_version": 2,
+  "source_commit": "8178e6f99e35ec3ab623fe46efcf4c8f91dd3761",
+  "saved_version": 3,
   "reference": "latest point-grid terrain clip, SHA c8cd435398da716d4dbdc534b708a0563d1e74a8f69ce1e3ec3ce1c77852757a; no recording redistributed",
   "previous_checkpoint": {
     "scene_version": "infinite-shrine-v1",
@@ -21,6 +21,7 @@
     "source_commit": "17c2e6f77c3075b44ad86050fa878a87dfaf0f93",
     "public_commit": "401d611b5661756088a132fabefa4bae777377d2"
   },
-  "saved_version_id": "appgprj_6b14b163b73c8191ab106ee8fee23185~appgver_347171cba1f88191821073afdbd20610",
-  "deployment_id": "appgdep_6b14ba2c29a88191beacf603ac8b3f7a"
+  "saved_version_id": "appgprj_6b14b163b73c8191ab106ee8fee23185~appgver_5e4c521fa7dc8191b415a4ceae9f63fa",
+  "deployment_id": "appgdep_6b14c1bf9d988191aad92757d4e60520",
+  "entry_revision": "quiet-entry"
 }

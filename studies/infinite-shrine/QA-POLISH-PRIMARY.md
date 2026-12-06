@@ -25,3 +25,11 @@ This is a layered, stylized water shader with planar reflection distortion, not 
 Sites version 2 deployed successfully to https://shandao-infinite-shrine.thescale.chatgpt.site from source `a9678302b93c4f423cf985d7dcb938e5337020b6`. The public entry was inspected in the in-app browser at 390×844: ready, `infinite-shrine-v2`, two lanterns and the water-bound field. Native tap at (195,420) reached activation 1 / approach 1 / door 1, with the complete shrine and both lanterns visible. Enter returned to activation 2 / approach 0 / door 0. Canvas/document stayed 390×844; captured errors/warnings were empty. The final published render-pass counters were 32 draw calls / 55,004 triangles, consistent with the independent review after the horizon render-order change. These supersede the earlier pre-fade counters above. Viewport reset, existing public tab shown and marked deliverable. Physical-iPhone limits still apply.
 
 Public backup runtime files and preview are byte-identical to the reviewed source/build; other study folders were not modified.
+
+## Quiet entry follow-up
+
+The only visible UI change is to visually clip the loading status using the existing sr-only class, and remove the old centered-loading CSS. A short accessible status remains; no art, camera, shader, tap handler, lantern toggle or new sky effect changed. The new HTML builds to 644,504 bytes, SHA-256 `b24b39a845bce5d549ea969d326f36b91ba1ad03ed79aec691b97677c18d7d6a`.
+
+Local IAB entry at 390×844 loaded ready with no visible caption, exact document/canvas viewport extent, and the loading element computed as 1×1px with inset(50%) clipping. Native tap reached approach1/door1; Enter initiated return and updated accessible status. No captured console warnings/errors. Existing viewport override reset. This small presentation-only change did not add tests or repeat the independent motion audit. Cold-load network throttling and physical-device screen-reader behavior were not tested.
+
+Published entry verified ready in IAB, loading status visually clipped, motion playing. No new sky effects, lantern toggles or rotation were implemented.
