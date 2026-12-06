@@ -9,21 +9,21 @@
     "orb ritual"
   ],
   "integrated_into_main_site": false,
-  "scene_version": "infinite-shrine-ritual-v3",
+  "scene_version": "infinite-shrine-painted-v4",
   "artifact": "preview/index.html",
-  "artifact_sha256": "a5985cd507fc18b17ceb5a579f64fd37b4477447ed4e9231854a654f4e1a68cd",
+  "artifact_sha256": "d2592453eb783ad3bade8908bc83fcf2f4c3dade8f170ad31c5b29ea69c80790",
   "publication_status": "public",
   "url": "https://shandao-infinite-shrine.thescale.chatgpt.site",
-  "source_commit": "0b153dd50bfac3af76b77ddc52a08ad232aa56fb",
-  "saved_version": 4,
+  "source_commit": "4936c9993e43a2b265bb8b1ae9e5c938650c035e",
+  "saved_version": 5,
   "reference": "latest point-grid terrain clip, SHA c8cd435398da716d4dbdc534b708a0563d1e74a8f69ce1e3ec3ce1c77852757a; no recording redistributed",
   "previous_checkpoint": {
-    "scene_version": "infinite-shrine-v2",
-    "source_commit": "8178e6f99e35ec3ab623fe46efcf4c8f91dd3761",
-    "artifact_sha256": "b24b39a845bce5d549ea969d326f36b91ba1ad03ed79aec691b97677c18d7d6a",
-    "saved_version_id": "appgprj_6b14b163b73c8191ab106ee8fee23185~appgver_5e4c521fa7dc8191b415a4ceae9f63fa",
-    "public_commit": "6311cff"
+    "scene_version": "infinite-shrine-ritual-v3",
+    "source_commit": "0b153dd50bfac3af76b77ddc52a08ad232aa56fb",
+    "artifact_sha256": "a5985cd507fc18b17ceb5a579f64fd37b4477447ed4e9231854a654f4e1a68cd",
+    "saved_version_id": "appgprj_6b14b163b73c8191ab106ee8fee23185~appgver_829e87cc87e88191aa81e6d69264927f",
+    "public_commit": "1baf2f8cf829593dd77eff16149a8f50d614acea"
   },
-  "saved_version_id": "appgprj_6b14b163b73c8191ab106ee8fee23185~appgver_829e87cc87e88191aa81e6d69264927f",
-  "deployment_id": "appgdep_6b14c8832e108191a9ba99ff46cdb93c"
+  "saved_version_id": "appgprj_6b14b163b73c8191ab106ee8fee23185~appgver_14180dd596408191a81deb671cef0c37",
+  "deployment_id": "appgdep_6b14d220db648191b2f81bef36e8ef77"
 }

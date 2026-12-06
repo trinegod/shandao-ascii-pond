@@ -55,3 +55,9 @@ The same Stone Lantern GLB is instantiated twice, one on each side; no additiona
 **Divination Orb by Polyfork**, [source](https://polyfork.dev/asset/divination-orb-115d77), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original `assets/divination-orb.glb`: 103,280 bytes; SHA-256 `9665868ed9da34bf67f2ce99ca96dcf858a070bf2c04c7f1d9643b4fb9ddabdc`. Downloaded from https://polyfork.dev/cdn/divination-orb-115d77.glb.
 
 Runtime uses only `orb` and `fragments`, preserving the original file but omitting cradle, fittings and base gems. It applies an eightfold uniform scale, dark jade sphere/champagne diamond materials, a rim shader, authored light charging and the baked `tick` clip at 0.7 speed. The sphere and diamonds total 216 triangles; the added rim is separate authored geometry. Asset inspection, exact hierarchy and clip evidence: [ORB-ASSET.md](docs/ORB-ASSET.md).
+
+## V4 rear wall and original typography
+
+The original shrine GLB remains unchanged. Runtime body geometry removes zero-based triangles632–651: the dark rear inset, its reveals, and two horizontal bands. These are not the front hinged doors. A .84×2.15m plaster patch fills the original opening at (0,1.675,−1.53), with the exact original plaster vertex RGB. The runtime repair rejects unexpected source index counts. Front hinge meshes and transforms are unchanged.
+
+`rear-art.js` authors the SHAN / DAO lettering as original Bézier strokes, with deterministic wear and paint drips; no font, mood-board image or stock logo is copied. Three.js DecalGeometry projects the paint onto the actual rear wall/posts/patch. This uses the installed Three.js MIT-licensed addon, not a new dependency or external script.
