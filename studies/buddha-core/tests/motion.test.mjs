@@ -15,7 +15,7 @@ test('staggered turns reassemble without a geometric jump at the loop boundary',
  let separation=0;for(let t=0;t<PERIOD;t+=.02)separation=Math.max(separation,Math.abs(panelPose(t,0,0).twist-panelPose(t,0,5).twist));
  assert.ok(separation>1,'inner and outer panels must turn at visibly different phases');
  const cube=time=>{const p=corePose(time),e=new THREE.Euler(p.tilt,p.turn,0),v=[];for(const x of [-.75,.75])for(const y of [-.75,.75])for(const z of [-.75,.75])v.push(new THREE.Vector3(x,y,z).applyEuler(e));return v;};
- assert.ok(maxNearest(cube(PERIOD-epsilon),cube(epsilon))<.0001,'quarter-turn cube must return to the same visible corner set');
+ assert.ok(maxNearest(cube(PERIOD-epsilon),cube(epsilon))<.0001,'full-turn cube must return to the same visible corner set');
 });
 test('folding panel corners stay inside phone/desktop framing across the complete loop',()=>{
  const camera=new THREE.OrthographicCamera(-4.1,4.1,4.1,-4.1,.1,50);camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();

@@ -3,11 +3,22 @@ import {alignedCoreOffset,FACE_SIZE,CORE_HALF,JEWEL_UV} from '../core-layout.js'
 import {corePose,PERIOD,viewportSize,panelPose,ARM_AXES} from '../motion.js';
 import {MARKED_PANELS} from '../brand-mark.js';
 
-test('cube has exact, non-rocking holds around one brisk monotonic turn',()=>{
- for(const t of [0,.5,.99,2.3,3,4.5,5.599]){const p=corePose(t);assert.equal(p.tilt,0);assert.ok(p.turn===0||p.turn===Math.PI/2);}
+test('cube completes one smooth full turn across the collective panel turn window',()=>{
+ const tau=2*Math.PI;
+ for(const t of [0,.1,.195,4.957,5.1,5.599]){const p=corePose(t);assert.equal(p.tilt,0);assert.ok(p.turn===0||p.turn===tau);}
  let previous=0,moving=0;
- for(let t=0;t<PERIOD;t+=.001){const p=corePose(t);assert.equal(p.tilt,0);assert.ok(p.turn>=previous&&p.turn<=Math.PI/2);if(p.turn>0&&p.turn<Math.PI/2)moving+=.001;previous=p.turn;}
- assert.ok(moving>1.1&&moving<1.3,'turn takes about 1.23 seconds, leaving more than four seconds of exact rest');
+ for(let t=0;t<PERIOD;t+=.001){
+  const p=corePose(t);assert.equal(p.tilt,0);assert.ok(p.turn>=previous&&p.turn<=tau);
+  let panelTurns=0,anyMoving=false;
+  for(let arm=0;arm<6;arm++)for(let i=0;i<6;i++){
+   const angle=Math.abs(panelPose(t,arm,i).twist);panelTurns+=angle;
+   anyMoving ||= angle>1e-12&&angle<tau-1e-12;
+  }
+  assert.ok(Math.abs(p.turn-panelTurns/36)<1e-12,'cube follows the combined progress of the visible panel turns');
+  assert.equal(p.turn>1e-12&&p.turn<tau-1e-12,anyMoving,'cube starts with the first sheet and settles with the last');
+  if(p.turn>0&&p.turn<tau)moving+=.001;previous=p.turn;
+ }
+ assert.ok(moving>4.75&&moving<4.77,'full turn spans4.76seconds rather than the old1.232-second event');
  assert.deepEqual(corePose(2,true),{turn:0,tilt:0});
 });
 test('held front corner meets the jewel and vertical edge tracks nose center on every viewport',()=>{
@@ -19,7 +30,7 @@ test('held front corner meets the jewel and vertical edge tracks nose center on 
   const offset=alignedCoreOffset(camera,facePosition,q);
   const jewel=new THREE.Vector3((JEWEL_UV[0]-.5)*FACE_SIZE,(JEWEL_UV[1]-.5)*FACE_SIZE,0).applyQuaternion(q).add(facePosition).project(camera);
   const nose=new THREE.Vector3(0,-.25,0).applyQuaternion(q).add(facePosition).project(camera);
-  for(const t of[0,.5,3,5.59]){
+  for(const t of[0,.1,5.1,5.59]){
    const e=new THREE.Euler(0,corePose(t).turn,0);
    const corners=[];for(const a of[-CORE_HALF,CORE_HALF])for(const b of[-CORE_HALF,CORE_HALF])corners.push(new THREE.Vector3(a,CORE_HALF,b).applyEuler(e).add(offset));
    const nearest=corners.sort((a,b)=>b.dot(camera.position)-a.dot(camera.position))[0];

@@ -48,7 +48,7 @@ function paint(){
  canvas.setAttribute('role',still?'img':'button');canvas.tabIndex=still?-1:0;
  canvas.setAttribute('aria-label',still?'Buddha Core. A complete still view of the illustrated face and six panel stacks.':'Buddha Core. Tap, Enter or Space to send a gentle pulse through the folding panels.');
  renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{version:'buddha-core-v4',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*.5),markedPanels:MARKED_PANELS.join(',')});
+ Object.assign(canvas.dataset,{version:'buddha-core-v5',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*2),markedPanels:MARKED_PANELS.join(','),panelGlyphs:'山,道'});
 }
 function resize(){
  if(!renderer||dead)return;
@@ -86,7 +86,7 @@ async function init(){
   for(let i=0;i<PANEL_COUNT;i++)shade[i]=(i%6)/5;
   panelGeometry.setAttribute('energy',new THREE.InstancedBufferAttribute(energy,1));
   panelGeometry.setAttribute('shade',new THREE.InstancedBufferAttribute(shade,1));
-  const marks=new Float32Array(PANEL_COUNT);for(const index of MARKED_PANELS)marks[index]=1;
+  const marks=new Float32Array(PANEL_COUNT);MARKED_PANELS.forEach((index,slot)=>marks[index]=slot+1);
   panelGeometry.setAttribute('brand',new THREE.InstancedBufferAttribute(marks,1));
   brandTexture=new THREE.CanvasTexture(createBrandMask());brandTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
   panelMaterial=new THREE.ShaderMaterial({vertexShader:panelVertex,fragmentShader:panelFragment,side:THREE.DoubleSide,uniforms:{brandMask:{value:brandTexture},clock:{value:0}}});

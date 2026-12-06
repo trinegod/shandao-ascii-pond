@@ -8,10 +8,10 @@ vec3 surface=vec3(.011,.016,.014)*(0.7+vFacing*.5);
 vec3 line=mix(vec3(.40,.48,.44),vec3(.72,.67,.52),vShade*.3);
 vec3 c=surface+line*(edge*(.84+vEnergy*1.45)+inset)+vec3(.10,.16,.11)*vEnergy*(1.-smoothstep(0.,.22,d));
 if(vBrand>.5){
- vec2 markUv=(vUv-.5)/vec2(.80,.126)+.5;
+ vec2 markUv=vUv;
  if(!gl_FrontFacing)markUv.y=1.-markUv.y;
  if(all(greaterThanEqual(markUv,vec2(0.)))&&all(lessThanEqual(markUv,vec2(1.)))){
-  float ink=texture2D(brandMask,markUv).a;
+  float ink=texture2D(brandMask,vec2((markUv.x+vBrand-1.)*.5,markUv.y)).a;
   float gleam=exp(-pow((markUv.x-(fract(clock/5.6)*1.5-.25))/.13,2.));
   c=mix(c,vec3(.43,.46,.42)+vec3(.20,.19,.16)*gleam+vec3(.18,.16,.10)*vEnergy,ink);
  }

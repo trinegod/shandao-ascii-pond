@@ -4,7 +4,7 @@
 
 A standalone non-ASCII WebGL study: Steven's illustrated jade Buddha holds its gaze inside a faint cube while six stacks of square panels unfold and close around it. The scene fills a single viewport. Tap, Enter or Space sends a gentle pulse from the center through the surrounding panels.
 
-This is a new direction, separate from every existing Shandao study. The two marked top/bottom panel faces carry the original Folded Path SHANDAO lettering. The face remains the original supplied illustration, displayed as a plane in a 3D composition, with its white exterior keyed out in the shader. It is not a sculptural 3D reconstruction. The reference recording inspired the arrangement and folding rhythm; the procedural motion is an original approximation, not recovered source code or an exact reproduction.
+This is a new direction, separate from every existing Shandao study. The upper marked panel carries 山 and the lower marked panel carries 道, using the original Folded Path Chinese contours. Each character fills a centered square with balanced margins. The face remains the original supplied illustration, displayed as a plane in a 3D composition, with its white exterior keyed out in the shader. It is not a sculptural 3D reconstruction. The reference recording inspired the arrangement and folding rhythm; the procedural motion is an original approximation, not recovered source code or an exact reproduction.
 
 ## Run
 
@@ -20,17 +20,19 @@ Open http://127.0.0.1:5197/. Serve `preview/` including `assets/`; the HTML is n
 ## Implementation
 
 - Three.js 0.186.1, one instanced draw for 36 panels, derivative-antialiased edges and depth-tested dark faces.
-- 5.6-second shared clock, sequential individual panel turns, restrained stack hinge/expansion and a central cube quarter-turn with precise aligned holds. No whole-scene sway.
+- 5.6-second shared clock, sequential individual panel turns, restrained stack hinge/expansion and a full cube revolution coordinated with the collective panel turns and precise aligned holds. No whole-scene sway.
 - Original JPEG with a shader exterior key, partial-white matte removal and edge color decontamination. The face/eye region is protected; no image redrawing or generative replacement.
 - A bounded 2.2-second radial pulse and localized jewel glimmer. Drag, long press, cancellation and multi-pointer gestures do not trigger a pulse.
 - Fixed orthographic framing preserves proportions on portrait, landscape and desktop displays. Pixel buffer is capped at approximately 1.4 million pixels.
 - System reduced motion renders a complete still; hidden pages stop the animation loop. Resource disposal and context-loss messaging are explicit.
 - Semantic canvas activation, visible keyboard focus, no document scrolling, no audio, analytics, customer data or commerce.
 
-See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [QA-PRIMARY.md](QA-PRIMARY.md) and [QA-INDEPENDENT.md](QA-INDEPENDENT.md) for the original study. Current V4 checks are in [QA-ALIGNED-PRIMARY.md](QA-ALIGNED-PRIMARY.md) and [QA-ALIGNED-INDEPENDENT.md](QA-ALIGNED-INDEPENDENT.md). Physical iPhone/Safari validation remains outstanding.
+See [DESIGN.md](DESIGN.md), [ASSETS.md](ASSETS.md), [QA-PRIMARY.md](QA-PRIMARY.md) and [QA-INDEPENDENT.md](QA-INDEPENDENT.md) for the original study. Current V5 checks are in [QA-HANZI-PRIMARY.md](QA-HANZI-PRIMARY.md) and [QA-HANZI-INDEPENDENT.md](QA-HANZI-INDEPENDENT.md). Physical iPhone/Safari validation remains outstanding.
 
 The original illustrated V1 is preserved separately at [the V1 checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/). This refinement's checks are in `QA-REFINEMENT-PRIMARY.md` and `QA-REFINEMENT-INDEPENDENT.md`. [Polyfork research and future scene ideas](research/2026-12-05-polyfork-and-folding.md) are saved without adding those assets to this composition.
 
 V3 changes only the face-protection mask to remove remaining white pockets beside the ears; the V2 motion, layout, camera, colors and input behavior remain intact. See `QA-CUTOUT-PRIMARY.md` and `QA-CUTOUT-INDEPENDENT.md` for the focused regression pass.
 
 V4 adds exact cube-to-jewel alignment, brisk turn-and-hold timing, silver lettering attached to two panel surfaces, a small warm color lift and bounded cube/jewel/reflected-light tap response. The original JPEG, V3 alpha silhouette and surrounding panel sequence remain preserved.
+
+V5 replaces the two Latin marks with large silver 山 / 道 characters and extends the inner cube motion to a full revolution spanning the combined panel-turn window. It settles at the same jewel/nose alignment. The surrounding motion, head, cutout and lighting remain unchanged. V4 remains in Git history.
