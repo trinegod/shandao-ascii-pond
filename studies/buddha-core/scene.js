@@ -3,7 +3,7 @@ import {ARM_AXES,PANEL_COUNT,PANELS_PER_ARM,PERIOD,panelPose,corePose,pulseAt,vi
 import {panelVertex,panelFragment,faceVertex,faceFragment,coreGlowVertex,coreGlowFragment} from './shaders.js';
 import {createTapGesture} from './tap-gesture.js';
 import {alignedCoreOffset,FACE_SIZE} from './core-layout.js';
-import {createBrandMask,MARKED_PANELS} from './brand-mark.js';
+import {createBrandMask,MARKED_PANELS,PANEL_MARKS} from './brand-mark.js';
 
 const canvas=document.querySelector('#scene'),status=document.querySelector('#status'),failure=document.querySelector('#failure');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),forceStill=new URLSearchParams(location.search).get('motion')==='still';
@@ -48,7 +48,7 @@ function paint(){
  canvas.setAttribute('role',still?'img':'button');canvas.tabIndex=still?-1:0;
  canvas.setAttribute('aria-label',still?'Buddha Core. A complete still view of the illustrated face and six panel stacks.':'Buddha Core. Tap, Enter or Space to send a gentle pulse through the folding panels.');
  renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{version:'buddha-core-v5',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*2),markedPanels:MARKED_PANELS.join(','),panelGlyphs:'山,道'});
+ Object.assign(canvas.dataset,{version:'buddha-core-v6',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*2),markedPanels:MARKED_PANELS.join(','),panelGlyphs:'山,道',markedFaces:'6',horizontalGlyphTurn:'90deg-ccw'});
 }
 function resize(){
  if(!renderer||dead)return;
@@ -86,8 +86,10 @@ async function init(){
   for(let i=0;i<PANEL_COUNT;i++)shade[i]=(i%6)/5;
   panelGeometry.setAttribute('energy',new THREE.InstancedBufferAttribute(energy,1));
   panelGeometry.setAttribute('shade',new THREE.InstancedBufferAttribute(shade,1));
-  const marks=new Float32Array(PANEL_COUNT);MARKED_PANELS.forEach((index,slot)=>marks[index]=slot+1);
+  const marks=new Float32Array(PANEL_COUNT),horizontal=new Float32Array(PANEL_COUNT);
+  for(const mark of PANEL_MARKS){marks[mark.panel]=mark.slot;horizontal[mark.panel]=mark.horizontal;}
   panelGeometry.setAttribute('brand',new THREE.InstancedBufferAttribute(marks,1));
+  panelGeometry.setAttribute('brandHorizontal',new THREE.InstancedBufferAttribute(horizontal,1));
   brandTexture=new THREE.CanvasTexture(createBrandMask());brandTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
   panelMaterial=new THREE.ShaderMaterial({vertexShader:panelVertex,fragmentShader:panelFragment,side:THREE.DoubleSide,uniforms:{brandMask:{value:brandTexture},clock:{value:0}}});
   panels=new THREE.InstancedMesh(panelGeometry,panelMaterial,PANEL_COUNT);panels.frustumCulled=false;world.add(panels);

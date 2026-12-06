@@ -1,6 +1,6 @@
-export const panelVertex=`attribute float energy;attribute float shade;attribute float brand;varying vec2 vUv;varying float vEnergy;varying float vShade;varying float vFacing;varying float vBrand;
-void main(){vUv=uv;vEnergy=energy;vShade=shade;vBrand=brand;vec4 view=modelViewMatrix*instanceMatrix*vec4(position,1.);vFacing=abs((mat3(viewMatrix)*mat3(instanceMatrix)*normal).z);gl_Position=projectionMatrix*view;}`;
-export const panelFragment=`precision highp float;uniform sampler2D brandMask;uniform float clock;varying vec2 vUv;varying float vEnergy;varying float vShade;varying float vFacing;varying float vBrand;
+export const panelVertex=`attribute float energy;attribute float shade;attribute float brand;attribute float brandHorizontal;varying vec2 vUv;varying float vEnergy;varying float vShade;varying float vFacing;varying float vBrand;varying float vHorizontal;
+void main(){vUv=uv;vEnergy=energy;vShade=shade;vBrand=brand;vHorizontal=brandHorizontal;vec4 view=modelViewMatrix*instanceMatrix*vec4(position,1.);vFacing=abs((mat3(viewMatrix)*mat3(instanceMatrix)*normal).z);gl_Position=projectionMatrix*view;}`;
+export const panelFragment=`precision highp float;uniform sampler2D brandMask;uniform float clock;varying vec2 vUv;varying float vEnergy;varying float vShade;varying float vFacing;varying float vBrand;varying float vHorizontal;
 void main(){vec2 q=min(vUv,1.-vUv);float d=min(q.x,q.y),w=max(fwidth(d),.0001);
 float edge=1.-smoothstep(w*.2,w*1.55,d);
 float inset=exp(-abs(d-.032)/max(w,.001))*0.045;
@@ -9,7 +9,11 @@ vec3 line=mix(vec3(.40,.48,.44),vec3(.72,.67,.52),vShade*.3);
 vec3 c=surface+line*(edge*(.84+vEnergy*1.45)+inset)+vec3(.10,.16,.11)*vEnergy*(1.-smoothstep(0.,.22,d));
 if(vBrand>.5){
  vec2 markUv=vUv;
- if(!gl_FrontFacing)markUv.y=1.-markUv.y;
+ // Fix the visible back side before orienting its print. Horizontal faces
+ // retain V5's vertical correction; upright sides need a horizontal mirror.
+ if(!gl_FrontFacing){if(vHorizontal>.5)markUv.y=1.-markUv.y;else markUv.x=1.-markUv.x;}
+ // Inverse UV rotation displays the horizontal glyph 90 degrees CCW.
+ if(vHorizontal>.5)markUv=vec2(markUv.y,1.-markUv.x);
  if(all(greaterThanEqual(markUv,vec2(0.)))&&all(lessThanEqual(markUv,vec2(1.)))){
   float ink=texture2D(brandMask,vec2((markUv.x+vBrand-1.)*.5,markUv.y)).a;
   float gleam=exp(-pow((markUv.x-(fract(clock/5.6)*1.5-.25))/.13,2.));

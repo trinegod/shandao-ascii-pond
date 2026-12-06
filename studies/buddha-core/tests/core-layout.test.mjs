@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
 import {alignedCoreOffset,FACE_SIZE,CORE_HALF,JEWEL_UV} from '../core-layout.js';
 import {corePose,PERIOD,viewportSize,panelPose,ARM_AXES} from '../motion.js';
-import {MARKED_PANELS} from '../brand-mark.js';
+import {MARKED_PANELS,PANEL_MARKS} from '../brand-mark.js';
 
 test('cube completes one smooth full turn across the collective panel turn window',()=>{
  const tau=2*Math.PI;
@@ -40,14 +40,20 @@ test('held front corner meets the jewel and vertical edge tracks nose center on 
   }
  }
 });
-test('only the two user-marked panel surfaces receive lettering',()=>{
+test('one camera-facing end sheet per arm carries the correctly assigned Chinese character',()=>{
  const camera=new THREE.OrthographicCamera(-4.1,4.1,4.1,-4.1,.1,50);camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();
- const centers=[];
- for(let arm=0;arm<6;arm++)for(let i=0;i<6;i++){
-  const p=new THREE.Vector3(...ARM_AXES[arm]).multiplyScalar(panelPose(0,arm,i).radius).project(camera);
-  if(Math.abs(p.x)<1e-8)centers.push({index:arm*6+i,y:p.y});
+ const expected=[];
+ for(let arm=0;arm<6;arm++){
+  const candidates=[];
+  for(let i=0;i<6;i++){
+   const p=new THREE.Vector3(...ARM_AXES[arm]).multiplyScalar(panelPose(0,arm,i).radius);
+   candidates.push({index:arm*6+i,depth:p.dot(camera.position),y:p.clone().project(camera).y});
+  }
+  const front=candidates.sort((a,b)=>b.depth-a.depth)[0];expected.push(front.index);
+  const mark=PANEL_MARKS.find(m=>m.panel===front.index);assert.ok(mark,'mark is on the visible end sheet, not buried in the stack');
+  assert.equal(mark.slot,front.y>0?1:2,'山 above the face, 道 below');
+  assert.equal(mark.horizontal,arm===2||arm===3?1:0,'only top/bottom receive the quarter-turn');
  }
- const top=centers.filter(p=>p.y>0).sort((a,b)=>b.y-a.y)[0];
- const lower=centers.filter(p=>p.y<0).sort((a,b)=>b.y-a.y)[0];
- assert.deepEqual(MARKED_PANELS,[top.index,lower.index],'print on the highest upper sheet and the lower sheet closest to the face');
+ assert.equal(new Set(MARKED_PANELS).size,6);
+ assert.deepEqual([...MARKED_PANELS].sort((a,b)=>a-b),expected.sort((a,b)=>a-b));
 });

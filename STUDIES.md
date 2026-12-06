@@ -13,13 +13,13 @@ Each direction is preserved independently. Names and aliases below are the retri
 | Fire Aura / burning figure | [Fire Aura](https://shandao-fire-and-dissolution.thescale.chatgpt.site/) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; black silhouette and Split Phase mark |
 | Dissolution / Disillusion / woman | [Dissolution](https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; green melt and Forward Lean mark |
 | Folded Path / hallway / tunnel | [Folded Path](https://shandao-folded-path.thescale.chatgpt.site/) | [studies/folded-path](studies/folded-path/README.md) | Public; restored champagne v3 with shadow, continuous motion and lightning |
-| Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v5`; large 山 / 道 panel marks, synchronized full cube revolution and aligned rest; clean cutout and tap light preserved |
+| Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v6`; six 山 / 道 faces, counterclockwise top/bottom pair and upright side marks; synchronized cube and tap light preserved |
 
 Access metadata for the existing studies was checked on 2026-12-05. “Custom access” can require the owner's sign-in; a public GitHub backup does not itself change hosted access. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
 
 ## Preserved checkpoints
 
-- Buddha Core V1 remains available at [the original illustrated checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/), with its original source/artifact hashes in `studies/buddha-core/STUDY.json`. V5 is the current entry; V4 remains in Git history at `00d0398`; V3 remains preserved in Git history at `fd89f14`, and V2 at `abe4fa1`.
+- Buddha Core V1 remains available at [the original illustrated checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/), with its original source/artifact hashes in `studies/buddha-core/STUDY.json`. V6 is the current entry; V5 remains in Git history at `3c5cd38`; V4 remains in Git history at `00d0398`; V3 remains preserved in Git history at `fd89f14`, and V2 at `abe4fa1`.
 
 - Folded Path was restored before this new study: public repository commit `eb2e6f3ec470fa4b6fe7549b58038ea49bc30719`; hosted source `65d190c8b7da1ac119ea5d871994db29380189f7`. Keep the shadow and muted champagne. Later no-shadow experiments are not the active version.
 - Night Drive's source, tests, licenses and standalone preview remain in its own directory. No car effects or controls were changed for Buddha Core.

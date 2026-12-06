@@ -10,3 +10,5 @@
 - V4 keeps the exact JPEG and V3 alpha mask. Slight saturation/warm-pigment lift and tap highlights are runtime shading; the apparent refraction is an authored light sweep over a planar illustration, not a new sculptural mesh or physical ray tracing.
 
 - V5 replaces the Latin mask with the exact `shanPath` (山 U+5C71) and `daoPath` (道 U+9053) contours from this project’s Folded Path `brand-direction-assets.js`. These derive from the existing Noto Sans SC500 outline export. Retained copyright:2014–2021 Adobe; SIL OFL1.1 in `assets/NotoSansSC-OFL.txt`, also embedded in the deployed HTML. No new font download, runtime font request or generative artwork. Each glyph’s ink bounds, including a4-unit round outline, are normalized to78% of its square tile. The source contours remain intact; x/y scaling adapts their proportions to equally bordered square surfaces.
+
+- V6 reuses the identical V5 glyph atlas construction and contours. Only per-panel selection and UV orientation change: six marked faces, with a quarter-turn on the top/bottom and upright mirrored-back correction on the sides. No new raster asset or font was added.
