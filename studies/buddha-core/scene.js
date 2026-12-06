@@ -1,5 +1,6 @@
 import * as THREE from 'three';
-import {ARM_AXES,PANEL_COUNT,PANELS_PER_ARM,PERIOD,panelPose,corePose,pulseAt,viewportSize} from './motion.js';
+import {ARM_AXES,PANEL_COUNT,PANELS_PER_ARM,PERIOD,panelPose,corePose,viewportSize} from './motion.js';
+import {createPulseField} from './pulse-field.js';
 import {panelVertex,panelFragment,faceVertex,faceFragment,coreGlowVertex,coreGlowFragment} from './shaders.js';
 import {createTapGesture} from './tap-gesture.js';
 import {alignedCoreOffset,FACE_SIZE} from './core-layout.js';
@@ -12,7 +13,8 @@ const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-4,4,4,-4,.1,5
 camera.position.set(8,6.1,8);camera.lookAt(0,0,0);camera.updateMatrixWorld();
 const world=new THREE.Group();scene.add(world);
 let renderer,panels,panelGeometry,panelMaterial,face,faceGeometry,faceMaterial,texture,brandTexture,cube,cubeGeometry,cubeMaterial,cubeEdges,cubeLineMaterial,cubeGlowMaterial;
-let raf=0,time=0,last=0,lastPaint=0,frames=0,trigger=-Infinity,pulses=0,dead=false,lost=false,ready=false;
+let raf=0,time=0,last=0,lastPaint=0,frames=0,pulses=0,dead=false,lost=false,ready=false;
+const pulseField=createPulseField();
 const dummy=new THREE.Object3D(),normal=new THREE.Vector3(0,0,1),axis=new THREE.Vector3(),turn=new THREE.Quaternion(),euler=new THREE.Euler();
 const energy=new Float32Array(PANEL_COUNT),shade=new Float32Array(PANEL_COUNT);
 const bases=ARM_AXES.map(v=>new THREE.Quaternion().setFromUnitVectors(normal,new THREE.Vector3(...v)));
@@ -21,7 +23,7 @@ const faceTilt=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),
 const coreBaseColor=new THREE.Color(0xa2ad9f),coreLitColor=new THREE.Color(0xf2dfa8);
 function paint(){
  if(!ready||dead||lost)return;
- const still=isStill(),t=still?0:time,pulse=pulseAt(t,trigger,still),core=corePose(t,still);
+ const still=isStill(),t=still?0:time,pulse=pulseField.sample(t,still),core=corePose(t,still);
  // Depth comes from the individual panel sequence, rather than whole-scene sway.
  world.rotation.y=0;world.position.y=0;
  let n=0,openSum=0;
@@ -31,7 +33,7 @@ function paint(){
   if(arm<2)dummy.position.z+=p.slide;else dummy.position.x+=p.slide;
   turn.setFromEuler(euler.set(p.tiltX,p.tiltY,p.twist));
   dummy.quaternion.copy(bases[arm]).multiply(turn);dummy.scale.setScalar(1);dummy.updateMatrix();panels.setMatrixAt(n,dummy.matrix);
-  const wave=pulse.energy*Math.exp(-Math.pow((p.radius-pulse.front)/.55,2));
+  const wave=pulseField.waveAt(p.radius);
   energy[n]=Math.min(1,wave+.10*p.opening);openSum+=p.opening;n++;
  }
  panels.instanceMatrix.needsUpdate=true;panelGeometry.attributes.energy.needsUpdate=true;
@@ -44,11 +46,11 @@ function paint(){
  face.quaternion.copy(camera.quaternion).multiply(faceTilt);
  faceMaterial.uniforms.reveal.value=still?1:Math.min(1,time/1.1);
  faceMaterial.uniforms.charge.value=still?0:pulse.energy;
- faceMaterial.uniforms.lightPhase.value=Math.max(0,Math.min(1,(t-trigger)/2.2));
+ faceMaterial.uniforms.pulseBands.value=pulse.bands;
  canvas.setAttribute('role',still?'img':'button');canvas.tabIndex=still?-1:0;
- canvas.setAttribute('aria-label',still?'Buddha Core. A complete still view of the illustrated face and six panel stacks.':'Buddha Core. Tap, Enter or Space to send a gentle pulse through the folding panels.');
+ canvas.setAttribute('aria-label',still?'Buddha Core. A complete still view of the illustrated face and six panel stacks.':'Buddha Core. Tap, Enter or Space to add a gentle ripple. Existing ripples keep flowing.');
  renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{version:'buddha-core-v7',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*2),markedPanels:MARKED_PANELS.join(','),panelGlyphs:'山,道',sideSymbols:'wheel,yin-yang,mudra,mirrored-mudra',markedFaces:'6',horizontalGlyphTurn:'90deg-ccw'});
+ Object.assign(canvas.dataset,{version:'buddha-core-v8',mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),phase:((t%PERIOD)/PERIOD).toFixed(4),opening:(openSum/PANEL_COUNT).toFixed(4),pulses:String(pulses),activePulses:String(pulse.active),oldestPulseAge:pulse.oldestAge.toFixed(3),charge:pulse.energy.toFixed(3),panels:String(PANEL_COUNT),coreTurn:core.turn.toFixed(6),coreTilt:String(core.tilt),coreRest:String(core.turn===0||core.turn===Math.PI*2),markedPanels:MARKED_PANELS.join(','),panelGlyphs:'山,道',sideSymbols:'wheel,yin-yang,mudra,mirrored-mudra',markedFaces:'6',horizontalGlyphTurn:'90deg-ccw'});
 }
 function resize(){
  if(!renderer||dead)return;
@@ -63,8 +65,8 @@ function tick(now){
 }
 function start(){if(ready&&!raf&&!dead&&!lost&&!document.hidden&&!isStill()){last=0;raf=requestAnimationFrame(tick);}}
 function awaken(){
- if(!ready||dead||lost||isStill()||time-trigger<.35)return;
- trigger=time;pulses++;status.textContent='A pulse moves through the panels.';paint();
+ if(!ready||dead||lost||isStill()||!pulseField.trigger(time))return;
+ pulses++;status.textContent=pulses%2?'A ripple joins the flowing light.':'Another ripple joins without restarting the flow.';paint();
 }
 const gesture=createTapGesture();
 canvas.addEventListener('pointerdown',gesture.down);canvas.addEventListener('pointermove',gesture.move);
@@ -104,7 +106,7 @@ async function init(){
   if(dead){texture.dispose();return;}
   texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
   faceGeometry=new THREE.PlaneGeometry(FACE_SIZE,FACE_SIZE);
-  faceMaterial=new THREE.ShaderMaterial({vertexShader:faceVertex,fragmentShader:faceFragment,uniforms:{artwork:{value:texture},reveal:{value:0},charge:{value:0},lightPhase:{value:0}},transparent:true,depthWrite:true,side:THREE.DoubleSide});
+  faceMaterial=new THREE.ShaderMaterial({vertexShader:faceVertex,fragmentShader:faceFragment,uniforms:{artwork:{value:texture},reveal:{value:0},charge:{value:0},pulseBands:{value:pulseField.sample(0).bands}},transparent:true,depthWrite:true,side:THREE.DoubleSide});
   face=new THREE.Mesh(faceGeometry,faceMaterial);face.renderOrder=1;world.add(face);
   const facePosition=faceAnchor.clone();facePosition.y+=.015;
   cube.position.copy(alignedCoreOffset(camera,facePosition,camera.quaternion.clone().multiply(faceTilt)));

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "description": "Named independent studies; preserve each source and Site identity. Custom hosted access is not public.",
   "studies": [
     {
@@ -111,7 +111,7 @@
       "source": "studies/buddha-core",
       "url": "https://shandao-buddha-core.thescale.chatgpt.site",
       "access": "public",
-      "revision": "buddha-core-v7",
+      "revision": "buddha-core-v8",
       "previous_url": "https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/"
     },
     {

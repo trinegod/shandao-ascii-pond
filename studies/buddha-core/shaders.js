@@ -1,3 +1,4 @@
+import {MAX_PULSES} from './pulse-field.js';
 export const panelVertex=`attribute float energy;attribute float shade;attribute float brand;attribute float brandHorizontal;varying vec2 vUv;varying float vEnergy;varying float vShade;varying float vFacing;varying float vBrand;varying float vHorizontal;
 void main(){vUv=uv;vEnergy=energy;vShade=shade;vBrand=brand;vHorizontal=brandHorizontal;vec4 view=modelViewMatrix*instanceMatrix*vec4(position,1.);vFacing=abs((mat3(viewMatrix)*mat3(instanceMatrix)*normal).z);gl_Position=projectionMatrix*view;}`;
 export const panelFragment=`precision highp float;uniform sampler2D brandMask;uniform float clock;varying vec2 vUv;varying float vEnergy;varying float vShade;varying float vFacing;varying float vBrand;varying float vHorizontal;
@@ -26,7 +27,7 @@ gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
 }`;
 export const faceVertex=`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-export const faceFragment=`precision highp float;uniform sampler2D artwork;uniform float reveal;uniform float charge;uniform float lightPhase;varying vec2 vUv;
+export const faceFragment=`precision highp float;uniform sampler2D artwork;uniform float reveal;uniform float charge;uniform vec2 pulseBands[${MAX_PULSES}];varying vec2 vUv;
 void main(){vec4 c=texture2D(artwork,vUv);
 // Protect the face interior, not the white pockets between the ears and jaw.
 // The rounded lower region stays inside the jaw while retaining the eye whites above.
@@ -42,10 +43,18 @@ clean=mix(vec3(luminance),clean,1.10)*1.035;
 float gold=smoothstep(.005,.065,c.r-c.g)*smoothstep(.015,.08,c.g-c.b);
 clean+=vec3(.055,.030,.004)*gold;
 // Authored light sweeps over the illustration; not simulated mesh refraction.
-float sweep=exp(-pow((vUv.x+.30*vUv.y-(.08+lightPhase*1.18))/.045,2.));
-float bounce=exp(-pow((vUv.x-.4*vUv.y-(.90-lightPhase*.92))/.075,2.));
+float remainingSweep=1.,remainingBounce=1.;
+for(int i=0;i<${MAX_PULSES};i++){
+ float level=pulseBands[i].y;
+ if(level>0.){
+  float phase=pulseBands[i].x;
+  float sweep=exp(-pow((vUv.x+.30*vUv.y-(.08+phase*1.18))/.045,2.));
+  float bounce=exp(-pow((vUv.x-.4*vUv.y-(.90-phase*.92))/.075,2.));
+  remainingSweep*=1.-sweep*level;remainingBounce*=1.-bounce*level;
+ }
+}
 float surface=smoothstep(.015,.12,luminance);
-clean+=vec3(.12,.09,.035)*(sweep+bounce*.45)*charge*surface;
+clean+=vec3(.12,.09,.035)*((1.-remainingSweep)+(1.-remainingBounce)*.45)*surface;
 vec2 jewel=(vUv-vec2(.5,.607))/vec2(.026,.038);
 float glimmer=exp(-dot(jewel,jewel)*1.8)*(.025+charge*.85);
 float rim=exp(-pow((length(jewel)-.94)/.12,2.))*(.035+charge*.10);

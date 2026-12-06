@@ -13,14 +13,14 @@ Each direction is preserved independently. Names and aliases below are the retri
 | Fire Aura / burning figure | [Fire Aura](https://shandao-fire-and-dissolution.thescale.chatgpt.site/) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; black silhouette and Split Phase mark |
 | Dissolution / Disillusion / woman | [Dissolution](https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; green melt and Forward Lean mark |
 | Folded Path / hallway / tunnel | [Folded Path](https://shandao-folded-path.thescale.chatgpt.site/) | [studies/folded-path](studies/folded-path/README.md) | Public; restored champagne v3 with shadow, continuous motion and lightning |
-| Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v7`; preserved 山 / 道 above and below, Dharma wheel, yin-yang and mirrored mudra hands on the sides; synchronized cube and tap light preserved |
+| Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v8`; preserved 山 / 道 above and below, Dharma wheel, yin-yang and mirrored mudra hands on the sides; synchronized cube preserved; repeated taps add independent ripples without restarting |
 | Infinite Shrine / ancestral shrine / cosmic shrine / dot field | [Infinite Shrine](https://shandao-infinite-shrine.thescale.chatgpt.site) | [studies/infinite-shrine](studies/infinite-shrine/README.md) | Public; `infinite-shrine-plain-v6`; additive ripples, uninterrupted light journey, brighter dark orb rim, plain repaired rear wall, lantern switches and camera orbit |
 
 Access metadata for the existing studies was checked on 2026-12-05. “Custom access” can require the owner's sign-in; a public GitHub backup does not itself change hosted access. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
 
 ## Preserved checkpoints
 
-- Buddha Core V1 remains available at [the original illustrated checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/), with its original source/artifact hashes in `studies/buddha-core/STUDY.json`. V7 is the current entry; V6 remains in Git history at `89f95e1`; V5 remains in Git history at `3c5cd38`; V4 remains in Git history at `00d0398`; V3 remains preserved in Git history at `fd89f14`, and V2 at `abe4fa1`.
+- Buddha Core V1 remains available at [the original illustrated checkpoint](https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/), with its original source/artifact hashes in `studies/buddha-core/STUDY.json`. V8 is the current entry; V7 remains in Git history at `2b69117`; V6 remains in Git history at `89f95e1`; V5 remains in Git history at `3c5cd38`; V4 remains in Git history at `00d0398`; V3 remains preserved in Git history at `fd89f14`, and V2 at `abe4fa1`.
 
 - Folded Path was restored before this new study: public repository commit `eb2e6f3ec470fa4b6fe7549b58038ea49bc30719`; hosted source `65d190c8b7da1ac119ea5d871994db29380189f7`. Keep the shadow and muted champagne. Later no-shadow experiments are not the active version.
 - Night Drive's source, tests, licenses and standalone preview remain in its own directory. No car effects or controls were changed for Buddha Core.
@@ -43,3 +43,5 @@ Infinite Shrine V4 keeps the floating orb and light journey, adds up to eight in
 Infinite Shrine V5 changes only the rear typography to original bold black 1983, inspired by the supplied calligraphy reference. V4 pale SHAN / DAO paint remains at public commit `9975e4a` and hosted saved version 5.
 
 Infinite Shrine V6 is the final approved state: rear painting removed, plaster wall retained, all other visuals and controls unchanged. V5 remains at public commit `12c75a9` and hosted saved version 6.
+
+Buddha Core V8 preserves the approved composition and adds overlapping tap ripples without restarting active light fronts. Thirteen tests and independent desktop/phone/short browser checks pass. Polyfork research for future independent scenes: [29-model shortlist](docs/research/2026-12-06-polyfork-scene-shortlist.md).

@@ -5,14 +5,14 @@
     "folding panels"
   ],
   "integrated_into_main_site": false,
-  "scene_version": "buddha-core-v7",
+  "scene_version": "buddha-core-v8",
   "artifact": "preview/index.html",
-  "artifact_sha256": "8335552e9fd3628ab413843917a5bc635c34794b7c75b34dc145a281b000ab59",
+  "artifact_sha256": "5cd3fd6c95738360cbd868e32fd2bed182f2ec9a0cfeb356d01b55a68ff8e2c9",
   "artwork_sha256": "5359741705cb35a5949b0ffea48240a87db29eec9d0c2c38097b8d4559e086af",
   "publication_status": "public",
   "url": "https://shandao-buddha-core.thescale.chatgpt.site",
-  "source_commit": "3bae700899b51ea963a46468308a0cad8a556d3e",
-  "saved_version": 7,
+  "source_commit": "e318d4c7f45758018e73984dd0c2be6d8b3caeab",
+  "saved_version": 8,
   "preserved_versions": [
     {
       "scene_version": "buddha-core-v1",
@@ -23,8 +23,8 @@
     }
   ],
   "previous_source_checkpoint": {
-    "scene_version": "buddha-core-v6",
-    "source_commit": "259367e8a9de36b093b111df6b77362164ad747d",
-    "public_backup_commit": "89f95e1ff420ee2e53878c9f0a2a4145d3ba6121"
+    "scene_version": "buddha-core-v7",
+    "source_commit": "3bae700899b51ea963a46468308a0cad8a556d3e",
+    "public_backup_commit": "2b69117361e2cb0232ee12c74065addf3d8babed"
   }
 }
