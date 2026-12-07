@@ -1,0 +1,108 @@
+{
+  "assets": [
+    {
+      "path": "assets/buddha-reference-original.jpeg",
+      "subject": "buddha-jade",
+      "kind": "user-supplied original",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "bytes": 281033,
+      "sha256": "96925c72946d423f517b5dabd018afc18f9f2aef6f5efc8fc4da3246fa757e7c",
+      "is_3d_mesh": false,
+      "provenance": "Provided by user in this conversation; external authorship and license not specified."
+    },
+    {
+      "path": "assets/three-faced-reference-original.webp",
+      "subject": "shandao-three-faced",
+      "kind": "user-supplied original",
+      "dimensions": [
+        706,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "bytes": 86890,
+      "sha256": "8aafd9577027ab4f9b093767c62f866b852ca271a529f70abe93d72802e4ef14",
+      "is_3d_mesh": false,
+      "provenance": "Provided by user in this conversation; external authorship and license not specified."
+    },
+    {
+      "path": "assets/third-eye-reference-original.webp",
+      "subject": "shandao-third-eye",
+      "kind": "user-supplied original",
+      "dimensions": [
+        709,
+        1536
+      ],
+      "mode": "RGB",
+      "alpha_extrema": null,
+      "bytes": 121138,
+      "sha256": "0e6c892cb633c236f0b8a862040026dec3674c2126791f48b8020213c04accbc",
+      "is_3d_mesh": false,
+      "provenance": "Provided by user in this conversation; external authorship and license not specified."
+    },
+    {
+      "path": "assets/buddha-jade-concept.png",
+      "subject": "buddha-jade",
+      "kind": "generated 3D-style raster concept",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1605156,
+      "sha256": "a3067de84a71fe7983db3c4e102e136b55b5c646533600ae3031a12422fe94bb",
+      "is_3d_mesh": false,
+      "provenance": "Generated from corresponding user reference with built-in image generation; prompt in references/IMAGE_PROMPTS.md."
+    },
+    {
+      "path": "assets/shandao-three-faced-concept.png",
+      "subject": "shandao-three-faced",
+      "kind": "generated 3D-style raster concept",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 2124229,
+      "sha256": "d0f9131cf9c4b28b82b895a4110dc11bbb0f892347112788bb75d6362f6356e5",
+      "is_3d_mesh": false,
+      "provenance": "Generated from corresponding user reference with built-in image generation; prompt in references/IMAGE_PROMPTS.md."
+    },
+    {
+      "path": "assets/shandao-third-eye-concept.png",
+      "subject": "shandao-third-eye",
+      "kind": "generated 3D-style raster concept",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1942441,
+      "sha256": "6e931964e72ee7efe42a2960987efdfef995fd1733922746c17f850b223fc24d",
+      "is_3d_mesh": false,
+      "provenance": "Generated from corresponding user reference with built-in image generation; prompt in references/IMAGE_PROMPTS.md."
+    }
+  ],
+  "notes": [
+    "All files are raster images; no GLB/glTF or rig is included.",
+    "Original artwork controls likeness. Generated concepts are dimensional studies, not exact geometric reconstructions.",
+    "Source bytes copied without modifying image pixels."
+  ]
+}

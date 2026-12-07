@@ -1,0 +1,23 @@
+{
+  "id": "still-form",
+  "title": "Still Form \u2014 Spiritual UI Lab",
+  "revision": "still-form-v1",
+  "date": "2026-12-06",
+  "url": "https://shandao-still-form.thescale.chatgpt.site/",
+  "ascii_url": "https://shandao-still-form.thescale.chatgpt.site/third-eye/",
+  "library_url": "https://shandao-still-form.thescale.chatgpt.site/library/",
+  "rendering": "Original image-based Canvas2D composition and WebGL2 refractive lens. No rotatable mesh.",
+  "assets": "All six supplied assets match assets/ASSET_MANIFEST.json hashes.",
+  "verification": "Six tests, syntax/build, independent review and primary final browser journeys. See docs/qa.",
+  "limitations": [
+    "No physical iPhone/Safari or genuine touch emulator verification",
+    "Finite glyph resolution limits tiny engraving readability",
+    "No 3D geometry or GLB loader"
+  ],
+  "inspection_source": "assets/buddha-jade-concept.png",
+  "mask_inspection_url": "https://shandao-still-form.thescale.chatgpt.site/third-eye/?view=glass",
+  "priority": "Mobile / iPhone",
+  "hosted_source_commit": "e0f394a4d4355c97fb40f0347404de236a04265a",
+  "deployment_id": "appgdep_6b16048364c88191af4462f85ee3bae0",
+  "status": "published"
+}

@@ -1,0 +1,42 @@
+{
+  "kind": "design-intent-not-a-library-api",
+  "leadConcept": "Three-faced gray black-jewel head with movable magnifying refractive glass",
+  "background": "#000000",
+  "assetRoute": "reference-image-first-with-future-3d-adapter",
+  "buddhaAsset": "assets/buddha-jade-concept.png",
+  "asciiColor": "#F2EEE7",
+  "headPose": "front-facing",
+  "headMotion": "still-by-default",
+  "lensBehavior": "magnify-visible-content",
+  "optionalLaterBehavior": "reveal-smooth-head-inside-ascii",
+  "desktopInput": "pointer-follow",
+  "touchInput": "drag-lens",
+  "suggestedMagnification": 1.7,
+  "magnificationIsArtDirectionNotVerifiedComponentProp": true,
+  "spiritualDirection": "contemplative, holistic, spacious",
+  "audio": "none",
+  "brandName": null,
+  "headAssets": [
+    "assets/buddha-jade-concept.png",
+    "assets/shandao-three-faced-concept.png",
+    "assets/shandao-third-eye-concept.png"
+  ],
+  "brandWordmark": "SHANDAO",
+  "wordmarkPlacement": "directly under anatomical left eye; viewer right in frontal view",
+  "referenceFidelity": "original artwork controls likeness; sculpt depth without redesign",
+  "hasActual3DMesh": false,
+  "defaultHeadAsset": "assets/shandao-three-faced-concept.png",
+  "openingDemo": "black-jewel-magnifier",
+  "thirdEyeStudy": {
+    "asset": "assets/shandao-third-eye-concept.png",
+    "asciiOverlay": "optional-adjustable-mix",
+    "lens": "independent-toggle",
+    "supportedStates": [
+      "image",
+      "image+lens",
+      "ascii-blend",
+      "ascii-blend+lens"
+    ],
+    "lensSamples": "final-visible-composite"
+  }
+}

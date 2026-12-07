@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-06",
-  "description": "Named independent studies; preserve each source and Site identity. Custom hosted access is not public.",
+  "description": "Shandao UI & Motion Studies: independently preserved source, public previews and explicit concept uses. Effects are not live authentication or commerce.",
   "studies": [
     {
       "id": "koi-pond",
@@ -12,7 +12,10 @@
       "source": ".",
       "url": "https://shandao-living-koi-pond.thescale.chatgpt.site/",
       "access": "public",
-      "revision": "main"
+      "revision": "main",
+      "title": "Koi Pond",
+      "concept_use": "Landing page concept",
+      "description": "An inhabited ASCII pond, swimming koi and a revolving Dharma wheel. A quiet entrance to Shandao."
     },
     {
       "id": "matrix-buddha",
@@ -23,7 +26,10 @@
       "source": ".",
       "url": "https://shandao-living-koi-pond.thescale.chatgpt.site/buddha.html",
       "access": "public",
-      "revision": "main"
+      "revision": "main",
+      "title": "Matrix Buddha",
+      "concept_use": "Navigation concept",
+      "description": "A seated figure assembles from glyphs while Chinese characters fall. Shop and About become the navigation."
     },
     {
       "id": "gold-buddha",
@@ -33,7 +39,10 @@
       "source": ".",
       "url": "https://shandao-living-koi-pond.thescale.chatgpt.site/buddha-gold.html",
       "access": "public",
-      "revision": "preserved"
+      "revision": "preserved",
+      "title": "Gold Buddha",
+      "concept_use": "Preserved visual direction",
+      "description": "The original warm-gold statue study, preserved as a separate direction."
     },
     {
       "id": "moon-lotus",
@@ -43,8 +52,11 @@
       ],
       "source": "studies/moon-lotus",
       "url": "https://shandao-moon-lotus-study.thescale.chatgpt.site",
-      "access": "custom",
-      "revision": "preserved"
+      "access": "public",
+      "revision": "preserved",
+      "title": "Moon & Lotus",
+      "concept_use": "Ambient landing concept",
+      "description": "Moonlight, a solitary lotus and coordinated water reflections, drawn with characters."
     },
     {
       "id": "night-drive",
@@ -54,8 +66,11 @@
       ],
       "source": "studies/night-drive",
       "url": "https://shandao-night-drive-study.thescale.chatgpt.site",
-      "access": "custom",
-      "revision": "midtone-lift-v12"
+      "access": "public",
+      "revision": "midtone-lift-v12",
+      "title": "Night Drive",
+      "concept_use": "Interactive scene",
+      "description": "A rain-soaked ASCII road, distant city and mountains. Steering, lightning and twin exhaust boosts bring it to life."
     },
     {
       "id": "black-rose",
@@ -65,8 +80,11 @@
       ],
       "source": "studies/black-rose",
       "url": "https://shandao-black-rose-study.thescale.chatgpt.site",
-      "access": "custom",
-      "revision": "archived direction"
+      "access": "public",
+      "revision": "archived direction",
+      "title": "The Black Rose",
+      "concept_use": "Archived mood study",
+      "description": "A skeleton, a black rose and a shaft of light. An early exploration of a small, solitary scene."
     },
     {
       "id": "fire-aura",
@@ -77,7 +95,10 @@
       "source": "studies/portraits",
       "url": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/",
       "access": "public",
-      "revision": "portraits-lustre-v5"
+      "revision": "portraits-lustre-v5",
+      "title": "Fire Aura",
+      "concept_use": "Identity reveal concept",
+      "description": "A dark silhouette surrounded by rising glyph flames, with a split-phase Shandao wordmark."
     },
     {
       "id": "dissolution",
@@ -88,7 +109,10 @@
       "source": "studies/portraits",
       "url": "https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve",
       "access": "public",
-      "revision": "portraits-lustre-v5"
+      "revision": "portraits-lustre-v5",
+      "title": "Dissolution",
+      "concept_use": "Portrait motion concept",
+      "description": "An anchored portrait dissolves into an ongoing fall of green ASCII and Chinese characters."
     },
     {
       "id": "folded-path",
@@ -99,7 +123,10 @@
       "source": "studies/folded-path",
       "url": "https://shandao-folded-path.thescale.chatgpt.site/",
       "access": "public",
-      "revision": "restored champagne v3"
+      "revision": "restored champagne v3",
+      "title": "Folded Path",
+      "concept_use": "Loading sequence concept",
+      "description": "A journey through amber geometric halls, electrical arcs and a folding champagne-colored identity."
     },
     {
       "id": "buddha-core",
@@ -112,7 +139,10 @@
       "url": "https://shandao-buddha-core.thescale.chatgpt.site",
       "access": "public",
       "revision": "buddha-core-v8",
-      "previous_url": "https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/"
+      "previous_url": "https://shandao-buddha-core.thescale.chatgpt.site/illustrated-v1/",
+      "title": "Buddha Core",
+      "concept_use": "Interactive identity concept",
+      "description": "An illustrated Buddha inside a turning cube, encircled by folding symbolic panels. Taps add overlapping pulses."
     },
     {
       "id": "infinite-shrine",
@@ -127,7 +157,10 @@
       "source": "studies/infinite-shrine",
       "url": "https://shandao-infinite-shrine.thescale.chatgpt.site",
       "access": "public",
-      "revision": "infinite-shrine-plain-v6"
+      "revision": "infinite-shrine-plain-v6",
+      "title": "Infinite Shrine",
+      "concept_use": "Explorable environment",
+      "description": "A shrine in dark reflective water, lanterns and a black divination orb. The surrounding field responds to touch."
     },
     {
       "id": "spiral-sanctum",
@@ -140,7 +173,29 @@
       "source": "studies/spiral-sanctum",
       "url": "https://shandao-spiral-sanctum.thescale.chatgpt.site",
       "access": "public",
-      "revision": "spiral-sanctum-v1"
+      "revision": "spiral-sanctum-v1",
+      "title": "Spiral Sanctum",
+      "concept_use": "Archived motion study",
+      "description": "A muted spiral passage exploring recursive depth and continuous movement."
+    },
+    {
+      "id": "still-form",
+      "title": "Still Form",
+      "aliases": [
+        "spiritual ui",
+        "three faces",
+        "third eye",
+        "fluid glass"
+      ],
+      "source": "studies/spiritual-ui-lab",
+      "url": "https://shandao-still-form.thescale.chatgpt.site/",
+      "access": "public",
+      "revision": "still-form-v1",
+      "concept_use": "Glass and ASCII interaction playground",
+      "description": "Jade Buddha inspection and a separate third-eye mask in ASCII, with an Inspect this mask glass view of the same portrait.",
+      "ascii_url": "https://shandao-still-form.thescale.chatgpt.site/third-eye/",
+      "mask_inspection_url": "https://shandao-still-form.thescale.chatgpt.site/third-eye/?view=glass"
     }
-  ]
+  ],
+  "library_url": "https://shandao-still-form.thescale.chatgpt.site/library/"
 }

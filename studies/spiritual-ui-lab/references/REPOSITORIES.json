@@ -1,0 +1,150 @@
+{
+  "checked_on": "2026-12-06",
+  "purpose": "Reference catalog, not an install-all list or dependency lockfile",
+  "repositories": [
+    {
+      "name": "Polyfork",
+      "repository": "https://github.com/lucas-martinic/polyfork-catalog",
+      "role": "3D asset source",
+      "created_utc": "2026-11-02",
+      "last_push_observed_utc": "2026-12-06",
+      "license_notes": "Model/index-specific terms"
+    },
+    {
+      "name": "Canvas UI",
+      "repository": "https://github.com/DavidHDev/canvas-ui",
+      "role": "Materials and interactive effects",
+      "created_utc": "2026-07-16",
+      "last_push_observed_utc": "2026-12-02",
+      "license_notes": "MIT + Commons Clause"
+    },
+    {
+      "name": "Underglass",
+      "repository": "https://github.com/RaananW/underglass",
+      "role": "Native controls presented through WebGPU",
+      "created_utc": "2026-10-10",
+      "last_push_observed_utc": "2026-12-03",
+      "license_notes": "Apache-2.0"
+    },
+    {
+      "name": "Figma Expressive Components",
+      "repository": "https://github.com/figma/expressive-components",
+      "role": "Custom shader fills and DOM effects",
+      "created_utc": "2026-10-06",
+      "last_push_observed_utc": "2026-11-30",
+      "license_notes": "MIT"
+    },
+    {
+      "name": "pmndrs uikit",
+      "repository": "https://github.com/pmndrs/uikit",
+      "role": "3D UI components",
+      "created_utc": "2024-02-15",
+      "last_push_observed_utc": "2026-11-27",
+      "license_notes": "MIT-form license text"
+    },
+    {
+      "name": "React Bits",
+      "repository": "https://github.com/DavidHDev/react-bits",
+      "role": "Ready-made visual components",
+      "created_utc": "2024-08-06",
+      "last_push_observed_utc": "2026-12-06",
+      "license_notes": "MIT + Commons Clause"
+    },
+    {
+      "name": "Paper Shaders",
+      "repository": "https://github.com/paper-design/shaders",
+      "role": "Procedural materials",
+      "created_utc": "2024-10-09",
+      "last_push_observed_utc": "2026-12-02",
+      "license_notes": "Apache-2.0"
+    },
+    {
+      "name": "Shaders",
+      "repository": "https://github.com/shader-effects-inc/shaders",
+      "role": "Composable WebGPU effects",
+      "created_utc": "2026-09-29",
+      "last_push_observed_utc": "2026-12-04",
+      "license_notes": "MIT engine/components"
+    },
+    {
+      "name": "Uno UI",
+      "repository": "https://github.com/uno-build/ui",
+      "role": "UI inside a WebGPU scene",
+      "created_utc": "2026-04-10",
+      "last_push_observed_utc": "2026-11-26",
+      "license_notes": "Apache-2.0"
+    },
+    {
+      "name": "Kine UI",
+      "repository": "https://github.com/Open-Dev-Society/kine-ui",
+      "role": "Webcam hand gestures",
+      "created_utc": "2026-02-21",
+      "last_push_observed_utc": "2026-02-24",
+      "license_notes": "AGPL-3.0"
+    },
+    {
+      "name": "Axiom UI",
+      "repository": "https://github.com/Jayden-Collins/axiom-ui-showcase",
+      "role": "Tactile 3D showcase",
+      "created_utc": "2026-05-15",
+      "last_push_observed_utc": "2026-05-15",
+      "license_notes": "MIT"
+    },
+    {
+      "name": "Atelier UI",
+      "repository": "https://github.com/whatisjery/atelier-ui",
+      "role": "Coordinated WebGL and DOM motion",
+      "created_utc": "2026-05-07",
+      "last_push_observed_utc": "2026-10-20",
+      "license_notes": "MIT public code; some paid components"
+    },
+    {
+      "name": "Motion Primitives",
+      "repository": "https://github.com/ibelick/motion-primitives",
+      "role": "Morphing app components",
+      "created_utc": "2024-07-03",
+      "last_push_observed_utc": "2026-09-28",
+      "license_notes": "MIT"
+    },
+    {
+      "name": "React Flow / xyflow",
+      "repository": "https://github.com/xyflow/xyflow",
+      "role": "Node and relationship workspace",
+      "created_utc": "2019-07-15",
+      "last_push_observed_utc": "2026-12-03",
+      "license_notes": "MIT"
+    },
+    {
+      "name": "Drei",
+      "repository": "https://github.com/pmndrs/drei",
+      "role": "Three.js helper components",
+      "created_utc": "2020-04-26",
+      "last_push_observed_utc": "2026-12-06",
+      "license_notes": "MIT"
+    },
+    {
+      "name": "React Three Fiber",
+      "repository": "https://github.com/pmndrs/react-three-fiber",
+      "role": "React renderer for Three.js",
+      "created_utc": "2019-02-25",
+      "last_push_observed_utc": "2026-12-06",
+      "license_notes": "MIT"
+    },
+    {
+      "name": "React Three Rapier",
+      "repository": "https://github.com/pmndrs/react-three-rapier",
+      "role": "3D physics",
+      "created_utc": "2022-04-30",
+      "last_push_observed_utc": "2026-10-12",
+      "license_notes": "MIT wrapper"
+    },
+    {
+      "name": "Draggable RigidBody",
+      "repository": "https://github.com/niccolofanton/DraggableRigidBody",
+      "role": "Reusable physical drag example",
+      "created_utc": "2024-09-18",
+      "last_push_observed_utc": "2026-09-26",
+      "license_notes": "MIT"
+    }
+  ]
+}

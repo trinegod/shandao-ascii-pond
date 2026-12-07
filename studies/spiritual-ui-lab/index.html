@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="A Shandao study in stone, characters and refractive glass. Explore three preserved sculptural portraits through a movable lens.">
+<title>Still Form — Shandao Spiritual UI Lab</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="src/app.js"></script>
+</head>
+<body data-default-study="jade">
+<header><a href="library/" class="brand" aria-label="Shandao study library">SHANDAO<span>INTERFACE STUDIES</span></a><button id="adjust" aria-expanded="false" aria-controls="controls">Adjust</button></header>
+<main id="stage" aria-label="Spiritual portrait playground">
+<img id="fallback" src="assets/buddha-jade-concept.png" alt="A jade Buddha with STILL HERE on the crown, worn gold, a black forehead jewel and SHANDAO under its viewer-right eye.">
+<canvas id="scene" tabindex="0" role="group" aria-label="Movable magnifying lens over a jade Buddha head" aria-describedby="keyboard-help"></canvas>
+<p id="notice" role="status" hidden></p><noscript><p class="noscript">JavaScript is off. The original jade Buddha portrait is shown.</p></noscript>
+<span id="keyboard-help" class="sr-only">Arrow keys move the lens. Shift moves it farther. Home centers the lens. Space pauses or resumes lens following. Use Adjust for effects.</span>
+</main>
+<aside id="controls" aria-label="Study adjustments" hidden>
+<div class="panel-head"><h1>Still Form</h1><button id="close" aria-label="Close adjustments">Close</button></div>
+<p class="panel-intro" id="source-note">Three faces. One field of attention.</p>
+<div class="switch-row"><label for="lens">Magnifying glass</label><input id="lens" type="checkbox" role="switch" checked></div>
+<fieldset id="lens-settings"><legend class="sr-only">Lens settings</legend>
+<label class="range-label" for="zoom">Magnification <output id="zoom-value">1.8×</output></label><input id="zoom" type="range" min="1.2" max="2.8" step="0.1" value="1.8">
+<label class="range-label" for="radius">Glass size <output id="radius-value">100%</output></label><input id="radius" type="range" min="70" max="145" step="5" value="100">
+<label class="range-label" for="refraction">Refraction <output id="refraction-value">35%</output></label><input id="refraction" type="range" min="0" max="100" step="5" value="35">
+</fieldset>
+<div id="ascii-toggle" class="switch-row"><label for="ascii">ASCII overlay</label><input id="ascii" type="checkbox" role="switch"></div>
+<fieldset id="ascii-settings" disabled><legend class="sr-only">ASCII settings</legend>
+<label class="range-label" for="mix">ASCII mix <output id="mix-value">70%</output></label><input id="mix" type="range" min="0" max="100" step="1" value="70">
+<label class="range-label" for="density">Character density <output id="density-value">Fine</output></label><input id="density" type="range" min="0" max="100" step="1" value="75">
+<label class="range-label" for="contrast">Character contrast <output id="contrast-value">1.1×</output></label><input id="contrast" type="range" min="0.8" max="1.6" step="0.1" value="1.1">
+<div class="switch-row small"><label for="reveal">Smooth inside glass</label><input id="reveal" type="checkbox" role="switch"></div>
+</fieldset>
+<div id="text-settings" hidden><label for="phrase">Scene text</label><input id="phrase" type="text" value="STILLNESS" maxlength="28" autocomplete="off" spellcheck="false"></div>
+<div class="panel-return" id="third-return" hidden><a href="./">Back to Buddha inspection</a><a href="third-eye/?view=glass">Inspect this mask</a><a href="third-eye/">Third-eye ASCII</a><a href="library/">Study library</a></div>
+<div class="panel-return" id="other-studies"><a href="./#text">Glass over text</a><a href="library/">Study library</a></div>
+<div class="panel-actions"><button id="pause" aria-pressed="false">Pause following</button><button id="reset">Reset view</button></div>
+<p class="panel-foot">Original image study. The head stays still; the glass changes how you see it.</p>
+</aside>
+<footer><nav aria-label="Choose a study"><a href="./#jade" data-study="jade" aria-current="page">Buddha</a><a href="third-eye/" data-study="third">Third eye</a><a href="./#three" data-study="three">Three faces</a></nav><p id="hint">Move over the face. Drag on touch.</p></footer>
+<div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+</body></html>

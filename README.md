@@ -1,4 +1,15 @@
-# Shandao — the koi pond and Matrix Buddha
+# Shandao — UI & Motion Studies
+
+A public collection of independent interface and motion prototypes: ASCII environments, refractive glass, identity reveals, folding geometry and interactive scenes.
+
+**[Open the study library](https://shandao-still-form.thescale.chatgpt.site/library/)** · **[Inspect the new head](https://shandao-still-form.thescale.chatgpt.site/)** · **[Explore Third Eye ASCII](https://shandao-still-form.thescale.chatgpt.site/third-eye/)**
+
+Each study has a named entry, a clear open action and preserved source. Concept labels describe possible landing, loading or identity uses; these are not functioning authentication or commerce flows. See [the complete index](STUDIES.md) and [machine-readable catalog](studies/catalog.json). The existing koi/Buddha site's source remains at the root. New studies are isolated under `studies/` and do not alter its production routes.
+
+[Still Form](studies/spiritual-ui-lab/README.md) preserves the supplied portraits, samples the actual image/ASCII composite through glass, supports mouse/touch-oriented input, and documents its tests, fallback behavior and physical-device limits.
+
+## Original koi and Buddha project
+
 
 [Live website](https://shandao-living-koi-pond.thescale.chatgpt.site) · [Approved v1.0.0 release and complete backup](https://github.com/trinegod/shandao-ascii-pond/releases/tag/v1.0.0)
 

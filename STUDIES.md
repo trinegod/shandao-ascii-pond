@@ -1,4 +1,6 @@
-# Shandao study library
+# Shandao — UI & Motion Studies
+
+[Open the visual study library](https://shandao-still-form.thescale.chatgpt.site/library/). Every card has an **Open study** action; previous scene names remain unchanged.
 
 Each direction is preserved independently. Names and aliases below are the retrieval index: “pull up Dissolution,” “Fire Aura,” “the car,” “the hallway,” “Buddha Core,” or “Infinite Shrine” identify different studies. Opening or revising one does not replace another. The main koi/Matrix Buddha website remains separate from all `studies/` folders.
 
@@ -7,17 +9,18 @@ Each direction is preserved independently. Names and aliases below are the retri
 | Koi Pond / landing page / Dharma wheel | [Koi Pond](https://shandao-living-koi-pond.thescale.chatgpt.site/) | Repository root | Public; original website entrance |
 | Matrix Buddha / green Buddha | [Matrix Buddha](https://shandao-living-koi-pond.thescale.chatgpt.site/buddha.html) | Repository root | Public; main second page |
 | Gold Buddha | [Gold Buddha](https://shandao-living-koi-pond.thescale.chatgpt.site/buddha-gold.html) | Repository root; tag `codex/gold-buddha-v1` | Preserved public alternative |
-| Moon & Lotus / lotus / moon | [Moon & Lotus](https://shandao-moon-lotus-study.thescale.chatgpt.site) | [studies/moon-lotus](studies/moon-lotus/README.md) | Public source; hosted preview has custom access |
-| Night Drive / car / rainy road | [Night Drive](https://shandao-night-drive-study.thescale.chatgpt.site) | [studies/night-drive](studies/night-drive/README.md) | Public source; hosted preview has custom access; `midtone-lift-v12` |
-| Black Rose / skeleton and rose | [Black Rose](https://shandao-black-rose-study.thescale.chatgpt.site) | [studies/black-rose](studies/black-rose/README.md) | Archived direction; public source, custom hosted access |
+| Moon & Lotus / lotus / moon | [Moon & Lotus](https://shandao-moon-lotus-study.thescale.chatgpt.site) | [studies/moon-lotus](studies/moon-lotus/README.md) | Public preview and source |
+| Night Drive / car / rainy road | [Night Drive](https://shandao-night-drive-study.thescale.chatgpt.site) | [studies/night-drive](studies/night-drive/README.md) | Public preview and source; `midtone-lift-v12` |
+| Black Rose / skeleton and rose | [Black Rose](https://shandao-black-rose-study.thescale.chatgpt.site) | [studies/black-rose](studies/black-rose/README.md) | Archived direction; public preview and source |
 | Fire Aura / burning figure | [Fire Aura](https://shandao-fire-and-dissolution.thescale.chatgpt.site/) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; black silhouette and Split Phase mark |
 | Dissolution / Disillusion / woman | [Dissolution](https://shandao-fire-and-dissolution.thescale.chatgpt.site/dissolve) | [studies/portraits](studies/portraits/README.md) | Public; `portraits-lustre-v5`; green melt and Forward Lean mark |
 | Folded Path / hallway / tunnel | [Folded Path](https://shandao-folded-path.thescale.chatgpt.site/) | [studies/folded-path](studies/folded-path/README.md) | Public; restored champagne v3 with shadow, continuous motion and lightning |
 | Buddha Core / all-seeing face / folding panels | [Buddha Core](https://shandao-buddha-core.thescale.chatgpt.site) | [studies/buddha-core](studies/buddha-core/README.md) | Public; `buddha-core-v8`; preserved 山 / 道 above and below, Dharma wheel, yin-yang and mirrored mudra hands on the sides; synchronized cube preserved; repeated taps add independent ripples without restarting |
 | Infinite Shrine / ancestral shrine / cosmic shrine / dot field | [Infinite Shrine](https://shandao-infinite-shrine.thescale.chatgpt.site) | [studies/infinite-shrine](studies/infinite-shrine/README.md) | Public; `infinite-shrine-plain-v6`; additive ripples, uninterrupted light journey, brighter dark orb rim, plain repaired rear wall, lantern switches and camera orbit |
 | Spiral Sanctum / orange spiral / muted spiral tunnel | [Spiral Sanctum](https://shandao-spiral-sanctum.thescale.chatgpt.site) | [studies/spiral-sanctum](studies/spiral-sanctum/README.md) | Public; `spiral-sanctum-v1`; full-screen procedural copper/violet tunnel and additive tap waves |
+| Still Form / head inspection / Third Eye ASCII | [Head inspection](https://shandao-still-form.thescale.chatgpt.site/) · [Third Eye](https://shandao-still-form.thescale.chatgpt.site/third-eye/) | [studies/spiritual-ui-lab](studies/spiritual-ui-lab/README.md) | Separate image/glass and ASCII pages; original transparent PNGs; hidden independent controls |
 
-Access metadata for the existing studies was checked on 2026-12-05. “Custom access” can require the owner's sign-in; a public GitHub backup does not itself change hosted access. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
+On December 6, 2026, Moon & Lotus, Night Drive and Black Rose were changed from custom to public hosting under the user's explicit public-portfolio authorization. Other scene audiences were preserved. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
 
 ## Preserved checkpoints
 
