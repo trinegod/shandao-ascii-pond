@@ -45,6 +45,15 @@ Final 390×844 journey: `/` visibly displayed jade, STILL HERE, the correct chee
 
 Independent follow-up code review confirmed jade default, third-eye presets, Reset and base-URL return routing. Its minor inherited noscript jade-description finding was corrected in `scripts/build.mjs`. The actual third-eye fallback image was already correct. No source artwork was changed.
 
-## Public verification
 
-See [DEPLOYMENT.md](../../DEPLOYMENT.md). The final live jade opening, third-eye ASCII and Inspect this mask preset were exercised at 390×844; the gallery linked back to the correct jade opening. This was browser viewport emulation, not physical iPhone input.
+## Touch/perspective update — December 6, 2026
+
+Observed physical recording: native ChatGPT sheet close/share controls translate down together with the web content (roughly125px between sampled frames). Native sheet drag is present; page overscroll was not established as the cause. Hypotheses considered: document rubberband, dynamic viewport reflow, native host sheet; the controls moving with the scene support the third. Web containment is a mitigation, not a verified native-app fix.
+
+Implemented containment tests use the actual exported gesture binding with synthetic touch/pointer events: scene touchmove is canceled, another surface is not; lens/head ownership, tilt bounds, two-finger centroid baseline, no accidental tilt after lifting one finger, third-finger interruption, cancel/reset/lost capture all pass. These tests do not emulate Safari's gesture arbitration. All six artwork hashes still match. `npm run check`, `npm test` (12 tests), and production build pass.
+
+Primary final local browser: ChatGPT IAB macOS,390×844. Opening jade lens dragged from(232,450) to(232,660), document scroll0 and stage y86/height644 unchanged. Visible Third eye navigation opened /third-eye/. Drag(190,360)→(225,500) produced tiltX−59.893°,tiltY14.973°,pan0, visibly flattened perspective. Enabling glass and dragging it onto that tilted head magnified the same glyphs without changing head pose. Final rebuild rechecked moderate tilt and clean error/warning logs.
+
+Keyboard Home restores front; Control+ArrowDown translates exactly12CSSpx without tilt. Menu manually scrolled455px while document scroll stayed0; Back to Buddha target y446.79–490.79 and Reset y650.79–694.79 were visible and44px high before clicks. Reset returned pan/tilt to0; Escape returned focus to Menu. Manually scrolled again and clicked Back to Buddha inspection, returning to actual jade entry. Temporary viewport override reset.
+
+Remaining: real iPhone multi-touch, Safari rubberband, ChatGPT native sheet arbitration and sustained mobile performance are not verified by these browser checks. The public URL can be opened directly in Safari to avoid the ChatGPT sheet container. No claim that code controls the host app.

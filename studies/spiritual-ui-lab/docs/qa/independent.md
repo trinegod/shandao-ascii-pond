@@ -54,5 +54,26 @@ Reviewed `index.html`, `src/app.js`, `src/model.js` and `scripts/build.mjs` afte
 - The generated `../` base makes Back to Buddha inspection resolve to the root and the Inspect this mask / Third-eye ASCII / Study library links resolve to their intended routes. No routing or preset blocker was found. No browser was used in this follow-up; the primary agent owns the final 390px/320px journey checks.
 - Minor copy finding reported to the primary agent: the generated Third Eye page initially inherited the root's jade-specific noscript sentence despite displaying its correct third-eye fallback image. This does not affect active JavaScript rendering.
 
+## Touch containment and image-plane tilt — independent follow-up
+
+Reviewed `gestures.js`, `plane.js`, app/source integration and scoped CSS, then exercised the local production build in a separate Chrome tab at actual 390 × 844 and 320 × 400 viewports. The supplied recording's frames 3 and 6 move the native ChatGPT close/share controls and web Menu together by roughly 125px; the recording therefore shows host-sheet motion and does not establish webpage scrolling. This update must not be described as a verified fix for the native iPhone sheet.
+
+**Resolved finding:** lazy auxiliary `ImagePlane` construction/rendering could throw during composition before the RAF token was cleared, freezing subsequent scheduling. The final code clears that token before composition, catches source rendering failure into the original-art static fallback, and detects loss of the offscreen WebGL context. Resolution verified in source; offscreen GPU failure was not forcibly induced in the browser.
+
+**Executed journey:** root jade → Third eye → native pointer drag → Menu → enable Magnifying glass → close → drag inside glass → Menu and native panel scroll → Reset view → Back to Buddha inspection. At 390px, the first drag produced tilt −38.50°/34.22° with pan zero and page scroll zero. The glass enlarged the visibly tilted ASCII glyphs, and its subsequent movement left that tilt unchanged. Reset restored pan/tilt zero, ASCII on and lens off. At 320px, keyboard Home also restored the front; panel scrolling brought Reset and the return links fully inside its clipping region. The Back target was measured at y207.79–251.79 with a 44px height before activation. Inspect this mask opened the same smooth PNG with glass; an outside-glass drag tilted it, and Back returned to jade. Document sizes remained exactly the requested viewport sizes.
+
+The library kept its independent scrolling (`scrollY=400`, body position `static`, document height 5103px at 320px width); browser Back returned to the root study. Normal rendering produced no console warnings or errors. This review's temporary Chrome tab was closed and viewport override reset.
+
+All 12 current tests and syntax checks passed independently. These include canvas-only touch-default cancellation, bounded/reversible tilt, two-pointer centroid translation without a transition jump, cancellation/third-finger/lost-capture handling, lens-vs-head separation, and all six original artwork hashes. The multi-pointer tests use synthetic events in the Node test harness; the actual browser journey used native mouse/keyboard input. No physical iPhone, genuine multitouch, Safari or ChatGPT-host gesture verification is claimed.
+
+Final reviewed build hashes:
+
+- `dist/src/app.js`: `2d97ba7d7c49bae429447af1f8ec588f3cffa413ccd5e808b9e17f19bf50f6c1`
+- `dist/src/gestures.js`: `f9fccc779d82ebbdab8d40faddebc7bb5e40659edfb1ce80cd9413fba1e922ae`
+- `dist/src/plane.js`: `7d0f90a76ba0257e796a340e02862f81b2622b43b0ecda861290b1aedaf8ee3a`
+- `dist/style.css`: `8c5b5c4e0080d25629c66b44a02e5505fcea2313256bafafc0905c5c0432db62`
+
+No unresolved blocker found in this follow-up's scope. The rendering remains a perspective image plane composed before ASCII and glass, not unseen reconstructed anatomy.
+
 
 Primary-agent resolution note: the inherited Third Eye noscript jade-description was corrected in the build script before the final package. Runtime assets were already correct.

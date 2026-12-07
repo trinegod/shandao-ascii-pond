@@ -1,4 +1,5 @@
 import {fitRect} from './model.js';
+import {ImagePlane} from './plane.js';
 export const sources={
  three:{label:'Three faces',path:'assets/shandao-three-faced-concept.png',description:'Three connected gray stone faces, curled hair, a black forehead jewel, and SHANDAO under the central face’s viewer-right eye.',note:'Three faces. One field of attention.'},
  third:{label:'Third eye',path:'assets/shandao-third-eye-concept.png',description:'A gray stone head with swept hair, a diamond-framed third eye, and SHANDAO below its viewer-right eye.',note:'Stone, light and a second way of seeing.'},
@@ -12,8 +13,10 @@ export const sources={
 export class ImageSource {
  constructor(id){this.id=id;this.meta=sources[id];this.kind='image';}
  async load(fail=false){this.image=new Image();this.image.src=fail?'assets/missing-test.png':this.meta.path;await this.image.decode();return this;}
- renderSmooth(ctx,w,h,phrase,pose={}){const rect=fitRect(w,h,this.image.width/this.image.height);rect.x+=(pose.panX||0)*rect.w;rect.y+=(pose.panY||0)*rect.h;ctx.drawImage(this.image,rect.x,rect.y,rect.w,rect.h);return rect;}
- dispose(){this.image=null;}
+ renderSmooth(ctx,w,h,phrase,pose={}){const rect=fitRect(w,h,this.image.width/this.image.height);rect.x+=(pose.panX||0)*rect.w;rect.y+=(pose.panY||0)*rect.h;
+  if(pose.tiltX||pose.tiltY){this.plane??=new ImagePlane(this.image);this.plane.render(ctx,w,h,rect,pose);}else ctx.drawImage(this.image,rect.x,rect.y,rect.w,rect.h);return rect;
+ }
+ dispose(){this.plane?.dispose();this.plane=null;this.image=null;}
 }
 export class TextSource {
  constructor(){this.id='text';this.meta=sources.text;this.kind='text';}

@@ -91,3 +91,18 @@ Review the published opening jade-Buddha inspection demo and the separately link
 ## Publication result
 
 The prototype is published publicly; see [DEPLOYMENT.md](DEPLOYMENT.md) for the exact verified URLs and hosted source commit. The live mobile-sized entry journeys passed after publication. Original artwork hashes remain intact. This study is backed up with the other scenes in the public `trinegod/shandao-ascii-pond` repository.
+
+
+## December 6, 2026 — touch containment and Third Eye perspective
+
+User reported the whole screen following a downward lens drag, then requested the earlier ASCII reference's ability to move/flatten the head. The supplied 6.36-second iPhone recording was decoded locally with AVFoundation. Frames show the native ChatGPT close/share controls descending with the website; this proves native sheet movement is present, not a DOM scroll diagnosis.
+
+Implemented scene-only `touch-action:none` and non-passive cancelable touchmove prevention, fixed the scene document and contained overscroll. No document-wide touchmove cancellation; settings and the independently styled library still scroll. Physical-device retest remains required: web CSS cannot guarantee suppressing the host app's own gesture recognizer.
+
+Canvas UI's official ASCII Object reference documents drag-to-orbit, with OrbitControls and pan disabled. Our original implementation now provides bounded perspective tilt of the unchanged third-eye PNG: one finger outside the glass tilts (up/down can flatten the perspective), two fingers translate, inside-glass drag moves only the lens. It does not reconstruct side/back anatomy. Tilt happens before ASCII and glass composition. No external runtime code or dependencies were adopted. Menu stays the only visible control in Third Eye; keyboard equivalents and Reset remain available.
+
+New files: `src/gestures.js`, `src/plane.js`, `tests/gestures.test.mjs`. Pointer transitions, cancellation, paused lens, multiple contacts and unchanged art hashes are covered by 12 automated tests. Composition coalesces to animation frames. Independent review caught auxiliary WebGL failure potentially freezing the render loop; it now uses the original-art fallback and clears the frame token before composition. Plane context loss is also detected.
+
+Primary browser tested 390×844 entry→Buddha lens down→Third eye tilt→glass over tilted ASCII→keyboard pan/home→Menu manual scroll→Reset→Escape focus→Back to Buddha. These were mouse/keyboard in phone-size emulation, not genuine touch or physical iPhone tests. See QA notes for independent short-screen checks and outstanding native-host verification.
+
+Reference: https://canvasui.dev/docs/components/ascii-object — interaction studied, implementation not copied.

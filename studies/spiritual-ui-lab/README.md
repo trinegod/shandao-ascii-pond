@@ -22,15 +22,15 @@ The collection lives at `/library/`: preserved Shandao scenes with a clear **Ope
 ## Interaction
 
 - **Buddha** opens first with the original jade head, STILL HERE crown and glass. **Three faces** remains selectable as a preserved additional head. Mouse movement follows detail; touch drags the glass. No ASCII controls appear in this opening study.
-- **Third eye** is a separate page (`/third-eye/`), opening in glyph-only ASCII with the glass off. Drag outside the lens to move the flat head; drag inside to move the lens. The head translates only, within a bounded range. This is not 3D rotation.
+- **Third eye** is a separate page (`/third-eye/`), opening in glyph-only ASCII with the glass off. Drag outside the lens to tilt the flat head; drag inside to move the lens. One finger tilts the image left/right and up/down, including a flattened perspective. Two fingers slide it within a bounded range. This is perspective on the original flat PNG, not a rotatable anatomical mesh.
 - **Adjust** opens the otherwise hidden inspection settings. Third eye has only one small **Menu** button; its sliders and other navigation stay hidden until opened. Inside that menu, **ASCII overlay** and **Magnifying glass** are independent. ASCII mix 0 is the source image; 100 is glyph-only. **Inspect this mask** opens the same third-eye PNG with glass on (`/third-eye/?view=glass`); **Third-eye ASCII** returns to its glyph interpretation. Density and contrast adjust the interpretation.
 - **Smooth inside glass** is an optional, explicitly different reveal. Off by default, the glass samples the visible composite. When enabled, only the inside of the glass samples the original smooth source.
 - The **Buddha** retains the supplied sage, gold and cheek lettering. **Glass over text**, inside Adjust, uses the same glass over an editable word.
-- Focus the scene, use arrow keys to move the lens (or the Third Eye head when glass is off), Shift for larger steps, Home to center it and Space to pause following. Alt+arrows move the Third Eye head with glass enabled. **Reset view** restores the selected study's defaults, including head position. Escape closes adjustments and restores focus to **Adjust** (or **Menu** on Third eye).
+- Focus the scene, use arrow keys to move the lens (or the Third Eye head when glass is off), Shift for larger steps, Home to center it and Space to pause following. Arrows tilt the Third Eye head with glass off; Alt+arrows tilt it with glass on. Control+arrows translate it. Home resets its pose when using head controls. **Reset view** restores the selected study's defaults, including head position and tilt. Escape closes adjustments and restores focus to **Adjust** (or **Menu** on Third eye).
 
 ## Rendering and future models
 
-`src/sources.js` owns source loading and framing. `src/app.js` creates aligned smooth and image/ASCII composite frames. `src/renderer.js` samples the composite in a single WebGL2 shader with inverse magnification, radial refraction, subtle dispersion and a restrained glass rim. There is no original photograph layered beneath an unrelated magnifier.
+`src/sources.js` owns source loading and framing. `src/plane.js` projects the original PNG before ASCII composition; `src/gestures.js` owns scene-only touch cancellation and gesture transitions. `src/app.js` creates aligned smooth and image/ASCII composite frames. `src/renderer.js` samples the composite in a single WebGL2 shader with inverse magnification, radial refraction, subtle dispersion and a restrained glass rim. There is no original photograph layered beneath an unrelated magnifier.
 
 Textures update when source, composition or layout changes; pointer-only lens motion changes uniforms. Rendering sleeps once movement settles and while the document is hidden. Resolution is capped at 1.8 million pixels / 1.75 DPR. System reduced motion removes lens interpolation.
 
@@ -40,7 +40,7 @@ A future faithful GLB implementation can replace the image source with a rendere
 
 See [QA evidence](docs/qa/primary.md), the independent review and [PROJECT_MEMORY.md](PROJECT_MEMORY.md). `?no-webgl` exercises the static artwork fallback; `?missing=jade` exercises asset failure and recovery through another study. These query parameters do not change external state.
 
-Image fidelity is bounded by the supplied concept PNGs. At full ASCII mix, finite glyph resolution cannot preserve every tiny engraved letter; lower the mix or enable the smooth reveal for exact cheek lettering. Physical iPhone/Safari testing is still required before making device-specific guarantees.
+Image fidelity is bounded by the supplied concept PNGs. At full ASCII mix, finite glyph resolution cannot preserve every tiny engraved letter; lower the mix or enable the smooth reveal for exact cheek lettering. Physical iPhone/Safari testing is still required before making device-specific guarantees. The supplied iPhone recording shows the ChatGPT native preview sheet pulling down (its close/share controls move too). Scene touch events now prevent browser default scrolling; the page is fixed and overscroll-contained. This cannot guarantee control over a native host-app sheet recognizer. Open the public URL directly in Safari if the ChatGPT sheet still intercepts dragging. Settings and the separate library retain native scrolling. Two-finger canvas gestures belong to the artwork; browser zoom is not globally disabled.
 
 ## Provenance
 

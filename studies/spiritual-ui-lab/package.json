@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {"build": "node scripts/build.mjs", "test": "node --test tests/*.test.mjs", "check": "node --check src/app.js && node --check src/renderer.js && node --check src/sources.js"}
+  "scripts": {"build": "node scripts/build.mjs", "test": "node --test tests/*.test.mjs", "check": "node --check src/app.js && node --check src/renderer.js && node --check src/sources.js && node --check src/gestures.js && node --check src/plane.js"}
 }
