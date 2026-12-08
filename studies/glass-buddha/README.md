@@ -2,7 +2,7 @@
 
 [Open the public motion study](https://shandao-glass-buddha.thescale.chatgpt.site).
 
-A small gray glass portrait at the center of a rapidly advancing spiral. This independent motion study preserves the original Spiral Sanctum composition and the supplied stone head's frontal likeness. It is separate from Glass Knot, Buddha Core, Still Form, and the main koi site.
+A small gray glass head with no neck, framed by a rapidly advancing spiral that originates at its forehead jewel. This independent motion study preserves the original Spiral Sanctum composition and the supplied stone head's frontal likeness. It is separate from Glass Knot, Buddha Core, Still Form, and the main koi site.
 
 The face is an image-derived shallow relief with a custom glass shader. The shader samples the current rendered spiral for transmission and reflection. It is not a recovered 360-degree head, and the reflections are an artistic approximation rather than physical ray tracing.
 
@@ -20,4 +20,4 @@ Install the locked dependencies with `npm ci`, then `npm test` and `npm run buil
 
 The normal view has no sliders or effect menu. No audio, analytics, accounts, or third-party runtime requests are used by the scene. The font is the system monospace stack; Three.js and the artwork are bundled locally.
 
-See `DESIGN.md`, `ASSETS.md`, `PROJECT_MEMORY.md`, `QA.md`, and `QA-INDEPENDENT.md` for implementation boundaries and actual verification.
+See `DESIGN.md`, `ASSETS.md`, `PROJECT_MEMORY.md`, `QA.md`, and `QA-INDEPENDENT-V2.md` for implementation boundaries and actual verification.

@@ -14,4 +14,12 @@ Tests cover scale, continuous depth recycling, finite relief and first reveal, a
 
 Retrieval names: Glass Buddha, fast spiral head, glass head, velocity spiral. Keep Glass Knot as its own archived direction. The source index and catalog will include this scene; the earlier live visual library is not redeployed merely to add a card.
 
-Public version 1 and phone-sized live entry were verified. `STUDY.json` records the hosted commit and byte hashes; `QA.md` records public input evidence. The full source, preview, asset and review are preserved in this collection under `studies/glass-buddha`.
+## V2: jewel-origin refinement
+
+The user liked the current glass scene and requested the same head without its neck, ears intact, slightly farther back, with the infinite outward spiral aligned exactly to the forehead jewel. They asked to slow the flow slightly to read reflected light more clearly. No logo is requested yet.
+
+Implemented render-time jaw clipping without changing the PNG, image-plane height 2.45→2.25, optical centering of the remaining head, and speed 6.5→4.8 (about 26% slower). A shared anatomical projection anchors the spiral at source pixel (562,535). Pointer movement only affects glass light/refraction, never the spiral's vanishing point. V1 remains in hosted source `72806439bd1c5c7fdc479341fb480b3f9c7ea037` and public GitHub commit `928e904`.
+
+Six tests pass, including neck/ear/chin landmarks and responsive jewel projection. Main browser checks at 390×844 and 320×568 confirm a complete floating head, no scroll, and unchanged spiral-origin coordinates during drag. Independent review and final live verification are recorded in QA.
+
+V2 is public at the same URL. Public version 2, final phone-sized browser input and independent review passed. `STUDY.json` includes V1 metadata as a preserved checkpoint. The code and runtime PNG remain separate from all other studies.

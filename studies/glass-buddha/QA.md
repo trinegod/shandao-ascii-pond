@@ -1,6 +1,6 @@
 # Glass Buddha verification
 
-Date: December 8, 2026. Revision: `glass-buddha-v1`.
+Date: December 8, 2026. The original sections below record V1; the current V2 results follow at the end.
 
 ## Completion criteria
 
@@ -30,10 +30,20 @@ See `QA-INDEPENDENT.md` for separate browser journey evidence. The reviewer conf
 
 Browser viewport testing is not physical iPhone testing. Native Safari multitouch, hardware pinch zoom, thermal behavior, sustained phone frame rate, context-loss recovery, and unsigned-byte fallback appearance have not been exercised on a device. Reviewer sampling in desktop Chrome was roughly 30–34 drawn frames per second at the largest buffer; 60 Hz is only the scheduling cap. No formal flash-analysis certification is claimed. Refraction is a live screen-space artistic approximation on shallow relief, not a full mesh or ray-traced volume.
 
-## Published verification
+V1 public version 1 was verified at https://shandao-glass-buddha.thescale.chatgpt.site from hosted source `72806439bd1c5c7fdc479341fb480b3f9c7ea037`. Its full post-deployment evidence and byte hashes are preserved in public GitHub commit `928e904`. V2 supersedes its neck, scale, origin and speed; earlier input/rendering evidence remains historical.
 
-Public version 1 succeeded at https://shandao-glass-buddha.thescale.chatgpt.site, from hosted source commit `72806439bd1c5c7fdc479341fb480b3f9c7ea037`.
+## V2 — neck removal and jewel origin
 
-The actual public entry was inspected in the in-app browser at 390 × 844. It reported `glass-buddha-v1`, half-float capture, 233px portrait-plane height, and matching document/viewport dimensions. A click added one light wave. Subsequent drag changed gaze to approximately (0.321, -0.275); wave age advanced from 0.184 to 0.550 seconds, time advanced from 11.514 to 11.880, tap count stayed one and scroll stayed (0,0). No console errors or warnings were reported. `evidence/published-phone.png` records the published composition. Viewport override was reset after inspection.
+Observable criteria: same face and ears, no neck or straight stump; slightly smaller centered head; spiral converges at the jewel and flows outward, retaining alignment during drag and responsive resize; flow slowed slightly, current refraction and additive taps preserved.
 
-The independent local exact Studies → public library → Back journey passed on the same runtime files. The live library itself was not redeployed to add a new card; this repository's catalog and index provide the new direct link. Source/build files in this backup match the hosted runtime; this post-deployment QA record and retrieval metadata were added afterward.
+Six Node tests and the production build pass. The added cases check independent image landmarks for retained chin/earlobes and excluded neck, and the jewel's projected screen position across five viewport sizes. The PNG is unchanged.
+
+Primary in-app browser: at 390×844, full image plane is214px high and visible crown-to-chin approximately166px. The complete jaw and earlobes are visible. Runtime origin is UV(0.5049269,0.5122589), or approximately(196.9,411.7) CSS pixels. During actual drag gaze changed to(0.502,-0.382) while both origin coordinates were unchanged, tap count stayed 0 and scroll remained(0,0). At320×568, plane height163.8px, visible head approximately127px, origin UV(0.5045969,0.5139450), complete silhouette and no overflow. Both document dimensions matched their viewports. A 1280×720 desktop inspection also confirmed a complete head, rounded jaw silhouette, intact long earlobes, and the spiral originating at the jewel. The spiral's tight central loops visibly converge at the forehead bead. No warnings/errors returned.
+
+V2 speed is 4.8 rather than 6.5 depth units/second, a 26.15% reduction. Earlier forward ring recycling and retained-wave behavior remain. Independent final review: `QA-INDEPENDENT-V2.md`. Browser emulation does not establish physical-iPhone behavior; prior device, fallback and sustained-performance limitations still apply.
+
+### V2 published entry
+
+Public saved version 2 deployed successfully from hosted source `859a687828ea9d0fc939b62d07bb365da1957c37`. The actual public URL was opened at 390×844 and reported `glass-buddha-v2`, neckMasked=true, speed 4.8, origin UV(0.5049269,0.5122589), and 214px full-plane height. A real click followed by drag produced one ongoing wave (age 0.589s), gaze (0.357,-0.272), unchanged origin, and scroll (0, 0); document dimensions matched viewport. No console warnings/errors. `evidence/published-phone-v2.png` records the updated live composition. Viewport override reset after inspection.
+
+Runtime preview bytes match the hosted build. These publication notes and version metadata were added to the public backup after deployment. Physical iPhone testing is still unverified.

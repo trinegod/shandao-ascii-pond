@@ -1,13 +1,15 @@
+import {headMaskGLSL} from './head-mask.js';
 export const reliefVertex=`varying vec2 artworkUV;varying vec4 clipPosition;varying vec3 surfaceNormal;varying float relief;
 void main(){artworkUV=uv;surfaceNormal=normalize(normalMatrix*normal);relief=position.z;clipPosition=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=clipPosition;}`;
 export const reliefFragment=`
 varying vec2 artworkUV;varying vec4 clipPosition;varying vec3 surfaceNormal;varying float relief;
 uniform sampler2D artwork,environment;uniform vec2 resolution,gaze;uniform float energy,reveal;
+${headMaskGLSL}
 void main(){
- vec4 art=texture2D(artwork,artworkUV);if(art.a<.015)discard;
+ vec4 art=samplePortrait(artworkUV);if(art.a<.015)discard;
  vec2 pixel=vec2(1./1086.,1./1448.)*2.;
- vec4 left=texture2D(artwork,artworkUV-vec2(pixel.x,0.)),right=texture2D(artwork,artworkUV+vec2(pixel.x,0.));
- vec4 low=texture2D(artwork,artworkUV-vec2(0.,pixel.y)),high=texture2D(artwork,artworkUV+vec2(0.,pixel.y));
+ vec4 left=samplePortrait(artworkUV-vec2(pixel.x,0.)),right=samplePortrait(artworkUV+vec2(pixel.x,0.));
+ vec4 low=samplePortrait(artworkUV-vec2(0.,pixel.y)),high=samplePortrait(artworkUV+vec2(0.,pixel.y));
  vec3 lum=vec3(.2126,.7152,.0722);float tone=dot(art.rgb,lum);
  float fringe=step(art.g*1.20,art.r)*step(art.b*1.14,art.r)*(1.-smoothstep(.80,.995,art.a));vec3 stone=mix(art.rgb,vec3(tone),fringe)*vec3(.97,.98,1.);
  vec2 detail=vec2(dot(left.rgb-right.rgb,lum),dot(low.rgb-high.rgb,lum));

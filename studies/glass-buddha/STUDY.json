@@ -1,19 +1,40 @@
 {
   "id": "glass-buddha",
   "title": "Glass Buddha",
-  "revision": "glass-buddha-v1",
+  "revision": "glass-buddha-v2",
   "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
   "access": "public",
   "site_project_id": "appgprj_6b17c6b044088191bcebe91f1796c2db",
-  "hosted_source_commit": "72806439bd1c5c7fdc479341fb480b3f9c7ea037",
-  "saved_version": 1,
+  "hosted_source_commit": "859a687828ea9d0fc939b62d07bb365da1957c37",
+  "saved_version": 2,
   "date": "2026-12-08",
   "assets": "User-supplied stone portrait on image-derived shallow relief; original Shandao spiral; bundled Three.js (MIT).",
   "preview_sha256": {
-    "app.js": "db133aad092d11028d6c1e96e6e8a94d38c59127ed8b10a2d605dffac8104970",
+    "app.js": "7a238a23f3ccb00f69fd90e46ba7297107c478ebb04f90897013631645668810",
     "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
     "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
-    "index.html": "49ccba7f1b3d4a9f222cd36389535f68a5c644b1d12b777845798912cf38053e",
+    "index.html": "61319f14080bcab0b7526994d9fe7aaffd583a0b68f072747259b6c48da61533",
     "style.css": "687697aab7035b30cbf1194471fe99171ec77746d900f8df49841dbf7e32342f"
-  }
+  },
+  "previous_versions": [
+    {
+      "id": "glass-buddha",
+      "title": "Glass Buddha",
+      "revision": "glass-buddha-v1",
+      "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
+      "access": "public",
+      "site_project_id": "appgprj_6b17c6b044088191bcebe91f1796c2db",
+      "hosted_source_commit": "72806439bd1c5c7fdc479341fb480b3f9c7ea037",
+      "saved_version": 1,
+      "date": "2026-12-08",
+      "assets": "User-supplied stone portrait on image-derived shallow relief; original Shandao spiral; bundled Three.js (MIT).",
+      "preview_sha256": {
+        "app.js": "db133aad092d11028d6c1e96e6e8a94d38c59127ed8b10a2d605dffac8104970",
+        "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+        "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
+        "index.html": "49ccba7f1b3d4a9f222cd36389535f68a5c644b1d12b777845798912cf38053e",
+        "style.css": "687697aab7035b30cbf1194471fe99171ec77746d900f8df49841dbf7e32342f"
+      }
+    }
+  ]
 }

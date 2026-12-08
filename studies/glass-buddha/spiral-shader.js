@@ -2,7 +2,7 @@ import {RING_COUNT,FIRST_RING,RADIUS,DECAY,MAX_WAVES} from './model.js';
 export const vertex=`varying vec2 screenUV;void main(){screenUV=uv;gl_Position=vec4(position.xy,1.,1.);}`;
 export const fragment=`
 varying vec2 screenUV;
-uniform vec4 olderRings[28];uniform float energy;uniform vec2 resolution;uniform float travel;uniform float turn;uniform float clock;uniform vec2 gaze;uniform vec2 waves[${MAX_WAVES}];uniform float still;uniform vec4 rings[${RING_COUNT}];
+uniform vec4 olderRings[28];uniform float energy;uniform vec2 resolution;uniform vec2 portalOrigin;uniform float travel;uniform float turn;uniform float clock;uniform vec2 gaze;uniform vec2 waves[${MAX_WAVES}];uniform float still;uniform vec4 rings[${RING_COUNT}];
 
 const float TAU=6.28318530718;
 mat2 rotate(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -10,12 +10,11 @@ float primitiveEdge(float x,float width){return width*sign(x)*(1.-exp(-abs(x)/wi
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 void main(){
  float side=min(resolution.x,resolution.y);
- vec2 p=(screenUV-.5)*resolution/side;
- p-=gaze*.018;
+ vec2 p=(screenUV-portalOrigin)*resolution/side;
  float pixel=1./side;
  // Near-black plum depth; a restrained cool atmosphere separates the filaments.
  vec3 color=vec3(.006,.005,.011)+vec3(.009,.012,.016)*exp(-length(p)*1.7);
- float origin=length(p-vec2(.015,-.018));
+ float origin=length(p);
  color+=vec3(.05,.022,.014)*exp(-origin*19.);
  for(int i=0;i<${RING_COUNT};i++){
   float depth=float(i+${FIRST_RING})-travel;

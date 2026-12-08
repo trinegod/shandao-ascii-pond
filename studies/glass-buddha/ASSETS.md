@@ -6,3 +6,5 @@
 - No Polyfork mesh, external environment map, stock portrait, model-generation service, or additional artwork is used.
 
 The user's public-portfolio authorization covers this study and the supplied portrait. It does not establish a separate stock-art resale license or a claim to exclusive ownership. Reference videos and private conversation attachments are not copied into the public repository.
+
+V2 preserves the PNG byte for byte. `head-mask.js` clips the neck only during scene rendering along an authored curved jawline; the ear alpha, facial pixels and source dimensions are retained. No new bitmap generation was used.
