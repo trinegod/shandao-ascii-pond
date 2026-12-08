@@ -210,6 +210,21 @@
       "title": "Glass Knot",
       "concept_use": "Material and interaction study",
       "description": "A small turning glass knot refracts the original spiral. Drag to inspect; taps add independent light waves. No head or eclipse disk."
+    },
+    {
+      "id": "glass-buddha",
+      "aliases": [
+        "fast spiral head",
+        "glass head",
+        "velocity spiral"
+      ],
+      "source": "studies/glass-buddha",
+      "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
+      "access": "public",
+      "revision": "glass-buddha-v1",
+      "title": "Glass Buddha",
+      "concept_use": "Refractive motion study",
+      "description": "A small gray portrait refracts a rapidly advancing spiral. Image-derived shallow relief preserves the supplied face; taps add independent light waves."
     }
   ],
   "library_url": "https://shandao-still-form.thescale.chatgpt.site/library/"
