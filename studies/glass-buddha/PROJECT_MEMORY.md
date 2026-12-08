@@ -45,3 +45,13 @@ The user supplied and approved the wide charcoal cracked-stone 山SD道 mark, en
 Implemented a transparent image-derived mark with three panels, bottom-hinged entrance, localized light slash, small cut displacement and damped recoil. Once settled it does not repeat the entrance; tap energy only adds to the existing live light/pressure response. The mark samples current spiral radiance with GGX dielectric stone relighting and stays foreground while the head stays behind the spiral. Preserve V3 at hosted source c376139c38e0ba09d97a12da5f56eb6979c76d3d and public commit 9398fce. No other study is changed.
 
 The logo is not a full 3D sculpture; panel transforms and image-derived normals approximate dimensionality. Its original image already contains a cut band. We animate this band rather than claiming to reconstruct missing uncut surfaces. Asset provenance and the extraction prompt are in ASSETS.md; verification is in QA.md and QA-INDEPENDENT-V4.md. The dark shrine doorway remains a future separate concept.
+
+## V5: higher mark and laser-created cut — December 8, 2026
+
+The user requested a slightly higher logo, closer to the head. They correctly pointed out that the V4 artwork already looked cracked and wanted the cut to be caused by a compact visible laser. They preferred the laser direction over a tap-to-break alternative and asked about helpful repositories and environmental detail.
+
+Implemented a new intact stone asset, with no baked horizontal band or fracture lines, and raised the same-size mark32px at390×844. After the upward hinge, the intact mark holds briefly; a localized one-second laser pass progressively creates the seam, with contact sparks and cooling heat. Only afterward does the lower portion shift. Existing taps never restart the entrance or laser. Small bounded contact debris supplies environmental detail without a new background object.
+
+V4 remains preserved at public Git commit c22e91c and hosted source dd2fa4ce2380e49c85d3a490210d72773cde3ebd. Current implementation is image-based procedural cutting, not a volumetric fracture simulation. Twelve tests pass; actual entry and review results are in QA.md and QA-INDEPENDENT-V5.md. Research references and the decision to keep the existing Three.js runtime are in RESEARCH-LASER.md.
+
+V5 published as Sites version5, source `2dc17d3807f5fcc17e337ac1af510a129d9c654f`, on December8,2026. Independent review and actual public entry/tap/drag check passed. Final QA evidence is in this public collection copy. User requested keeping the environment as-is for this pass. No extra environmental objects were added.

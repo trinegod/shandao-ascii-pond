@@ -75,3 +75,25 @@ Independent review of final code found no blocker. Chrome extension browser (chi
 ### V4 publication check
 
 Public Sites version4, hosted source `dd2fa4ce2380e49c85d3a490210d72773cde3ebd`, deployed successfully on December8,2026. The actual public URL was opened in the in-app browser at390×844. Entry reached rest with cut1, rotation0 and the complete foreground logo in the expected bounds. A tap followed by a downward drag left logo age11.715, stage rest, one active wave age0.533, gaze(.436,-.664), fixed jewel origin and scroll0. No errors/warnings returned. Clean evidence: `evidence/published-phone-v4.jpg`. Viewport override reset. This was browser emulation, not a physical phone test.
+
+## V5 — intact-to-cut correction
+
+Criteria: same-size mark slightly higher, visibly uncut before the laser, cut appears only behind the contact, tiny local sparks/heat, slight separation only after the full pass, existing head/spiral and tap continuity preserved.
+
+Twelve Node tests and production build pass. New tests independently assert that the cut is zero across the word before arrival, material ahead of the tip remains uncut, material behind it is cut, and lower-fragment movement waits until the entire pass is complete. Previous silhouette, origin, additive-wave, viewport-fit and reduced-motion tests still pass.
+
+Primary in-app browser at390×844, local http://127.0.0.1:4325/:
+
+- Actual natural entry at logo age2.481 seconds: stage intact, rotation0, cutLeft/cutMiddle/cutRight all0. Screenshot visibly shows continuous stone and no baked horizontal split.
+- At age3.662: stage laser, overall progress.412, cutLeft1, cutMiddle0, cutRight0. Screenshot shows a localized bright contact over the left/middle lettering, with a new seam behind it and complete stone ahead.
+- After completion, the lower half visibly shifts slightly while the upper half holds; the bright contact disappears and leaves a dark seam. It stays below the head, with no clipping or white rectangle.
+- New bounds x95.12–294.88,y544.71–611.29 versus V4 y577.03–643.65: approximately32.3px higher, same width. Head plane214px, speed4.1 and jewel origin(.5049269,.5122589) remain unchanged.
+- No console errors/warnings in the observed entry and completion. Evidence: evidence/logo-intact-v5.jpg and evidence/logo-cutting-v5.jpg.
+
+Independent review is recorded separately in QA-INDEPENDENT-V5.md. These browser checks do not establish physical iPhone/Safari behavior or thermal performance. The laser is a procedural image effect, not physical material simulation.
+
+Independent final review found no blocker. Actual entry, partial cutting and settled state were inspected at 390×844 and 320×568; short 844×390 and desktop 1440×900 layouts also fit. A real tap during cutting left the clock advancing at age3.974, with cut probes1/1/0. Two later taps accumulated waves1→2 while logo age advanced16.562→17.613 and stage remained rest. Drag, keyboard focus/Home/ArrowRight/Space, still mode and return navigation passed without scrolling. Console was empty. The small contact is visibly localized; individual sparks are tiny, not a prominent spark shower. Source disposal and finite particle lifetimes were reviewed. See QA-INDEPENDENT-V5.md for measurements and limits.
+
+### V5 publication check
+
+Public Sites version5, hosted source `2dc17d3807f5fcc17e337ac1af510a129d9c654f`, deployed successfully December8,2026 at23:28:49UTC. The actual public URL was opened in the in-app browser at390×844. Natural entry was visually intact at age2.430 with all cut probes0. After a reload and a real tap during the laser, age3.781, progress.531 and cut probes1/1/0 showed an uninterrupted progressive cut and one active wave. The screenshot showed the new left-side seam and bright local contact while the right end remained whole. A subsequent drag reached age13.630, stage rest, cut probes1/1/1, gaze(.414,-.658), unchanged origin and scroll0. No errors or warnings returned. Evidence: `evidence/published-phone-v5.jpg`. Viewport override reset; published tab retained. These are browser-emulation checks, not physical iPhone testing.

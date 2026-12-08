@@ -8,7 +8,7 @@ test('logo waits, hinges up, slashes once, and remains settled as light energy c
  assert.ok(logoPose(FOLD_START).rotationX<-1.4);
  assert.ok(Math.abs(logoPose(FOLD_END).rotationX)<1e-12);
  assert.ok(logoPose((SLASH_START+SLASH_END)/2).slash>0);
- for(const age of [4,6,100,10000])for(const energy of [0,.4,1,10]){
+ for(const age of [6,8,100,10000])for(const energy of [0,.4,1,10]){
   const pose=logoPose(age,energy);assert.equal(pose.stage,'rest');assert.equal(pose.slash,-1);assert.equal(pose.cut,1);assert.ok(Math.abs(pose.rotationX)<1e-12);
   assert.ok(Math.abs(pose.x)<.012&&Math.abs(pose.y)<.016&&Math.abs(pose.rotationZ)<.004);
  }

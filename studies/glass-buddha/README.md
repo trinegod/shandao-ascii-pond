@@ -6,7 +6,7 @@ A small gray glass head with no neck, sitting behind the approaching strands of 
 
 The face is an image-derived shallow relief with a custom glass shader. The shader samples the current rendered spiral for transmission and reflection. It is not a recovered 360-degree head, and the reflections are an artistic approximation rather than physical ray tracing.
 
-A small foreground **山SD道** stone mark hinges upward beneath the face, catches a brief slash of light, then rests with slight pressure movement. Its rough-surface relighting samples the live spiral. It is layered image artwork with physically based shading terms, not a full stone mesh.
+A small foreground **山SD道** stone mark hinges upward beneath the face, begins intact, is cut left to right by a small moving laser, then settles with slight pressure movement. Its rough-surface relighting samples the live spiral. It is layered image artwork with physically based shading terms, not a full stone mesh.
 
 ## Run
 
@@ -22,4 +22,6 @@ Install the locked dependencies with `npm ci`, then `npm test` and `npm run buil
 
 The normal view has no sliders or effect menu. No audio, analytics, accounts, or third-party runtime requests are used by the scene. The font is the system monospace stack; Three.js and the artwork are bundled locally.
 
-See `DESIGN.md`, `ASSETS.md`, `PROJECT_MEMORY.md`, `QA.md`, and `QA-INDEPENDENT-V4.md` for implementation boundaries and actual verification.
+See `DESIGN.md`, `ASSETS.md`, `PROJECT_MEMORY.md`, `QA.md`, and `QA-INDEPENDENT-V5.md` for implementation boundaries and actual verification.
+
+Laser/VFX repository assessment and implementation choice: [RESEARCH-LASER.md](RESEARCH-LASER.md).

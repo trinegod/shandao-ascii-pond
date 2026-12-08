@@ -32,7 +32,7 @@ Check the entry itself, not just a still image: recognizable small gray face, un
 
 V3 follows the explicit clean-screen request: the Studies anchor and its CSS are removed. Browser Back remains the exit; do not add another visible menu or control. The head framing, original artwork, neck mask and jewel anchor remain unchanged.
 
-## V4: foreground stone mark
+## V4: foreground stone mark (historical)
 
 The user selected the supplied cracked stone 山SD道 lettering. A transparent cutout is layered below the head, centered at y=-1.98 with a width of 2.10 world units. On a 390×844 viewport its image plane is approximately 200×67 CSS pixels, beneath the face and inside the marked open region. It renders in front of the spiral; the spiral is not globally displaced to make a gap.
 
@@ -41,3 +41,15 @@ One image supplies three horizontal panels. The bottom-hinged entrance starts 0.
 The mark samples the same completed spiral capture as the head. Relighting uses dielectric Cook–Torrance response (GGX, Schlick Fresnel, Smith visibility), broad roughness on the stone and sharper response near contours. Approximate normals come from image detail and alpha gradients. Live sampled radiance carries the spiral's copper, violet and teal, including tap waves. The source already contains baked lighting, and the capture is a screen-space approximation rather than a spherical light probe; this is not physically exact, newly sculpted or ray-traced geometry. Three thin image panels plus one localized accent plane add four draw calls, with no new capture target.
 
 Reduced motion shows the fully assembled mark immediately with no fold, slash, drift or pressure traces. The existing gesture model, head artwork and jaw mask, speed, camera and jewel-origin projection remain unchanged.
+
+## V5: intact stone and progressive laser (current)
+
+The user found the baked-in split in V4 unconvincing and asked for an intact starting mark and visible laser cutting it in real time. The new approved-direction asset `shandao-stone-intact.png` repairs the raised band and fracture lines while retaining the stone palette and 山SD道 layout. The old V4 asset stays in source history; it is no longer deployed.
+
+The width remains2.10 world units. Center y moves from-1.98 to-1.64, approximately32CSS pixels higher at390×844. The head, spiral origin, speed and interaction model remain unchanged. The mark still sits below the head, foreground to the passing strands.
+
+It hinges up as before, stays visibly intact from2.35 to3.25 seconds, then a compact cutting contact travels left to right from3.25 to4.25. A shared `laser-model.js` defines timing and cut progress for the CPU diagnostics and all shaders. The alpha kerf and char/heat appear only behind the contact. Before laser arrival, the actual artwork and shader both have no horizontal split. After the full pass, the lower half moves slightly right and down; a short damped recoil settles it. Heat cools to a dark seam.
+
+The laser is localized to the mark. A forty-slot Three.js Points burst emits tiny, short-lived sparks from actual opaque contact positions; glyph holes suppress emission. No new full-screen effect, audio, distant beam, or unrelated environmental object is introduced. Existing moving rough-stone reflections and bounded idle/tap pressure remain. A single logo plane, one small glow plane and one point draw replace V4's four logo-related draws.
+
+The image-derived rough-surface lighting remains an artistic screen-space approximation with physically based shading terms. The procedural cut does not claim to simulate stone fracture thermodynamics or unseen geometry. Still mode presents the finished cut mark immediately with no laser or particles.

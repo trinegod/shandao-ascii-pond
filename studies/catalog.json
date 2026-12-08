@@ -221,10 +221,10 @@
       "source": "studies/glass-buddha",
       "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
       "access": "public",
-      "revision": "glass-buddha-v4",
+      "revision": "glass-buddha-v5",
       "title": "Glass Buddha",
       "concept_use": "Refractive motion study",
-      "description": "A small gray glass head behind a jewel-aligned spiral, with a foreground stone 山SD道 mark that folds upward, catches a light slash and reflects the live spiral. Additive tap waves do not reset the entrance."
+      "description": "A small gray glass head behind a jewel-aligned spiral. A raised foreground 山SD道 stone mark folds upward intact, is progressively cut by a local laser, and reflects the live spiral. Taps add light without restarting the sequence."
     }
   ],
   "library_url": "https://shandao-still-form.thescale.chatgpt.site/library/"
