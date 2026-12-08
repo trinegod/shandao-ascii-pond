@@ -2,7 +2,7 @@
 
 ## Intended experience
 
-The visitor immediately sees the original spiral moving rapidly toward them, around a small, stable, gray glass face. The visible head occupies roughly a fifth of a portrait phone's height and must never dominate the whole screen. Preserve the crown, brows, narrow eyes, forehead jewel, long pierced ears, curved jawline, and cracked surface of the approved portrait. No new sculpted likeness, glass knot, black sun disk, typography sculpture, or extra focal object.
+The visitor immediately sees the original spiral moving rapidly toward them, around a small, stable, gray glass face. The visible head occupies roughly a fifth of a portrait phone's height and must never dominate the whole screen. Preserve the crown, brows, narrow eyes, forehead jewel, long pierced ears, curved jawline, and cracked surface of the approved portrait. No new sculpted likeness, glass knot, or black sun disk. V4 adds the explicitly selected foreground stone 山SD道 mark beneath the head.
 
 ## Composition and rendering
 
@@ -31,3 +31,13 @@ System reduced motion and the explicit still query stop automatic travel. Visibi
 Check the entry itself, not just a still image: recognizable small gray face, uninterrupted forward travel, live distorted light, no tap resets, no scrolling, no visible Studies link or scene UI, visible keyboard focus, and no exposed cutout rectangle. Inspect regular and short mobile viewports as well as desktop. Report browser emulation separately from physical iPhone results.
 
 V3 follows the explicit clean-screen request: the Studies anchor and its CSS are removed. Browser Back remains the exit; do not add another visible menu or control. The head framing, original artwork, neck mask and jewel anchor remain unchanged.
+
+## V4: foreground stone mark
+
+The user selected the supplied cracked stone 山SD道 lettering. A transparent cutout is layered below the head, centered at y=-1.98 with a width of 2.10 world units. On a 390×844 viewport its image plane is approximately 200×67 CSS pixels, beneath the face and inside the marked open region. It renders in front of the spiral; the spiral is not globally displaced to make a gap.
+
+One image supplies three horizontal panels. The bottom-hinged entrance starts 0.65 seconds after the asset is ready and finishes at 2.35 seconds. A 0.42-second localized slash begins at 2.65 seconds, with a slight shift of the existing cut band and damped recoil. The picture already depicts a sliced stone mark; this animation does not reconstruct a seamless uncut volume or newly exposed fracture surfaces. Afterward, slow subpixel drift and bounded pressure traces hold it in place. The reveal age is separate from interaction energy; taps never restart it.
+
+The mark samples the same completed spiral capture as the head. Relighting uses dielectric Cook–Torrance response (GGX, Schlick Fresnel, Smith visibility), broad roughness on the stone and sharper response near contours. Approximate normals come from image detail and alpha gradients. Live sampled radiance carries the spiral's copper, violet and teal, including tap waves. The source already contains baked lighting, and the capture is a screen-space approximation rather than a spherical light probe; this is not physically exact, newly sculpted or ray-traced geometry. Three thin image panels plus one localized accent plane add four draw calls, with no new capture target.
+
+Reduced motion shows the fully assembled mark immediately with no fold, slash, drift or pressure traces. The existing gesture model, head artwork and jaw mask, speed, camera and jewel-origin projection remain unchanged.

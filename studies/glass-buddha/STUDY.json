@@ -1,19 +1,20 @@
 {
   "id": "glass-buddha",
   "title": "Glass Buddha",
-  "revision": "glass-buddha-v3",
+  "revision": "glass-buddha-v4",
   "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
   "access": "public",
   "site_project_id": "appgprj_6b17c6b044088191bcebe91f1796c2db",
-  "hosted_source_commit": "c376139c38e0ba09d97a12da5f56eb6979c76d3d",
-  "saved_version": 3,
+  "hosted_source_commit": "dd2fa4ce2380e49c85d3a490210d72773cde3ebd",
+  "saved_version": 4,
   "date": "2026-12-08",
-  "assets": "User-supplied stone portrait on image-derived shallow relief; original Shandao spiral; bundled Three.js (MIT).",
+  "assets": "User-supplied stone head on shallow glass relief; user-selected stone 山SD道 logo extracted with built-in image_gen; original Shandao spiral; bundled Three.js (MIT).",
   "preview_sha256": {
-    "app.js": "8906523517dca022afa8e310214f77a635a9785dbec6bb148bc9ea1ab263a55e",
+    "app.js": "cfa7e4596f2b56a81922423cfaf7a2749db2d1806ea5f4bd606c2c44f0d3a9ac",
     "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "assets/shandao-stone-mark.png": "e611e1adbc80f4315999c25ff04d6a86f1f00714eea31a6e43e919c5271f694b",
     "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
-    "index.html": "a28f489083ec7256e4fc015073288a91c0bea4fdfda1960648ff4578a4a76843",
+    "index.html": "3e9783da7d7f73715ef46b397662da17c4a0ee2ac7cef52f3d66fac995a5ffd3",
     "style.css": "1520191ecf498b1488af305106d8a15bf0598d426a490285a98ecf0c3971bfd0"
   },
   "previous_versions": [
@@ -53,6 +54,25 @@
         "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
         "index.html": "61319f14080bcab0b7526994d9fe7aaffd583a0b68f072747259b6c48da61533",
         "style.css": "687697aab7035b30cbf1194471fe99171ec77746d900f8df49841dbf7e32342f"
+      }
+    },
+    {
+      "id": "glass-buddha",
+      "title": "Glass Buddha",
+      "revision": "glass-buddha-v3",
+      "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
+      "access": "public",
+      "site_project_id": "appgprj_6b17c6b044088191bcebe91f1796c2db",
+      "hosted_source_commit": "c376139c38e0ba09d97a12da5f56eb6979c76d3d",
+      "saved_version": 3,
+      "date": "2026-12-08",
+      "assets": "User-supplied stone portrait on image-derived shallow relief; original Shandao spiral; bundled Three.js (MIT).",
+      "preview_sha256": {
+        "app.js": "8906523517dca022afa8e310214f77a635a9785dbec6bb148bc9ea1ab263a55e",
+        "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+        "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
+        "index.html": "a28f489083ec7256e4fc015073288a91c0bea4fdfda1960648ff4578a4a76843",
+        "style.css": "1520191ecf498b1488af305106d8a15bf0598d426a490285a98ecf0c3971bfd0"
       }
     }
   ]

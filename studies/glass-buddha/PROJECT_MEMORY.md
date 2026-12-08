@@ -30,4 +30,18 @@ Implemented foreground filament coverage in the existing capture alpha, composit
 
 V2 is preserved at hosted source `859a687828ea9d0fc939b62d07bb365da1957c37` and public commit `331fd56`. V3 browser review and current limits are in QA.md and QA-INDEPENDENT-V3.md.
 
-V3 public publication and the final phone-sized entry check passed. The scene has no visible navigation UI as requested. The same public URL serves V3; earlier metadata and build hashes are preserved in STUDY.json and Git history.
+## Pending logo direction — hold for mood board, December 8, 2026
+
+The user approved V3 and explicitly asked to hold off on changes while they prepare logo mood boards. The proposed mark is exactly `山SD道`: 山, stylized Latin SD, then 道. Position it in the marked lower-center open space beneath the head, clear of the head and spiral path. The moving spiral light should still reflect/refract across the mark. Typography, material, and final placement await the user's selected mood board; do not implement or publish this direction yet.
+
+The annotated phone screenshot is preserved privately outside the public repository at `../private-references/glass-buddha/2026-12-08-logo-placement.jpg` (relative to the repository root). Original attachment: `/tmp/codex-remote-attachments/01a21f22-a1f0-7730-99d3-4e8f62d171ca/D54267E6-A4C2-488E-BA09-3AE72AAEDB0A/1-Photo-1.jpg`. Do not publish the reference automatically.
+
+Future separate concept: a dark shrine doorway slowly opening with god rays. Keep it as a future direction, not a current implementation task. This update records intent only; the approved scene remains unchanged.
+
+## V4: selected stone 山SD道 — implemented, December 8, 2026
+
+The user supplied and approved the wide charcoal cracked-stone 山SD道 mark, ending the previous hold. They requested modest size in the previously marked lower-center space, folding upward into view, a quick swish/cut gesture, and restrained pressure movement while staying anchored. They additionally asked for physically convincing reflection based on the stone and actual passing spiral light.
+
+Implemented a transparent image-derived mark with three panels, bottom-hinged entrance, localized light slash, small cut displacement and damped recoil. Once settled it does not repeat the entrance; tap energy only adds to the existing live light/pressure response. The mark samples current spiral radiance with GGX dielectric stone relighting and stays foreground while the head stays behind the spiral. Preserve V3 at hosted source c376139c38e0ba09d97a12da5f56eb6979c76d3d and public commit 9398fce. No other study is changed.
+
+The logo is not a full 3D sculpture; panel transforms and image-derived normals approximate dimensionality. Its original image already contains a cut band. We animate this band rather than claiming to reconstruct missing uncut surfaces. Asset provenance and the extraction prompt are in ASSETS.md; verification is in QA.md and QA-INDEPENDENT-V4.md. The dark shrine doorway remains a future separate concept.

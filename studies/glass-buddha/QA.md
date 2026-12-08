@@ -38,15 +38,9 @@ Observable criteria: same face and ears, no neck or straight stump; slightly sma
 
 Six Node tests and the production build pass. The added cases check independent image landmarks for retained chin/earlobes and excluded neck, and the jewel's projected screen position across five viewport sizes. The PNG is unchanged.
 
-Primary in-app browser: at 390×844, full image plane is214px high and visible crown-to-chin approximately166px. The complete jaw and earlobes are visible. Runtime origin is UV(0.5049269,0.5122589), or approximately(196.9,411.7) CSS pixels. During actual drag gaze changed to(0.502,-0.382) while both origin coordinates were unchanged, tap count stayed 0 and scroll remained (0, 0). At320×568, plane height163.8px, visible head approximately127px, originUV(0.5045969,0.5139450), complete silhouette and no overflow. Both document dimensions matched their viewports. A1280×720 desktop inspection also confirmed a complete head, rounded jaw silhouette, intact long earlobes, and the spiral originating at the jewel. The spiral's tight central loops visibly converge at the forehead bead. No warnings/errors returned.
+Primary in-app browser: at390×844, full image plane is214px high and visible crown-to-chin approximately166px. The complete jaw and earlobes are visible. Runtime origin is UV(0.5049269,0.5122589), or approximately(196.9,411.7) CSS pixels. During actual drag gaze changed to(0.502,-0.382) while both origin coordinates were unchanged, tap count stayed 0 and scroll remained (0, 0). At320×568, plane height163.8px, visible head approximately127px, originUV(0.5045969,0.5139450), complete silhouette and no overflow. Both document dimensions matched their viewports. A1280×720 desktop inspection also confirmed a complete head, rounded jaw silhouette, intact long earlobes, and the spiral originating at the jewel. The spiral's tight central loops visibly converge at the forehead bead. No warnings/errors returned.
 
 V2 speed is4.8 rather than6.5 depth units/second, a26.15% reduction. Earlier forward ring recycling and retained-wave behavior remain. Independent final review: `QA-INDEPENDENT-V2.md`. Browser emulation does not establish physical-iPhone behavior; prior device, fallback and sustained-performance limitations still apply.
-
-### V2 published entry
-
-Public saved version 2 deployed successfully from hosted source `859a687828ea9d0fc939b62d07bb365da1957c37`. The actual public URL was opened at 390×844 and reported `glass-buddha-v2`, neckMasked=true, speed 4.8, origin UV(0.5049269,0.5122589), and 214px full-plane height. A real click followed by drag produced one ongoing wave (age 0.589s), gaze (0.357,-0.272), unchanged origin, and scroll (0, 0); document dimensions matched viewport. No console warnings/errors. `evidence/published-phone-v2.png` records the updated live composition. Viewport override reset after inspection.
-
-Runtime preview bytes match the hosted build. These publication notes and version metadata were added to the public backup after deployment. Physical iPhone testing is still unverified.
 
 ## V3 — foreground layering and clean screen
 
@@ -58,8 +52,26 @@ Primary in-app browser checks: 390×844 and 320×568 show the complete neck-free
 
 Independent review is recorded in QA-INDEPENDENT-V3.md. The prior device/performance limitations remain: these are browser viewport and mouse/keyboard checks, not physical iPhone tests or a new sustained-performance benchmark.
 
-### V3 published entry
+## V4 — foreground stone mark
 
-Public saved version 3 succeeded from hosted source `c376139c38e0ba09d97a12da5f56eb6979c76d3d`. The actual public entry was inspected at 390×844: no visible links, complete neck-free head, undistorted foreground filaments, and softer cheek planes. Runtime reported v3, speed 4.1, foregroundSpiral=true, cheekBendScale=.38, and unchanged jewel origin (.5049269,.5122589). Click then drag produced one continuing wave (age .768s), gaze (.388,-.294), no accidental extra tap, and scroll (0, 0). Document dimensions matched viewport; no console warnings/errors. Screenshot: `evidence/published-phone-v3.png`. Viewport reset after inspection.
+Observable criteria: the selected 山SD道 mark sits below the head at modest size, with open negative spaces and no white rectangle. It hinges upward once, catches a localized slash and recoil, then remains anchored with restrained movement. Live rough-stone relighting follows the spiral; gestures never restart the reveal. Original head silhouette, jewel origin, speed and no-scroll input remain intact.
 
-These are browser-size checks, not physical iPhone testing. Public backup runtime and preview files match the deployed build; this evidence was added after native publication.
+Nine Node tests pass (six existing scene/input tests and three logo checks covering one-time entrance, bounded idle/tap motion, immediate still-mode completion, and viewport fit). Production build passes. Tests do not establish visual quality by themselves.
+
+Primary local browser evidence, in-app browser at http://127.0.0.1:4325/:
+
+- 390×844: image-plane bounds x95.12–294.88, y577.03–643.65, approximately200×67px. Stone mark is visibly centered below the head with no overlap, transparent negative spaces, no white border or rectangle. Original head plane214px high, originUV(.5049269,.5122589), speed4.1 and foregroundSpiral=true.
+- 320×568: bounds x83.54–236.46, y402.69–453.68, approximately153×51px, within viewport with visible separation from the head. Document dimensions exactly320×568, scroll0. After viewport resize settled, the full scene filled the viewport correctly.
+- Entry was reloaded and observed at logo age0.782 (folding, rotationX=-1.4546) and2.701 (slash), followed by settled lettering. The image stays opaque during the dimensional hinge; no full logo flashes before the entrance.
+- A real tap adds light while logo remains rest/cut1. Subsequent drag changed gaze to(.455,-.678) with origin unchanged, tap count unchanged, no scrolling and logo age increasing22.341→22.908. Very rapid taps within the existing0.42s debounce are intentionally ignored. Independent review checks a spaced pair.
+- No browser console warnings or errors in these inspected journeys.
+
+Lighting uses physically based dielectric terms on image-derived normal estimates with screen-space scene sampling. It is not full-volume physical refraction or recovered geometry. The selected image already depicts a cut band; the entrance shifts that band, rather than inventing previously invisible fracture surfaces. Physical iPhone/Safari, multitouch, thermal performance, byte-render-target fallback and formal flash-analysis remain untested.
+
+Independent review: QA-INDEPENDENT-V4.md. Publication evidence is recorded after deployment.
+
+Independent review of final code found no blocker. Chrome extension browser (child IAB access unavailable):390×844,320×568,844×390 and1440×900. Two spaced taps changed active waves1→2 while oldest age advanced0.383→1.351 seconds and logo age16.872→17.840, with stage=rest throughout. Drag retained scroll0 and stable origin; visible keyboard focus, Home/ArrowRight/Space, reduced-motion query, and Back/Forward passed. Fold/slash and warm rough-stone highlights were visually checked, with no white rectangle or console errors/warnings. These are desktop-browser viewport tests, not physical-device tests.
+
+### V4 publication check
+
+Public Sites version4, hosted source `dd2fa4ce2380e49c85d3a490210d72773cde3ebd`, deployed successfully on December8,2026. The actual public URL was opened in the in-app browser at390×844. Entry reached rest with cut1, rotation0 and the complete foreground logo in the expected bounds. A tap followed by a downward drag left logo age11.715, stage rest, one active wave age0.533, gaze(.436,-.664), fixed jewel origin and scroll0. No errors/warnings returned. Clean evidence: `evidence/published-phone-v4.jpg`. Viewport override reset. This was browser emulation, not a physical phone test.

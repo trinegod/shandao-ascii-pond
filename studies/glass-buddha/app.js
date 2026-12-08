@@ -4,20 +4,32 @@ import {reliefVertex,reliefFragment,displayFragment} from './glass-shader.js';
 import {ringAt,bufferSize,createWaves,RING_COUNT,FIRST_RING} from './model.js';
 import {flightAt,composition,reliefDepth,easedReveal,SPEED,HEAD_HEIGHT,HEAD_ASPECT} from './flight-model.js';
 import {createTapGesture} from './tap-gesture.js';
+import {LOGO_WIDTH,LOGO_HEIGHT,LOGO_Y,logoPose,logoBounds} from './logo-model.js';
+import {logoVertex,logoFragment,swishFragment} from './logo-shader.js';
 const canvas=document.querySelector('#scene'),failure=document.querySelector('#failure'),status=document.querySelector('#status');
 const media=matchMedia('(prefers-reduced-motion: reduce)'),forced=new URLSearchParams(location.search).get('motion')==='still',isStill=()=>forced||media.matches;
 const spiralScene=new T.Scene(),scene=new T.Scene(),screenCamera=new T.Camera(),camera=new T.OrthographicCamera(-3,3,4,-4,.1,20);camera.position.z=8;
 const waves=createWaves(),gesture=createTapGesture(),gaze=new T.Vector2(),target=new T.Vector2(),rings=Array.from({length:RING_COUNT},()=>new T.Vector4()),older=Array.from({length:RING_COUNT},()=>new T.Vector4()),waveUniforms=Array.from({length:8},()=>new T.Vector2());
 const uniforms={resolution:{value:new T.Vector2()},portalOrigin:{value:new T.Vector2(.5,.5)},travel:{value:0},turn:{value:0},clock:{value:0},gaze:{value:gaze},waves:{value:waveUniforms},rings:{value:rings},olderRings:{value:older},still:{value:0},energy:{value:0}};
 let renderer,capture,spiral,backdrop,portrait,portraitTexture,portraitMaterial,raf=0,last=0,lastPaint=0,time=0,lastExposureTime=0,frameInterval=1/60,frames=0,taps=0,ready=false,dead=false,lost=false,headReadyAt=-1,layout;
+let logo,logoTexture,logoMaterial,swishMaterial,logoReadyAt=-1;const logoPieces=[];
 const pointers=new Set();let multi=false;
 function paint(){
  if(!ready||dead||lost)return;const still=isStill(),t=still?0:time,phase=flightAt(t),wave=waves.sample(time,still);const shutter=still?0:frameInterval*.86;
  for(let i=0;i<RING_COUNT;i++){const depth=i+FIRST_RING-phase.travel,r=ringAt(depth,phase.turn),previous=ringAt(depth+SPEED*shutter,flightAt(t-shutter).turn);rings[i].set(r.x,r.y,r.radius,r.angle);older[i].set(previous.x,previous.y,previous.radius,previous.angle);}for(let i=0;i<8;i++)waveUniforms[i].fromArray(wave.bands,i*2);
  uniforms.travel.value=phase.travel;uniforms.turn.value=phase.turn;uniforms.clock.value=t;uniforms.still.value=still?1:0;uniforms.energy.value=wave.energy;
  let reveal=0;if(portraitMaterial){reveal=still?1:easedReveal(time-headReadyAt);portraitMaterial.uniforms.reveal.value=reveal;portraitMaterial.uniforms.energy.value=wave.energy;}
+ if(logo){
+  const age=time-logoReadyAt,pose=logoPose(age,wave.energy,still);
+  logo.visible=pose.visible;logo.position.set(pose.x,LOGO_Y-LOGO_HEIGHT/2+pose.y,1.1);logo.rotation.set(pose.rotationX,0,pose.rotationZ);
+  logoPieces.forEach((piece,i)=>{piece.position.x=[-.005,.018,-.010][i]*pose.cut;});
+  for(const material of [logoMaterial,swishMaterial]){material.uniforms.age.value=still?6:age;material.uniforms.energy.value=wave.energy;material.uniforms.slash.value=pose.slash;material.uniforms.still.value=still?1:0;}
+  logoMaterial.uniforms.cut.value=pose.cut;swishMaterial.uniforms.impact.value=pose.impact;
+  const bounds=logoBounds(canvas.clientWidth,canvas.clientHeight,layout);
+  Object.assign(canvas.dataset,{logoReady:'true',logoStage:pose.stage,logoAge:age.toFixed(3),logoCut:pose.cut.toFixed(3),logoRotationX:pose.rotationX.toFixed(4),logoBounds:JSON.stringify(bounds)});
+ }
  renderer.setRenderTarget(capture);renderer.render(spiralScene,screenCamera);renderer.setRenderTarget(null);renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{ready:portraitMaterial&&reveal>=1?'true':'false',version:'glass-buddha-v3',phase:phase.travel.toFixed(5),mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),taps:String(taps),activeWaves:String(wave.active),oldestWaveAge:wave.oldest.toFixed(3),gazeX:gaze.x.toFixed(3),gazeY:gaze.y.toFixed(3),buffer:`${canvas.width}x${canvas.height}`,speed:String(SPEED),speedMultiple:String(SPEED*7),headType:'image-derived-relief',capturePrecision:capture.texture.type===T.HalfFloatType?'half-float':'byte',reveal:reveal.toFixed(3),originX:layout?layout.originX.toFixed(7):'0',originY:layout?layout.originY.toFixed(7):'0',neckMasked:'true',foregroundSpiral:'true',cheekBendScale:'0.38',headHeightPixels:layout?(HEAD_HEIGHT/layout.vertical*canvas.clientHeight).toFixed(1):'0'});
+ Object.assign(canvas.dataset,{ready:portraitMaterial&&reveal>=1?'true':'false',version:'glass-buddha-v4',phase:phase.travel.toFixed(5),mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),taps:String(taps),activeWaves:String(wave.active),oldestWaveAge:wave.oldest.toFixed(3),gazeX:gaze.x.toFixed(3),gazeY:gaze.y.toFixed(3),buffer:`${canvas.width}x${canvas.height}`,speed:String(SPEED),speedMultiple:String(SPEED*7),headType:'image-derived-relief',capturePrecision:capture.texture.type===T.HalfFloatType?'half-float':'byte',reveal:reveal.toFixed(3),originX:layout?layout.originX.toFixed(7):'0',originY:layout?layout.originY.toFixed(7):'0',neckMasked:'true',foregroundSpiral:'true',cheekBendScale:'0.38',headHeightPixels:layout?(HEAD_HEIGHT/layout.vertical*canvas.clientHeight).toFixed(1):'0'});
 }
 function resize(){if(!renderer||dead)return;const w=canvas.clientWidth,h=canvas.clientHeight,size=bufferSize(w,h,devicePixelRatio||1);layout=composition(w,h);uniforms.portalOrigin.value.set(layout.originX,layout.originY);if(portrait)portrait.position.set(layout.headX,layout.headY,0);renderer.setPixelRatio(1);renderer.setSize(size.width,size.height,false);capture.setSize(size.width,size.height);uniforms.resolution.value.set(size.width,size.height);camera.left=-layout.horizontal/2;camera.right=layout.horizontal/2;camera.top=layout.vertical/2;camera.bottom=-layout.vertical/2;camera.updateProjectionMatrix();paint();}
 function tick(now){raf=0;if(!ready||dead||lost||document.hidden||isStill())return;const dt=last?Math.min((now-last)/1000,.08):0;last=now;time+=dt;gaze.lerp(target,1-Math.exp(-dt*7));if(now-lastPaint>=1000/60-1){lastPaint=now;if(time-lastExposureTime>.001)frameInterval=Math.min(.05,Math.max(1/120,time-lastExposureTime));lastExposureTime=time;paint();}raf=requestAnimationFrame(tick);}
@@ -32,7 +44,7 @@ canvas.addEventListener('keydown',e=>{if((e.key==='Enter'||e.code==='Space')&&!e
 window.addEventListener('resize',resize);window.visualViewport?.addEventListener('resize',resize);window.addEventListener('blur',()=>{clearGesture();target.set(0,0);});
 document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);raf=0;last=0;clearGesture();if(!document.hidden){paint();start();}});media.addEventListener('change',()=>{cancelAnimationFrame(raf);raf=0;last=0;paint();start();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;cancelAnimationFrame(raf);raf=0;failure.hidden=false;});canvas.addEventListener('webglcontextrestored',()=>location.reload());
-window.addEventListener('pagehide',e=>{cancelAnimationFrame(raf);raf=0;if(!e.persisted){dead=true;for(const s of [spiralScene,scene])s.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});portraitTexture?.dispose();capture?.dispose();renderer?.dispose();}});window.addEventListener('pageshow',()=>{last=0;paint();start();});
+window.addEventListener('pagehide',e=>{cancelAnimationFrame(raf);raf=0;if(!e.persisted){dead=true;for(const s of [spiralScene,scene])s.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});portraitTexture?.dispose();logoTexture?.dispose();capture?.dispose();renderer?.dispose();}});window.addEventListener('pageshow',()=>{last=0;paint();start();});
 async function init(){try{
  renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'default'});renderer.setClearColor(0x09070e,1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NoToneMapping;
  capture=new T.WebGLRenderTarget(1,1,{type:renderer.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType,depthBuffer:false,stencilBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});capture.texture.colorSpace=T.LinearSRGBColorSpace;
@@ -41,5 +53,13 @@ async function init(){try{
  portraitTexture=await new T.TextureLoader().loadAsync('./assets/stone-head.png');if(dead){portraitTexture.dispose();return;}portraitTexture.colorSpace=T.SRGBColorSpace;portraitTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
  const geo=new T.PlaneGeometry(HEAD_HEIGHT*HEAD_ASPECT,HEAD_HEIGHT,128,172),pos=geo.attributes.position,uv=geo.attributes.uv;for(let i=0;i<pos.count;i++)pos.setZ(i,reliefDepth(uv.getX(i),uv.getY(i)));geo.computeVertexNormals();
  portraitMaterial=new T.ShaderMaterial({vertexShader:reliefVertex,fragmentShader:reliefFragment,uniforms:{artwork:{value:portraitTexture},environment:{value:capture.texture},resolution:uniforms.resolution,gaze:{value:gaze},energy:{value:0},reveal:{value:0}},transparent:true,depthWrite:true,toneMapped:false});portrait=new T.Mesh(geo,portraitMaterial);portrait.renderOrder=5;scene.add(portrait);portrait.position.set(layout.headX,layout.headY,0);headReadyAt=time;paint();
+ logoTexture=await new T.TextureLoader().loadAsync('./assets/shandao-stone-mark.png');if(dead){logoTexture.dispose();return;}logoTexture.colorSpace=T.SRGBColorSpace;logoTexture.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ const shared={artwork:{value:logoTexture},environment:{value:capture.texture},resolution:uniforms.resolution,gaze:{value:gaze},age:{value:0},energy:{value:0},cut:{value:0},slash:{value:-1},still:{value:0}};
+ logoMaterial=new T.ShaderMaterial({vertexShader:logoVertex,fragmentShader:logoFragment,uniforms:shared,transparent:true,depthWrite:false,depthTest:false,toneMapped:false});
+ swishMaterial=new T.ShaderMaterial({vertexShader:logoVertex,fragmentShader:swishFragment,uniforms:{...shared,impact:{value:0}},transparent:true,depthWrite:false,depthTest:false,toneMapped:false});
+ logo=new T.Group();logo.visible=false;scene.add(logo);
+ const strips=[[0,.354],[.354,.466],[.466,1]];
+ for(const [lo,hi] of strips){const geometry=new T.PlaneGeometry(LOGO_WIDTH,LOGO_HEIGHT*(hi-lo));const uv=geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,lo+uv.getY(i)*(hi-lo));const piece=new T.Mesh(geometry,logoMaterial);piece.position.y=LOGO_HEIGHT*(lo+hi)/2;piece.renderOrder=10;logo.add(piece);logoPieces.push(piece);}
+ const swish=new T.Mesh(new T.PlaneGeometry(LOGO_WIDTH*1.22,LOGO_HEIGHT*1.5),swishMaterial);swish.position.set(0,LOGO_HEIGHT/2,.01);swish.renderOrder=11;logo.add(swish);logoReadyAt=time;paint();
  }catch(error){failure.hidden=false;console.error('Glass Buddha initialization failed',error);}}
 init();
