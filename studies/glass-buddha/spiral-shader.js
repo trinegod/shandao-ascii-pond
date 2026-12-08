@@ -16,6 +16,9 @@ void main(){
  vec3 color=vec3(.006,.005,.011)+vec3(.009,.012,.016)*exp(-length(p)*1.7);
  float origin=length(p);
  color+=vec3(.05,.022,.014)*exp(-origin*19.);
+ // Alpha carries the coverage of approaching filaments in front of the portrait.
+ // RGB remains the original opaque environment used for glass sampling.
+ float foreground=0.;
  for(int i=0;i<${RING_COUNT};i++){
   float depth=float(i+${FIRST_RING})-travel;
   float radius=rings[i].z;
@@ -31,6 +34,9 @@ void main(){
   float detailAA=1.-smoothstep(pixel*.8,pixel*4.,halfTravel);
   float halo=exp(-abs(d)/max(pixel*2.,radius*.024));
   float surface=exp(-pow(d/max(pixel*2.,radius*.067),2.));
+  float nearer=1.-smoothstep(15.,23.,depth);
+  float coverage=min(.8,(edge*.85+halo*.12+surface*.04)*visible*nearer);
+  foreground=1.-(1.-foreground)*(1.-coverage);
   float facing=.35+.65*pow(.5+.5*cos(theta-.9+depth*.18),2.);
   float waveLight=0.;
   for(int j=0;j<${MAX_WAVES};j++){
@@ -65,6 +71,6 @@ void main(){
  color=1.-exp(-color*1.3);
  color=pow(color,vec3(.88));
  vec3 linearColor=mix(color/12.92,pow((color+.055)/1.055,vec3(2.4)),step(vec3(.04045),color));
- gl_FragColor=vec4(linearColor,1.);
+ gl_FragColor=vec4(linearColor,foreground);
  #include <colorspace_fragment>
 }`;

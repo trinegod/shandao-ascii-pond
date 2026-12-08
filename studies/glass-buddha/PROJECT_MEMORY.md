@@ -20,6 +20,14 @@ The user liked the current glass scene and requested the same head without its n
 
 Implemented render-time jaw clipping without changing the PNG, image-plane height 2.45→2.25, optical centering of the remaining head, and speed 6.5→4.8 (about 26% slower). A shared anatomical projection anchors the spiral at source pixel (562,535). Pointer movement only affects glass light/refraction, never the spiral's vanishing point. V1 remains in hosted source `72806439bd1c5c7fdc479341fb480b3f9c7ea037` and public GitHub commit `928e904`.
 
-Six tests pass, including neck/ear/chin landmarks and responsive jewel projection. Main browser checks at 390×844 and 320×568 confirm a complete floating head, no scroll, and unchanged spiral-origin coordinates during drag. Independent review and final live verification are recorded in QA.
+Six tests pass, including neck/ear/chin landmarks and responsive jewel projection. Main browser checks at390×844 and 320×568 confirm a complete floating head, no scroll, and unchanged spiral-origin coordinates during drag. Independent review and final live verification are recorded in QA.
 
-V2 is public at the same URL. Public version 2, final phone-sized browser input and independent review passed. `STUDY.json` includes V1 metadata as a preserved checkpoint. The code and runtime PNG remain separate from all other studies.
+## V3: foreground spiral and clean screen
+
+The user approved V2 and requested a slight depth refinement: put the head behind the spiral, reduce excessive cheek refraction, slow the flow a little more and remove Studies. Preserve the jewel origin and stronger crown/jewel reflections.
+
+Implemented foreground filament coverage in the existing capture alpha, composited undistorted over the head to place the approaching spiral in front. Cheek displacement and reflection are reduced locally, retaining more of the original facial detail. Speed is 4.1 versus 4.8, about 14.6% slower. Studies is removed entirely; browser Back provides exit. No artwork, mask, head size, origin projection, wave clock or gesture model changes.
+
+V2 is preserved at hosted source `859a687828ea9d0fc939b62d07bb365da1957c37` and public commit `331fd56`. V3 browser review and current limits are in QA.md and QA-INDEPENDENT-V3.md.
+
+V3 public publication and the final phone-sized entry check passed. The scene has no visible navigation UI as requested. The same public URL serves V3; earlier metadata and build hashes are preserved in STUDY.json and Git history.

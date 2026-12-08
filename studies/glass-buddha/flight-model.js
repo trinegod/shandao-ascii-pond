@@ -1,4 +1,4 @@
-export const SPEED=4.8,HEAD_HEIGHT=2.25,HEAD_ASPECT=1086/1448;
+export const SPEED=4.1,HEAD_HEIGHT=2.25,HEAD_ASPECT=1086/1448;
 export const JEWEL_UV={x:562/1086,y:1-535/1448};
 export const HEAD_CENTER={x:549/1086,y:1-605/1448};
 export function flightAt(t){return {travel:((t*SPEED)%1+1)%1,turn:Math.sin(t/28*Math.PI*2)*.22};}
