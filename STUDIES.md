@@ -20,6 +20,8 @@ Each direction is preserved independently. Names and aliases below are the retri
 | Spiral Sanctum / orange spiral / muted spiral tunnel | [Spiral Sanctum](https://shandao-spiral-sanctum.thescale.chatgpt.site) | [studies/spiral-sanctum](studies/spiral-sanctum/README.md) | Public; `spiral-sanctum-v1`; full-screen procedural copper/violet tunnel and additive tap waves |
 | Still Form / head inspection / Third Eye ASCII | [Head inspection](https://shandao-still-form.thescale.chatgpt.site/) · [Third Eye](https://shandao-still-form.thescale.chatgpt.site/third-eye/) | [studies/spiritual-ui-lab](studies/spiritual-ui-lab/README.md) | Separate image/glass and ASCII pages; original transparent PNGs; hidden independent controls |
 
+| Glass Knot / refractive knot / smoke glass | [Glass Knot](https://shandao-glass-knot.thescale.chatgpt.site) | [studies/glass-knot](studies/glass-knot/README.md) | Public; `glass-knot-v1`; small three-dimensional glass within the original spiral, drag inspection and additive tap waves |
+
 On December 6, 2026, Moon & Lotus, Night Drive and Black Rose were changed from custom to public hosting under the user's explicit public-portfolio authorization. Other scene audiences were preserved. Public scene links can be shared with employers. Earlier source/design/QA notes are historical evidence and may describe previous revisions; this index identifies the preserved current direction.
 
 ## Preserved checkpoints
@@ -51,3 +53,5 @@ Infinite Shrine V6 is the final approved state: rear painting removed, plaster w
 Buddha Core V8 preserves the approved composition and adds overlapping tap ripples without restarting active light fronts. Thirteen tests and independent desktop/phone/short browser checks pass. Polyfork research for future independent scenes: [29-model shortlist](docs/research/2026-12-06-polyfork-scene-shortlist.md).
 
 Spiral Sanctum V1 is a separate WebGL2 study based on the orange-spiral recording with a requested darker palette. It has continuous depth motion and independent light waves, no ASCII or visible branding. Five model tests, independent desktop/phone/short/landscape checks and the public entry verification passed; physical iPhone testing remains outstanding. Its public access was confirmed December 6, 2026.
+
+Glass Knot V1 is a separate material study. The original Spiral Sanctum remains unchanged. This version contains no head or eclipse disk; the rejected large Eclipse portrait is not an approved replacement. Public version1 passed local independent and published browser checks; physical-device touch and sustained phone GPU performance remain untested. The live visual library has not been redeployed for this entry; this source index and catalog contain its direct public link.

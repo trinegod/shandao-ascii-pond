@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';
+import {framing,knotPose,KNOT_RADIUS,KNOT_TUBE,clampPitch} from '../knot-model.js';
+import {createWaves,bufferSize} from '../model.js';
+import {createTapGesture} from '../tap-gesture.js';
+test('compact sculpture remains inside all tested viewports throughout rotation',()=>{const g=new T.TorusKnotGeometry(KNOT_RADIUS,KNOT_TUBE,256,32,2,3);g.computeBoundingSphere();const radius=g.boundingSphere.radius;for(const [w,h]of [[320,568],[390,844],[430,932],[844,390],[1440,900]]){const f=framing(w,h),bound=radius*f.cameraZ/(f.cameraZ-radius);assert.ok(bound*2<f.horizontal*.57);assert.ok(bound*2<f.vertical*.42);const b=bufferSize(w,h,3);assert.ok(b.width*b.height<=1100000);}g.dispose();});
+test('new light waves retain earlier ages and do not reset a separate knot clock',()=>{const w=createWaves();w.trigger(10);w.trigger(10.5);const s=w.sample(11);assert.equal(s.active,2);assert.equal(s.oldest,1);assert.ok(knotPose(11).y>knotPose(10).y);assert.equal(w.sample(11,true).energy,0);});
+test('drag and multifinger gestures do not produce tap waves',()=>{const g=createTapGesture(),e=(id,x,t)=>({pointerId:id,clientX:x,clientY:10,timeStamp:t,button:0,isPrimary:id===1});g.down(e(1,10,0));g.move(e(1,60,100));assert.equal(g.up(e(1,60,200)),null);g.down(e(1,10,0));g.down(e(2,50,20));g.up(e(2,50,80));assert.equal(g.up(e(1,10,100)),null);assert.equal(clampPitch(40),1.15);});

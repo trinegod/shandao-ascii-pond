@@ -1,0 +1,18 @@
+{
+  "id": "glass-knot",
+  "title": "Glass Knot",
+  "revision": "glass-knot-v1",
+  "url": "https://shandao-glass-knot.thescale.chatgpt.site",
+  "access": "public",
+  "site_project_id": "appgprj_6b17c2b20b288191b5f6d4f05a2e4ae5",
+  "hosted_source_commit": "dd3e98d31827768dea4c2350ad8f91996f646a91",
+  "saved_version": 1,
+  "date": "2026-12-08",
+  "assets": "Procedural Three.js TorusKnotGeometry and RoomEnvironment; original Shandao spiral. No head image.",
+  "preview_sha256": {
+    "app.js": "07819f591ac7d3e0af649e4ec1c3da8307e637a929e436c095494cb34b556a08",
+    "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "index.html": "af08b19995ceedcacc1f24997f2f251cfc588bcc9c1d494c361f5cf0cdaabe2d",
+    "style.css": "687697aab7035b30cbf1194471fe99171ec77746d900f8df49841dbf7e32342f"
+  }
+}

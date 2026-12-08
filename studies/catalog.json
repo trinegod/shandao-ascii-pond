@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "description": "Shandao UI & Motion Studies: independently preserved source, public previews and explicit concept uses. Effects are not live authentication or commerce.",
   "studies": [
     {
@@ -195,6 +195,21 @@
       "description": "Jade Buddha inspection and a separate third-eye mask in ASCII, with an Inspect this mask glass view of the same portrait.",
       "ascii_url": "https://shandao-still-form.thescale.chatgpt.site/third-eye/",
       "mask_inspection_url": "https://shandao-still-form.thescale.chatgpt.site/third-eye/?view=glass"
+    },
+    {
+      "id": "glass-knot",
+      "aliases": [
+        "glass",
+        "refractive knot",
+        "smoke glass"
+      ],
+      "source": "studies/glass-knot",
+      "url": "https://shandao-glass-knot.thescale.chatgpt.site",
+      "access": "public",
+      "revision": "glass-knot-v1",
+      "title": "Glass Knot",
+      "concept_use": "Material and interaction study",
+      "description": "A small turning glass knot refracts the original spiral. Drag to inspect; taps add independent light waves. No head or eclipse disk."
     }
   ],
   "library_url": "https://shandao-still-form.thescale.chatgpt.site/library/"
