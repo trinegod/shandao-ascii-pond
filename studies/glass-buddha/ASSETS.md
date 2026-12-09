@@ -37,9 +37,13 @@ The runtime creates a Canvas texture by excluding near-white background and unma
 
 Earlier source assets remain historical only. The rejected unpublished V6 intermediate image is kept outside this source checkout and is not included in deployment or the public backup. No imagegen prompt is used for this approved revision. The original head texture is unchanged.
 
-## V7 exact supplied pair — current
+## V7 exact supplied pair (also used by V8)
 
 - BEFORE `assets/shandao-stone-before.jpg`,1280×426, SHA256 `9f0718d0255d836efd55cdc3654feda21b09340afe97ff236c3088095790460c`. Copied unchanged from the user's new uncut attachment.
 - AFTER `assets/shandao-stone-approved.jpg`,1280×426, SHA256 `571cd031e45afdaf6118cae3ec093109ce9056471ae2f8e4f45f5e004d8abddb`. Same corrected D image as V6.
 
 No image generation, resculpting, lettering replacement or pixel alteration on disk. The existing deterministic runtime matte removal is applied to both files. Both are sampled in one identity-aligned coordinate system; stable landmarks take precedence over differing bounding boxes, as the final belt intentionally projects farther left. Local Dao mismatch remains in the originals and is concealed by the short silhouette-shaped flare. Original stone cracks and baked copper/teal illumination remain under the dynamic relighting. Image-based relighting is approximate, not physically exact refraction through opaque rock.
+
+## V8 boundary-only refinement
+
+The BEFORE and AFTER hashes above remain unchanged. Runtime decontamination additionally handles neutral gray JPEG boundary mixtures darker than the original165 cutoff and isolated near-white specks. It is confined to the bright exterior boundary; protected dark-core and chromatic-rim pixels are byte-identical to the prior runtime result. No generative editing, new logo, resizing or geometry change. The existing alpha shape is antialiased against the dark scene instead of retaining white-mixed boundary color.

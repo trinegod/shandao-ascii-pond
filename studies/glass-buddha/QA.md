@@ -125,8 +125,14 @@ Independent final browser review found no blocking defect at390×844,320×568,84
 
 Final independent review found no blockers. It verified the updated focus-preserving Replay behavior, ordinary taps during cutting, world/wave continuity across Replay, peak-flare binary swap, all three viewport sizes, still route, functional V6 rollback and Back. Fifteen tests passed independently. See QA-INDEPENDENT-V7.md. Physical iPhone/Safari and sustained device performance remain untested.
 
-### Published V7 verification
+## V8 edge cleanup and no Replay — primary checks
 
-Public Site version7 deployed successfully at2026-12-09T00:31:19UTC (December8local). Hosted source07efc8c0671a4e1dd7dc510c550d4ddeaea965fd; saved versionappgver_26bf7d70ba8c8191bc29a0d43460c599. Actual live390×844 entry, settledAFTER, keyboard Tab/Enter Replay, visible focus during playback, BEFORE/laser phase, subsequentAFTER hold and additive scene tap passed. Replay target remained118.3×44 insideviewport. No console errors/warnings; scroll0,0. Public/v6/ servedglass-buddha-v6 withoutReplay; Back returnedV7. Override reset, live tab retained as deliverable. Physical iPhone/Safari remains untested.
+- Real source D-baseline fixture reproduced the bug: neutral161 JPEG-matte pixels remained fully opaque under the old165 threshold. An isolated243 background speck also remained opaque. Both new regression tests failed before the change and pass afterward. Full suite17/17 passes; production build passes.
+- AFTER runtime comparison:5,851 of545,280 pixels affected, all in eligible neutral exterior boundaries;0 changes to protected dark source pixels(minRGB<48),0 changes to chromatic rims(RGBspread>24). Pale-bottom metric(minRGB>160,alpha>25,y>350)128→1. Both original JPG SHA256 hashes match V7 exactly.
+- No authored persistent border found: canvas-border alpha is zero, resting swish alpha zero. A distinct persistent rectangle from the user’s screenshot was not independently reproduced. Do not claim a separate removed border; surviving JPEG fringe is the established defect.
+- IAB390×844 actual fresh entry: no Replay element, original BEFORE laser phase; tap at age1.377 preserved that phase. At age2.999 AFTER/rest, Enter added a second wave without restart. Focus visible on canvas. No scroll or console errors. Still query shows finished logo immediately. The clean-screen composition was inspected visually; evidence/v8/phone.jpg.
+- The exact physical iPhone/pinch-zoom state in the supplied screenshot has not been recreated. Browser viewport checks are not physical-device testing. Independent source and320/desktop review follows in QA-INDEPENDENT-V8.md.
 
-The public preview hashes in STUDY.json match the published dist tree, including the immutableV6 snapshot. Local evidence includes published-phone.jpg and independent-phone.jpg.
+### Published V8 verification
+
+Version8 deployed successfully2026-12-09T00:46:38UTC, source5fa60f7781ceee7b658e1087d8732d14fa741c3b, saved versionappgver_34965c9d9e9c819184257e3895eb9d0b. Actual public390×844 entry and finished hold inspected: Replay absent, no scroll, D open, cleaned underside visible. A real scene click at age3.324 added light while AFTER/rest remained. Console errors/warnings empty. Viewport override reset and live tab retained. Physical iPhone pinch zoom remains untested. Public preview SHA256 metadata matches current dist, and the V6 checkpoint is unchanged.

@@ -8,13 +8,13 @@ import {LOGO_WIDTH,LOGO_HEIGHT,LOGO_Y,logoPose,logoBounds} from './logo-model.js
 import {logoVertex,logoFragment,swishFragment,sparkVertex,sparkFragment} from './logo-shader.js';
 import {cutAt,splitAmount,handoffAt,presentationAge,BAND_TOP,BAND_BOTTOM} from './laser-model.js';
 import {prepareLogoCanvas} from './logo-texture.js';
-const canvas=document.querySelector('#scene'),failure=document.querySelector('#failure'),status=document.querySelector('#status'),replay=document.querySelector('#replay');
+const canvas=document.querySelector('#scene'),failure=document.querySelector('#failure'),status=document.querySelector('#status');
 const media=matchMedia('(prefers-reduced-motion: reduce)'),forced=new URLSearchParams(location.search).get('motion')==='still',isStill=()=>forced||media.matches;
 const spiralScene=new T.Scene(),scene=new T.Scene(),screenCamera=new T.Camera(),camera=new T.OrthographicCamera(-3,3,4,-4,.1,20);camera.position.z=8;
 const waves=createWaves(),gesture=createTapGesture(),gaze=new T.Vector2(),target=new T.Vector2(),rings=Array.from({length:RING_COUNT},()=>new T.Vector4()),older=Array.from({length:RING_COUNT},()=>new T.Vector4()),waveUniforms=Array.from({length:8},()=>new T.Vector2());
 const uniforms={resolution:{value:new T.Vector2()},portalOrigin:{value:new T.Vector2(.5,.5)},travel:{value:0},turn:{value:0},clock:{value:0},gaze:{value:gaze},waves:{value:waveUniforms},rings:{value:rings},olderRings:{value:older},still:{value:0},energy:{value:0}};
 let renderer,capture,spiral,backdrop,portrait,portraitTexture,portraitMaterial,raf=0,last=0,lastPaint=0,time=0,lastExposureTime=0,frameInterval=1/60,frames=0,taps=0,ready=false,dead=false,lost=false,headReadyAt=-1,layout;
-let logo,beforeTexture,logoTexture,replays=0,logoMaterial,swishMaterial,sparkMaterial,logoReadyAt=-1,lastLogoAge=-1;
+let logo,beforeTexture,logoTexture,logoMaterial,swishMaterial,sparkMaterial,logoReadyAt=-1,lastLogoAge=-1;
 const logoSlices=[];
 const pointers=new Set();let multi=false;
 function paint(){
@@ -26,7 +26,6 @@ function paint(){
   const desiredAge=time-logoReadyAt,age=still?desiredAge:presentationAge(lastLogoAge,desiredAge);
   if(age<desiredAge)logoReadyAt=time-age;lastLogoAge=age;
   const pose=logoPose(age,wave.energy,still),handoff=handoffAt(age,still);
-  replay.hidden=still;replay.disabled=false;replay.setAttribute('aria-disabled',String(pose.stage!=='rest'));
   logo.visible=pose.visible;logo.position.set(pose.x,LOGO_Y-LOGO_HEIGHT/2+pose.y,1.1);logo.rotation.set(pose.rotationX,0,pose.rotationZ);
   for(const material of [logoMaterial,swishMaterial,sparkMaterial]){material.uniforms.age.value=still?10:age;material.uniforms.energy.value=wave.energy;material.uniforms.slash.value=pose.slash;material.uniforms.still.value=still?1:0;}
   const split=still?0:splitAmount(age);
@@ -36,10 +35,10 @@ function paint(){
   }
   logoMaterial.uniforms.cut.value=pose.cut;swishMaterial.uniforms.impact.value=pose.impact;sparkMaterial.uniforms.pixelRatio.value=canvas.width/canvas.clientWidth;
   const bounds=logoBounds(canvas.clientWidth,canvas.clientHeight,layout);
-  Object.assign(canvas.dataset,{logoArtwork:handoff.after?'after':'before',handoffFlare:handoff.flare.toFixed(3),replays:String(replays),logoReady:'true',logoStage:pose.stage,logoAge:age.toFixed(3),logoCut:pose.cut.toFixed(3),cutLeft:cutAt(still?8:age,.2).toFixed(3),cutMiddle:cutAt(still?8:age,.5).toFixed(3),cutRight:cutAt(still?10:age,.8).toFixed(3),bottomCutLeft:cutAt(still?10:age,.2,1).toFixed(3),bottomCutRight:cutAt(still?10:age,.8,1).toFixed(3),splitAmount:split.toFixed(3),laserContacts:'2',logoRotationX:pose.rotationX.toFixed(4),logoBounds:JSON.stringify(bounds)});
+  Object.assign(canvas.dataset,{logoArtwork:handoff.after?'after':'before',handoffFlare:handoff.flare.toFixed(3),logoReady:'true',logoStage:pose.stage,logoAge:age.toFixed(3),logoCut:pose.cut.toFixed(3),cutLeft:cutAt(still?8:age,.2).toFixed(3),cutMiddle:cutAt(still?8:age,.5).toFixed(3),cutRight:cutAt(still?10:age,.8).toFixed(3),bottomCutLeft:cutAt(still?10:age,.2,1).toFixed(3),bottomCutRight:cutAt(still?10:age,.8,1).toFixed(3),splitAmount:split.toFixed(3),laserContacts:'2',logoRotationX:pose.rotationX.toFixed(4),logoBounds:JSON.stringify(bounds)});
  }
  renderer.setRenderTarget(capture);renderer.render(spiralScene,screenCamera);renderer.setRenderTarget(null);renderer.render(scene,camera);frames++;
- Object.assign(canvas.dataset,{ready:portraitMaterial&&reveal>=1?'true':'false',version:'glass-buddha-v7',phase:phase.travel.toFixed(5),mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),taps:String(taps),activeWaves:String(wave.active),oldestWaveAge:wave.oldest.toFixed(3),gazeX:gaze.x.toFixed(3),gazeY:gaze.y.toFixed(3),buffer:`${canvas.width}x${canvas.height}`,speed:String(SPEED),speedMultiple:String(SPEED*7),headType:'image-derived-relief',capturePrecision:capture.texture.type===T.HalfFloatType?'half-float':'byte',reveal:reveal.toFixed(3),originX:layout?layout.originX.toFixed(7):'0',originY:layout?layout.originY.toFixed(7):'0',neckMasked:'true',foregroundSpiral:'true',cheekBendScale:'0.38',headHeightPixels:layout?(HEAD_HEIGHT/layout.vertical*canvas.clientHeight).toFixed(1):'0'});
+ Object.assign(canvas.dataset,{ready:portraitMaterial&&reveal>=1?'true':'false',version:'glass-buddha-v8',phase:phase.travel.toFixed(5),mode:still?'still':'playing',time:time.toFixed(3),frames:String(frames),taps:String(taps),activeWaves:String(wave.active),oldestWaveAge:wave.oldest.toFixed(3),gazeX:gaze.x.toFixed(3),gazeY:gaze.y.toFixed(3),buffer:`${canvas.width}x${canvas.height}`,speed:String(SPEED),speedMultiple:String(SPEED*7),headType:'image-derived-relief',capturePrecision:capture.texture.type===T.HalfFloatType?'half-float':'byte',reveal:reveal.toFixed(3),originX:layout?layout.originX.toFixed(7):'0',originY:layout?layout.originY.toFixed(7):'0',neckMasked:'true',foregroundSpiral:'true',cheekBendScale:'0.38',headHeightPixels:layout?(HEAD_HEIGHT/layout.vertical*canvas.clientHeight).toFixed(1):'0'});
 }
 function resize(){if(!renderer||dead)return;const w=canvas.clientWidth,h=canvas.clientHeight,size=bufferSize(w,h,devicePixelRatio||1);layout=composition(w,h);uniforms.portalOrigin.value.set(layout.originX,layout.originY);if(portrait)portrait.position.set(layout.headX,layout.headY,0);renderer.setPixelRatio(1);renderer.setSize(size.width,size.height,false);capture.setSize(size.width,size.height);uniforms.resolution.value.set(size.width,size.height);camera.left=-layout.horizontal/2;camera.right=layout.horizontal/2;camera.top=layout.vertical/2;camera.bottom=-layout.vertical/2;camera.updateProjectionMatrix();paint();}
 function tick(now){raf=0;if(!ready||dead||lost||document.hidden||isStill())return;const dt=last?Math.min((now-last)/1000,.08):0;last=now;time+=dt;gaze.lerp(target,1-Math.exp(-dt*7));if(now-lastPaint>=1000/60-1){lastPaint=now;if(time-lastExposureTime>.001)frameInterval=Math.min(.05,Math.max(1/120,time-lastExposureTime));lastExposureTime=time;paint();}raf=requestAnimationFrame(tick);}
@@ -86,5 +85,4 @@ async function init(){try{
  const sparks=new T.Points(sparkGeometry,sparkMaterial);sparks.frustumCulled=false;sparks.renderOrder=12;logo.add(sparks);
  const swish=new T.Mesh(new T.PlaneGeometry(LOGO_WIDTH*1.22,LOGO_HEIGHT*1.5),swishMaterial);swish.position.set(0,LOGO_HEIGHT/2,.01);swish.renderOrder=11;logo.add(swish);logoReadyAt=time;paint();
  }catch(error){failure.hidden=false;console.error('Glass Buddha initialization failed',error);}}
-replay.addEventListener('click',()=>{if(!logo||isStill()||replay.getAttribute('aria-disabled')==='true')return;logoReadyAt=time;lastLogoAge=-1;replays++;status.textContent='Replaying the stone logo cut.';paint();start();});
 init();

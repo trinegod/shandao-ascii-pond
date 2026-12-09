@@ -66,7 +66,7 @@ The original copper, teal and gray baked light is retained. The current spiral c
 
 Validation must specifically establish D readability throughout, clean matte/counters, two separate seam contacts, original registration after settling, visible light variation without tapping, responsive fit and tap continuity. Do not infer visual fidelity from unit-test totals or claim new fracture surfaces: this version animates existing seams in the exact supplied picture.
 
-## V7: supplied before/after and concealed handoff — current
+## V7: supplied before/after and concealed handoff — historical
 
 The user now supplied the solid BEFORE counterpart and approved a two-state illusion. Preserve V6 at `/v6/` and its source checkpoints. The final personal clarification requests folding up, so retain a rigid bottom-hinged upward arrival with smooth deceleration, not bent or elastic glyphs. Both 1280×426 originals use identity registration: measured stable 山/S/crown/baseline landmarks already match within 1–2 px; D counter differs by about 4 px, 道 locally 20–22 px. A global rescale would worsen the stable letters. No local warp or newly generated image is allowed.
 
@@ -75,3 +75,11 @@ Both textures are preloaded, unmatted before mipmaps, and uploaded before starti
 Eighty finite spark slots plus 24 restrained stone-dust slots emit only at actual stone contact. Lower and upper laser timing are independent. Cut heat and dark kerfs trail each contact on BEFORE. Small panel displacement occurs only after swapping to AFTER and returns to zero. Existing reflection exposure, head, spiral, camera and gesture model stay unchanged.
 
 Replay cut is the user-requested review control: 44px minimum height, 14px label, bottom-right safe-area placement. It uses aria-disabled during playback to retain keyboard focus and ignore repeated activation. It resets only the logo clock. Normal taps still add independent waves. Reduced motion presents AFTER immediately and hides Replay. No external effect packages, services, or analytics were added.
+
+## V8: clean screen and matte edge refinement — current
+
+The user approved V7 and reported pale underside flecks and a faint outline when viewing the logo enlarged. They explicitly requested removal of Replay cut. Remove the element, styles, event handler and screen-reader replay instructions. The automatic one-time sequence and additive light taps remain unchanged.
+
+Source pixel analysis identified JPEG white-matte mixtures below the old165 intensity threshold: the D baseline had neutral161 between charcoal9/8/6 above and exterior243/253 below. These were treated as opaque stone and amplified by live relighting. A narrow second matte pass now corrects neutral boundary pixels touching a bright exterior, using nearby charcoal without sampling across white counters. Dark pixels below48 and chromatic edges with RGB spread above24 are protected. No source JPG, geometry, lettering, timing, shader lighting or scene composition is changed.
+
+There is no authored resting rectangle around the logo: the local glow plane evaluates to zero alpha at rest, and texture canvas borders are transparent. A separate persistent rectangle was not independently reproduced; the verified fix addresses the surviving matte fringe, not an invented frame. Preserve V7 in hosted source07efc8c0671a4e1dd7dc510c550d4ddeaea965fd and public commit90db33b. V6 remains available unchanged at /v6/.
