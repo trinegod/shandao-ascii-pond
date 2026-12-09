@@ -1,20 +1,20 @@
 {
   "id": "glass-buddha",
   "title": "Glass Buddha",
-  "revision": "glass-buddha-v5",
+  "revision": "glass-buddha-v6",
   "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
   "access": "public",
   "site_project_id": "appgprj_6b17c6b044088191bcebe91f1796c2db",
-  "hosted_source_commit": "2dc17d3807f5fcc17e337ac1af510a129d9c654f",
-  "saved_version": 5,
+  "hosted_source_commit": "e8b7a2391bb33db75c68d4139e32dd13d782d3a4",
+  "saved_version": 6,
   "date": "2026-12-08",
-  "assets": "User-supplied stone head on shallow glass relief; user-selected 山SD道 artwork reconstructed as intact stone using built-in image_gen, then cut procedurally; original Shandao spiral; bundled Three.js (MIT).",
+  "assets": "User-supplied stone head on shallow glass relief; exact revised 山SD道 JPG (SHA256 documented), runtime white-matte removal and three UV strips; two localized seam lasers; original spiral; bundled Three.js (MIT).",
   "preview_sha256": {
-    "app.js": "9fed5d3758cead608b2a60e5b891f89a27bc477af63a01e3a2b75775458b468e",
+    "app.js": "f296ce9bcc53d10c71c221922dab5e53d5d3ce703fce1df45e29b4bc00d6c52c",
     "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
-    "assets/shandao-stone-intact.png": "ad64d3a105194149e52d3de9345c451733134a020e407be30459688c4f55caee",
+    "assets/shandao-stone-approved.jpg": "571cd031e45afdaf6118cae3ec093109ce9056471ae2f8e4f45f5e004d8abddb",
     "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
-    "index.html": "ea19714b867f76193143f81c4335f704fb6634e21c8c91368543ee26c266c9dd",
+    "index.html": "58f43b1254bc465cf5a32eb68f773a75cf84e829d5a8f3aaee5b6d36c0c6077c",
     "style.css": "1520191ecf498b1488af305106d8a15bf0598d426a490285a98ecf0c3971bfd0"
   },
   "previous_versions": [
@@ -92,6 +92,26 @@
         "assets/shandao-stone-mark.png": "e611e1adbc80f4315999c25ff04d6a86f1f00714eea31a6e43e919c5271f694b",
         "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
         "index.html": "3e9783da7d7f73715ef46b397662da17c4a0ee2ac7cef52f3d66fac995a5ffd3",
+        "style.css": "1520191ecf498b1488af305106d8a15bf0598d426a490285a98ecf0c3971bfd0"
+      }
+    },
+    {
+      "id": "glass-buddha",
+      "title": "Glass Buddha",
+      "revision": "glass-buddha-v5",
+      "url": "https://shandao-glass-buddha.thescale.chatgpt.site",
+      "access": "public",
+      "site_project_id": "appgprj_6b17c6b044088191bcebe91f1796c2db",
+      "hosted_source_commit": "2dc17d3807f5fcc17e337ac1af510a129d9c654f",
+      "saved_version": 5,
+      "date": "2026-12-08",
+      "assets": "User-supplied stone head on shallow glass relief; user-selected 山SD道 artwork reconstructed as intact stone using built-in image_gen, then cut procedurally; original Shandao spiral; bundled Three.js (MIT).",
+      "preview_sha256": {
+        "app.js": "9fed5d3758cead608b2a60e5b891f89a27bc477af63a01e3a2b75775458b468e",
+        "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+        "assets/shandao-stone-intact.png": "ad64d3a105194149e52d3de9345c451733134a020e407be30459688c4f55caee",
+        "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
+        "index.html": "ea19714b867f76193143f81c4335f704fb6634e21c8c91368543ee26c266c9dd",
         "style.css": "1520191ecf498b1488af305106d8a15bf0598d426a490285a98ecf0c3971bfd0"
       }
     }

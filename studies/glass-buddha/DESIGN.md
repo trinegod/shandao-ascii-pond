@@ -42,7 +42,7 @@ The mark samples the same completed spiral capture as the head. Relighting uses 
 
 Reduced motion shows the fully assembled mark immediately with no fold, slash, drift or pressure traces. The existing gesture model, head artwork and jaw mask, speed, camera and jewel-origin projection remain unchanged.
 
-## V5: intact stone and progressive laser (current)
+## V5: intact stone and progressive laser (historical)
 
 The user found the baked-in split in V4 unconvincing and asked for an intact starting mark and visible laser cutting it in real time. The new approved-direction asset `shandao-stone-intact.png` repairs the raised band and fracture lines while retaining the stone palette and 山SD道 layout. The old V4 asset stays in source history; it is no longer deployed.
 
@@ -53,3 +53,15 @@ It hinges up as before, stays visibly intact from2.35 to3.25 seconds, then a com
 The laser is localized to the mark. A forty-slot Three.js Points burst emits tiny, short-lived sparks from actual opaque contact positions; glyph holes suppress emission. No new full-screen effect, audio, distant beam, or unrelated environmental object is introduced. Existing moving rough-stone reflections and bounded idle/tap pressure remain. A single logo plane, one small glow plane and one point draw replace V4's four logo-related draws.
 
 The image-derived rough-surface lighting remains an artistic screen-space approximation with physically based shading terms. The procedural cut does not claim to simulate stone fracture thermodynamics or unseen geometry. Still mode presents the finished cut mark immediately with no laser or particles.
+
+## V6: exact revised artwork and two-seam animation (current)
+
+The user rejected the V5 single slit, smoother replacement and weak reflected light. They then rejected an unpublished regenerated D that read as B, supplied a corrected image, and prioritized that exact artwork over inventing an intact-to-cut transformation. This supersedes the V5 before-frame requirement. Never redraw, regenerate or bridge the D counter.
+
+`assets/shandao-stone-approved.jpg` is copied byte-for-byte from the revised 1280×426 attachment. Runtime Canvas processing removes only its near-white presentation matte before GPU mipmapping, with local edge unmatting. Opaque dark stone pixels are retained; the original JPG on disk remains unchanged. This prevents the white-background bleed seen when thresholding an already-downsampled JPG in a fragment shader.
+
+The same image is divided into three contiguous UV windows at original rows230 and282. Width2.10 and y=-1.64 stay as approved. After the upward hinge, both pre-existing seams are visible in the supplied artwork. Two compact laser tips trace those seams in opposite directions from3.25–5.05 seconds. Contact glow and up to80 finite spark slots are alpha-gated to actual stone, so holes remain empty and contact extinguishes while passing through them. No new crossbar is synthesized. Only after both passes, the band offsets approximately1.4px and tilts slightly, while adjacent slices separate by about1.3px each at390×844. The slices return to original registration by6.90 seconds. Reduced motion immediately shows the original assembled image with no laser or separation.
+
+The original copper, teal and gray baked light is retained. The current spiral capture also supplies broader reflected illumination with increased exposure and rough dielectric shading, plus authored belt-bevel normals. This is deliberate image relighting from a display-referred screen capture, not recovered HDR illumination, transparent stone or physical refraction. The scene, head, origin, speed, gesture model and monotonic entrance clock are preserved. Five logo draw calls (three strips, local glow, bounded points) share one texture and existing capture.
+
+Validation must specifically establish D readability throughout, clean matte/counters, two separate seam contacts, original registration after settling, visible light variation without tapping, responsive fit and tap continuity. Do not infer visual fidelity from unit-test totals or claim new fracture surfaces: this version animates existing seams in the exact supplied picture.

@@ -54,4 +54,12 @@ Implemented a new intact stone asset, with no baked horizontal band or fracture 
 
 V4 remains preserved at public Git commit c22e91c and hosted source dd2fa4ce2380e49c85d3a490210d72773cde3ebd. Current implementation is image-based procedural cutting, not a volumetric fracture simulation. Twelve tests pass; actual entry and review results are in QA.md and QA-INDEPENDENT-V5.md. Research references and the decision to keep the existing Three.js runtime are in RESEARCH-LASER.md.
 
-V5 published as Sites version5, source `2dc17d3807f5fcc17e337ac1af510a129d9c654f`, on December8,2026. Independent review and actual public entry/tap/drag check passed. Final QA evidence is in this public collection copy. User requested keeping the environment as-is for this pass. No extra environmental objects were added.
+## V6: exact revised logo takes precedence
+
+The user rejected V5's single slit and smooth stone. An initial unpublished attempt used two lasers with an edited starting frame; the user caught that its D looked like B. They paused work and supplied a corrected 山SD道 photo, explicitly prioritizing the exact image: use two lasers only if this can preserve it, otherwise keep fold-in and light alone. Do not regenerate this artwork again.
+
+Implemented the revised JPG unchanged on disk (see ASSETS.md hash), pre-mipmap white-matte removal, original-image UV strips, two opposite-direction local laser traces and a brief separation that settles to the supplied arrangement. This does not claim the picture begins uncut; its pre-existing belt is preserved by design. Increased live rough illumination retains source cracks and shadowed bevels. Prior V5 remains public commit7e05e0f and hosted source2dc17d3807f5fcc17e337ac1af510a129d9c654f. V6 keeps the same head, spiral, size/position, input and speed; all other studies remain independent.
+
+Fourteen checks pass. Final browser and independent review results are recorded in QA.md and QA-INDEPENDENT-V6.md. Physical iPhone testing and sustained GPU performance remain unverified. The user asked to keep the surrounding environment as-is.
+
+V6 published as Sites version6 from source e8b7a2391bb33db75c68d4139e32dd13d782d3a4 on December8,2026. Final exact-image/twin-laser public browser check passed. Final publication QA lives in this public collection copy. The source JPG SHA remains identical to the supplied revised image.
