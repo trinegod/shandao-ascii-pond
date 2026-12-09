@@ -1,0 +1,13 @@
+{
+  "revision": "glass-buddha-v6",
+  "hosted_source": "e8b7a2391bb33db75c68d4139e32dd13d782d3a4",
+  "public_commit": "e39b917",
+  "files": {
+    "app.js": "f296ce9bcc53d10c71c221922dab5e53d5d3ce703fce1df45e29b4bc00d6c52c",
+    "assets/Three-MIT.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+    "assets/shandao-stone-approved.jpg": "571cd031e45afdaf6118cae3ec093109ce9056471ae2f8e4f45f5e004d8abddb",
+    "assets/stone-head.png": "cb5b9e16da12722e79913bf43414e4fde22205489bc8e800985853f4de9c3542",
+    "index.html": "58f43b1254bc465cf5a32eb68f773a75cf84e829d5a8f3aaee5b6d36c0c6077c",
+    "style.css": "1520191ecf498b1488af305106d8a15bf0598d426a490285a98ecf0c3971bfd0"
+  }
+}

@@ -29,10 +29,17 @@ Built-in image_gen edit prompt:
 
 > EDIT THIS EXISTING LOGO for its intact BEFORE-CUT animation frame. Keep exactly the same lettering 山SD道, same frontal viewpoint, same wide composition, same relative glyph proportions, same charcoal stone color and copper left/teal right lighting. Preserve real transparent background and the full uncropped silhouette. REQUIRED CHANGE: reconstruct it as solid continuous unbroken stone. Remove the artificial raised horizontal sliced belt/band running across all four glyphs. Remove the horizontal split, cut lines, offset slab segments, cracks and fractured surface lines. The top and bottom should join with continuous fine-grained stone surfaces. Do NOT remove the legitimate strokes or negative spaces of 山, S, D, 道; only remove the added cutting/belt treatment. Mountain 山 is one solid uninterrupted character, S and D are smooth uninterrupted bold stone glyphs, 道 is the same complete character with its natural spaces. Retain fine stone pores and bevels, but NO cracks, NO seam, NO cutting line, NO belt or underline across the logo. Keep the same exact bounding layout and 3:1 canvas/aspect as supplied, minimal transparent margins. No redesign, no added text, no white matte. This intact frame will be cut by a procedural laser in the website.
 
-## V6 revised user artwork — current
+## V6 revised user artwork — historical
 
 `assets/shandao-stone-approved.jpg`:1280×426, copied byte-for-byte from the user’s revised image, supplied after they rejected the generated D/B ambiguity. SHA-256:`571cd031e45afdaf6118cae3ec093109ce9056471ae2f8e4f45f5e004d8abddb`. This is the only logo image in the V6 build. No generative model edits this asset. The D is the user's own corrected letterform, with one open counter.
 
 The runtime creates a Canvas texture by excluding near-white background and unmatting boundary pixels before downsampling. This is deterministic presentation-background removal; stone image pixels are not regenerated or replaced, and the source file is unchanged. Three UV slices, transient transforms and dynamic illumination animate the same original picture. Existing seams are part of the photo and remain visible before the lasers trace them.
 
 Earlier source assets remain historical only. The rejected unpublished V6 intermediate image is kept outside this source checkout and is not included in deployment or the public backup. No imagegen prompt is used for this approved revision. The original head texture is unchanged.
+
+## V7 exact supplied pair — current
+
+- BEFORE `assets/shandao-stone-before.jpg`,1280×426, SHA256 `9f0718d0255d836efd55cdc3654feda21b09340afe97ff236c3088095790460c`. Copied unchanged from the user's new uncut attachment.
+- AFTER `assets/shandao-stone-approved.jpg`,1280×426, SHA256 `571cd031e45afdaf6118cae3ec093109ce9056471ae2f8e4f45f5e004d8abddb`. Same corrected D image as V6.
+
+No image generation, resculpting, lettering replacement or pixel alteration on disk. The existing deterministic runtime matte removal is applied to both files. Both are sampled in one identity-aligned coordinate system; stable landmarks take precedence over differing bounding boxes, as the final belt intentionally projects farther left. Local Dao mismatch remains in the originals and is concealed by the short silhouette-shaped flare. Original stone cracks and baked copper/teal illumination remain under the dynamic relighting. Image-based relighting is approximate, not physically exact refraction through opaque rock.

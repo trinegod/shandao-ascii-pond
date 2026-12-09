@@ -54,7 +54,7 @@ The laser is localized to the mark. A forty-slot Three.js Points burst emits tin
 
 The image-derived rough-surface lighting remains an artistic screen-space approximation with physically based shading terms. The procedural cut does not claim to simulate stone fracture thermodynamics or unseen geometry. Still mode presents the finished cut mark immediately with no laser or particles.
 
-## V6: exact revised artwork and two-seam animation (current)
+## V6: exact revised artwork and two-seam animation (historical)
 
 The user rejected the V5 single slit, smoother replacement and weak reflected light. They then rejected an unpublished regenerated D that read as B, supplied a corrected image, and prioritized that exact artwork over inventing an intact-to-cut transformation. This supersedes the V5 before-frame requirement. Never redraw, regenerate or bridge the D counter.
 
@@ -65,3 +65,13 @@ The same image is divided into three contiguous UV windows at original rows230 a
 The original copper, teal and gray baked light is retained. The current spiral capture also supplies broader reflected illumination with increased exposure and rough dielectric shading, plus authored belt-bevel normals. This is deliberate image relighting from a display-referred screen capture, not recovered HDR illumination, transparent stone or physical refraction. The scene, head, origin, speed, gesture model and monotonic entrance clock are preserved. Five logo draw calls (three strips, local glow, bounded points) share one texture and existing capture.
 
 Validation must specifically establish D readability throughout, clean matte/counters, two separate seam contacts, original registration after settling, visible light variation without tapping, responsive fit and tap continuity. Do not infer visual fidelity from unit-test totals or claim new fracture surfaces: this version animates existing seams in the exact supplied picture.
+
+## V7: supplied before/after and concealed handoff — current
+
+The user now supplied the solid BEFORE counterpart and approved a two-state illusion. Preserve V6 at `/v6/` and its source checkpoints. The final personal clarification requests folding up, so retain a rigid bottom-hinged upward arrival with smooth deceleration, not bent or elastic glyphs. Both 1280×426 originals use identity registration: measured stable 山/S/crown/baseline landmarks already match within 1–2 px; D counter differs by about 4 px, 道 locally 20–22 px. A global rescale would worsen the stable letters. No local warp or newly generated image is allowed.
+
+Both textures are preloaded, unmatted before mipmaps, and uploaded before starting the logo clock. All panels share one parent, UV frame and timing. Fold .08–.82s, upper laser .96–1.72s, lower 1.50–2.26s, local flare 2.26–2.38s, binary artwork switch 2.32s, approved registration restored by 2.90s. Delayed frames clamp once to the swap timestamp to ensure at least one full-flare frame. There is no BEFORE/AFTER crossfade. A tiny same-state blur operates only during the flare. The optical bloom uses the union of both alpha silhouettes, expanded by a few pixels, so it covers the small local differences without drawing a rectangular image plane. The D opening remains a single counter.
+
+Eighty finite spark slots plus 24 restrained stone-dust slots emit only at actual stone contact. Lower and upper laser timing are independent. Cut heat and dark kerfs trail each contact on BEFORE. Small panel displacement occurs only after swapping to AFTER and returns to zero. Existing reflection exposure, head, spiral, camera and gesture model stay unchanged.
+
+Replay cut is the user-requested review control: 44px minimum height, 14px label, bottom-right safe-area placement. It uses aria-disabled during playback to retain keyboard focus and ignore repeated activation. It resets only the logo clock. Normal taps still add independent waves. Reduced motion presents AFTER immediately and hides Replay. No external effect packages, services, or analytics were added.

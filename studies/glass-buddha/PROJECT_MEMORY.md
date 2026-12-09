@@ -62,4 +62,8 @@ Implemented the revised JPG unchanged on disk (see ASSETS.md hash), pre-mipmap w
 
 Fourteen checks pass. Final browser and independent review results are recorded in QA.md and QA-INDEPENDENT-V6.md. Physical iPhone testing and sustained GPU performance remain unverified. The user asked to keep the surrounding environment as-is.
 
-V6 published as Sites version6 from source e8b7a2391bb33db75c68d4139e32dd13d782d3a4 on December8,2026. Final exact-image/twin-laser public browser check passed. Final publication QA lives in this public collection copy. The source JPG SHA remains identical to the supplied revised image.
+## V7 paired-image logo cut — December 8, 2026
+
+The user supplied a genuine uncut BEFORE image and asked for a 2–3 second optical transformation into the approved AFTER, with two laser passes, a roughly 80–120 ms handoff, replay and rollback. They explicitly repeated the rigid fold-up preference in their final note. Implemented 2.90s sequence, staggered seam contacts, local 120ms silhouette flare and binary swap, small belt pop, live rough lighting and bounded dust. No image regeneration. Both preloaded textures share one parent/UV frame; identity alignment preserves already matching 山/S/baseline. Local D/Dao differences are concealed, not warped away.
+
+V6 is backed up byte-for-byte in checkpoints/v6 and exposed at /v6/. It remains hosted source e8b7a2391bb33db75c68d4139e32dd13d782d3a4, public GitHub e39b917. Replay is a new explicitly authorized review control; ordinary taps never restart the logo. Reduced motion shows AFTER immediately. Fifteen tests pass, including slow-frame handoff at full flare. The first QA pass found and removed a rectangular flare footprint; the final bloom follows the source silhouettes. Browser and independent review evidence is recorded in QA.md and QA-INDEPENDENT-V7.md. Physical iPhone/GPU performance remains unverified.
